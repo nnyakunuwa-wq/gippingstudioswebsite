@@ -6,7 +6,10 @@ interface VercelRequest {
 interface VercelResponse {
   status: (code: number) => VercelResponse;
   json: (body: any) => void;
+  setHeader?: (name: string, value: string) => void;
 }
+
+const allowedOrigin = 'https://gippingstudios.vercel.app';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
@@ -14,134 +17,99 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const { honeypot } = req.body || {};
-    // Anti-Spam Honeypot Protection
-    if (honeypot && String(honeypot).trim() !== "") {
-      return res.status(200).json({ success: true, message: "Enquiry submitted successfully." });
+    const body = req.body || {};
+    const honeypot = body.honeypot;
+
+    if (honeypot && String(honeypot).trim() !== '') {
+      return res.status(200).json({ success: true, message: 'Enquiry received.' });
     }
 
-    const clientName = (req.body.name || req.body.customerName || req.body.contactName || "").trim();
-    const clientEmail = (req.body.email || req.body.customerEmail || "").trim();
-    const clientDesc = (req.body.description || req.body.message || req.body.details || "").trim();
-    const clientPhone = (req.body.phone || req.body.customerPhone || "").trim();
-    const clientBiz = (req.body.businessName || req.body.company || "").trim();
-    const clientWebsite = (req.body.website || "").trim();
-    const clientService = (req.body.service || "Small Business Website (3-5 pages)").trim();
-    const clientTimeframe = (req.body.timeframe || req.body.timeline || "Flexible").trim();
-    const clientBudget = (req.body.budget || "Flexible").trim();
-    const sourcePage = (req.body.sourcePage || "/contact").trim();
-    const submittedAt = req.body.submittedAt || new Date().toISOString();
+    const clientName = String(body.name || body.customerName || body.contactName || '').trim().slice(0, 150);
+    const clientEmail = String(body.email || body.customerEmail || '').trim().toLowerCase().slice(0, 254);
+    const clientDesc = String(body.description || body.message || body.details || '').trim().slice(0, 10000);
+    const clientPhone = String(body.phone || body.customerPhone || '').trim().slice(0, 80);
+    const clientBiz = String(body.businessName || body.company || '').trim().slice(0, 200);
+    const clientWebsite = String(body.website || '').trim().slice(0, 500);
+    const clientService = String(body.service || 'Not specified').trim().slice(0, 200);
+    const clientTimeframe = String(body.timeframe || body.timeline || 'Flexible').trim().slice(0, 150);
+    const clientBudget = String(body.budget || 'Flexible').trim().slice(0, 150);
 
-    if (!clientName) {
-      return res.status(400).json({ success: false, error: "Please provide your name." });
+    if (!clientName) return res.status(400).json({ success: false, error: 'Please provide your name.' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
+      return res.status(400).json({ success: false, error: 'Please enter a valid email address.' });
     }
-    if (!clientEmail || !clientEmail.includes("@")) {
-      return res.status(400).json({ success: false, error: "Please enter a valid email address." });
-    }
-    if (!clientDesc) {
-      return res.status(400).json({ success: false, error: "Please provide project description details or a message." });
+    if (!clientDesc) return res.status(400).json({ success: false, error: 'Please provide project description details or a message.' });
+
+    const relayUrl = (process.env.RELAY_INGEST_URL || 'https://relaybygippingstudios.netlify.app/.netlify/functions/receive-enquiry').trim();
+    const relayKey = (process.env.RELAY_INTEGRATION_KEY || '').trim();
+
+    if (!relayKey) {
+      console.error('[GIPPING] RELAY_INTEGRATION_KEY is not configured');
+      return res.status(500).json({ success: false, error: 'Lead delivery is not configured.' });
     }
 
-    // Build standard payload for Supabase receive-enquiry Function
     const enquiryPayload = {
       name: clientName,
       email: clientEmail,
       message: clientDesc,
       description: clientDesc,
-      phone: clientPhone || "N/A",
-      businessName: clientBiz || "N/A",
-      website: clientWebsite || "N/A",
+      phone: clientPhone,
+      businessName: clientBiz,
+      website: clientWebsite,
       service: clientService,
       timeframe: clientTimeframe,
       budget: clientBudget,
-      sourcePage,
-      submittedAt
+      sourcePage: 'https://gippingstudios.vercel.app/contact',
+      form_name: 'Gipping Studios Website Form',
+      submittedAt: new Date().toISOString(),
     };
 
-    // Helper to strip Google redirect wrappers and ensure valid URL
-    const cleanReceiverUrl = (rawUrl?: string): string => {
-      let url = (rawUrl || "").trim();
-      if (!url) return "https://phvqcwxzliepwxpnhqrh.supabase.co/functions/v1/receive-enquiry";
-      if (url.includes("google.com/url") && (url.includes("q=") || url.includes("url="))) {
-        try {
-          const parsed = new URL(url);
-          const extracted = parsed.searchParams.get("q") || parsed.searchParams.get("url");
-          if (extracted) {
-            url = decodeURIComponent(extracted);
-          }
-        } catch (e) {
-          console.warn("URL parse error:", e);
-        }
-      }
-      if (!url.startsWith("http://") && !url.startsWith("https://")) {
-        url = "https://" + url;
-      }
-      return url;
-    };
+    const relayResponse = await fetch(relayUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-relay-key': relayKey,
+      },
+      body: JSON.stringify(enquiryPayload),
+    });
 
-    // Determine Receiver API URL
-    const receiverUrl = cleanReceiverUrl(process.env.RECEIVE_ENQUIRY_URL);
-    const receiverKey = process.env.RECEIVE_ENQUIRY_KEY || process.env.RELAY_INTEGRATION_KEY || "";
-    const anonKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || "";
+    const relayData = await relayResponse.json().catch(() => null);
 
-    const headers: Record<string, string> = {
-      "Content-Type": "application/json"
-    };
-    if (receiverKey) {
-      headers["Authorization"] = `Bearer ${receiverKey}`;
-      headers["apikey"] = receiverKey;
-      headers["x-relay-key"] = receiverKey;
-    } else if (anonKey) {
-      headers["Authorization"] = `Bearer ${anonKey}`;
-      headers["apikey"] = anonKey;
-    }
-
-    let returnedEnquiryId = "";
-    try {
-      const receiverResponse = await fetch(receiverUrl, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(enquiryPayload)
+    if (!relayResponse.ok || !relayData?.success) {
+      console.error('[GIPPING] Relay delivery failed:', relayResponse.status, relayData);
+      return res.status(502).json({
+        success: false,
+        error: 'We could not deliver your enquiry. Please try again.',
       });
-
-      const resData = await receiverResponse.json().catch(() => null);
-      if (receiverResponse.ok) {
-        returnedEnquiryId = resData?.enquiryId || "";
-      } else {
-        console.warn("[VERCEL CONTACT API] Receiver submission response:", receiverResponse.status, resData);
-      }
-    } catch (recvErr) {
-      console.warn("[VERCEL CONTACT API] Receiver delivery attempt note:", recvErr);
     }
 
-    // Optional email backup via Resend if key is configured
-    const targetEmail = process.env.SENDER_EMAIL || "nnyakunuwa@gmail.com";
+    // Optional email notification; failure here must not invalidate a successfully stored Relay lead.
     if (process.env.RESEND_API_KEY) {
       try {
         const { Resend } = await import('resend');
         const resend = new Resend(process.env.RESEND_API_KEY);
         await resend.emails.send({
           from: 'Gipping Studios <onboarding@resend.dev>',
-          to: [targetEmail],
+          to: [process.env.SENDER_EMAIL || 'gippingstudios@outlook.com'],
           replyTo: clientEmail,
-          subject: `🔥 New Project Enquiry: ${clientName} (${clientBiz || 'Gipping Studios'})`,
-          text: `Name: ${clientName}\nEmail: ${clientEmail}\nPhone: ${clientPhone || 'N/A'}\nBusiness: ${clientBiz || 'N/A'}\nWebsite: ${clientWebsite || 'N/A'}\nService: ${clientService}\nBudget: ${clientBudget}\nTimeframe: ${clientTimeframe}\n\nMessage:\n${clientDesc}`
+          subject: `New Project Enquiry: ${clientName}`,
+          text: `Name: ${clientName}\nEmail: ${clientEmail}\nPhone: ${clientPhone || 'N/A'}\nBusiness: ${clientBiz || 'N/A'}\nWebsite: ${clientWebsite || 'N/A'}\nService: ${clientService}\nBudget: ${clientBudget}\nTimeframe: ${clientTimeframe}\n\nMessage:\n${clientDesc}`,
         });
       } catch (emailErr) {
-        console.warn("[VERCEL CONTACT API] Optional Resend email skipped/note:", emailErr);
+        console.warn('[GIPPING] Optional email notification failed:', emailErr);
       }
     }
 
-    return res.status(200).json({
+    return res.status(201).json({
       success: true,
-      enquiryId: returnedEnquiryId || "enq_" + Math.random().toString(36).substring(2, 10),
-      message: "Enquiry submitted successfully to Ndinashe Nyakunuwa."
+      enquiryId: relayData.enquiryId,
+      message: 'Enquiry submitted successfully.',
     });
   } catch (error) {
-    console.error("Submission error:", error);
+    console.error('[GIPPING] Submission error:', error);
     return res.status(500).json({
       success: false,
-      error: error instanceof Error ? error.message : "Something went wrong while sending your message. Please try again."
+      error: 'Something went wrong while sending your message. Please try again.',
     });
   }
 }
