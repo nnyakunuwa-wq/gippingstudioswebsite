@@ -1,0 +1,6 @@
+{
+  "name": "Gipping Studios",
+  "description": "Custom web design and development studio based in Suffolk, UK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

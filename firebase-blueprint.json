@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "PortfolioItem": {
+      "title": "Portfolio Item",
+      "description": "A project displayed in the portfolio.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "link": { "type": "string", "maxLength": 200 },
+        "tags": { "type": "array", "items": { "type": "string", "maxLength": 50 } },
+        "order": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "description", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "A client testimonial.",
+      "type": "object",
+      "properties": {
+        "client": { "type": "string", "maxLength": 100 },
+        "business": { "type": "string", "maxLength": 100 },
+        "quote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["client", "business", "quote", "createdAt"]
+    },
+    "Package": {
+      "title": "Service Package",
+      "description": "A pricing package for services.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "price": { "type": "string", "maxLength": 50 },
+        "description": { "type": "string", "maxLength": 300 },
+        "features": { "type": "array", "items": { "type": "string", "maxLength": 100 } },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "price"]
+    },
+    "Content": {
+      "title": "Site Content",
+      "description": "General site content (like bio).",
+      "type": "object",
+      "properties": {
+        "aboutBio": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    "Subscriber": {
+      "title": "Newsletter Subscriber",
+      "description": "A user subscribed to the newsletter.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 150 },
+        "subscribedAt": { "type": "number" }
+      },
+      "required": ["email", "subscribedAt"]
+    },
+    "RelayEvent": {
+      "title": "Relay Lead & Enquiry Event",
+      "description": "Live enquiry and booking events routed to Relay inboxes.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "maxLength": 100 },
+        "type": { "type": "string", "maxLength": 50 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "priority": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "maxLength": 30 },
+        "leadStage": { "type": "string", "maxLength": 30 },
+        "customerId": { "type": "string", "maxLength": 100 },
+        "customerName": { "type": "string", "maxLength": 150 },
+        "customerPhone": { "type": "string", "maxLength": 50 },
+        "customerEmail": { "type": "string", "maxLength": 150 },
+        "timestamp": { "type": "string", "maxLength": 50 },
+        "aiSummary": { "type": "string", "maxLength": 1000 },
+        "aiDraftReply": { "type": "string", "maxLength": 2000 }
+      },
+      "required": ["workspaceId", "customerName", "customerEmail", "timestamp"]
+    }
+  },
+  "firestore": {
+    "portfolio": {
+      "schema": "PortfolioItem",
+      "description": "Collection of portfolio projects."
+    },
+    "testimonials": {
+      "schema": "Testimonial",
+      "description": "Collection of client testimonials."
+    },
+    "packages": {
+      "schema": "Package",
+      "description": "Collection of service packages."
+    },
+    "settings": {
+      "schema": "Content",
+      "description": "Site global content settings (e.g., bio)."
+    },
+    "subscribers": {
+      "schema": "Subscriber",
+      "description": "Collection of newsletter subscribers."
+    },
+    "relay_events": {
+      "schema": "RelayEvent",
+      "description": "Collection of real-time Relay inbox events and leads."
+    },
+    "inquiries": {
+      "schema": "RelayEvent",
+      "description": "Collection of incoming customer enquiries."
+    }
+  }
+}
