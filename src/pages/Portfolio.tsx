@@ -25,7 +25,7 @@ export function Portfolio() {
               animate={{ opacity: 1, y: 0 }}
               className="text-4xl sm:text-6xl md:text-8xl lg:text-[100px] font-extrabold tracking-tighter leading-[0.9] uppercase"
             >
-              SELECTED WORK,<br />BUILT FOR GROWTH.
+              RECENT WORK FOR<br />LOCAL BUSINESSES.
             </motion.h1>
           </div>
           <div className="flex flex-col justify-between items-start md:items-end gap-4">
@@ -33,7 +33,7 @@ export function Portfolio() {
               Active Projects: {portfolio.length < 10 ? `0${portfolio.length}` : portfolio.length}
             </div>
             <p className="text-base sm:text-lg md:text-xl md:text-right max-w-md font-medium leading-snug">
-              Every site we build is tailored for local business success, high performance, and smooth customer experience.
+              Every website is built from scratch to look sharp, load quickly, and help local businesses win more customers.
             </p>
           </div>
         </div>

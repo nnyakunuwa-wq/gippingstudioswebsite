@@ -179,7 +179,7 @@ export function About() {
               <span className="text-slate-400">&bull; STOWMARKET, SUFFOLK</span>
             </div>
             <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold uppercase tracking-tighter leading-[0.92] text-white">
-              PROUDLY BEHIND THE MOST RELIABLE LOCAL WEBSITES, BRAND EXPERIENCES AND DIGITAL PLACES IN SUFFOLK.
+              BUILT FOR LOCAL SHOPS, TRADES, AND SMALL BUSINESSES ACROSS SUFFOLK.
             </h2>
             <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 sm:gap-4 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-slate-400">
               <span className="text-amber-400 font-bold">&rarr; CRAFTED BY NDINASHE (LEAD DEV)</span>
@@ -208,7 +208,7 @@ export function About() {
             </div>
             <h4 className="text-xl font-extrabold uppercase tracking-tight mb-2">Modern Code</h4>
             <p className="text-sm opacity-80 leading-relaxed font-medium">
-              Built using cutting-edge web tools so your pages load instantly on iPhones, Androids, and laptops.
+              Built with modern tools so your pages load quickly on iPhones, Androids, and laptops.
             </p>
           </div>
 
@@ -297,12 +297,12 @@ export function About() {
           </div>
           <div className="group border-2 border-brand-navy p-6 sm:p-8 bg-white shadow-md hover:shadow-2xl transition-all">
              <div className="font-mono text-xs font-extrabold text-amber-800 mb-4 flex items-center justify-between">
-               <span>03 // TRANSPARENT PROCESS</span>
+               <span>03 // CLEAR &amp; HONEST</span>
                <ShieldCheck className="w-4 h-4 text-brand-navy" />
              </div>
-             <h3 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight mb-2 sm:mb-3">Transparent Process</h3>
+             <h3 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight mb-2 sm:mb-3">Clear &amp; Honest</h3>
              <p className="opacity-80 text-sm leading-relaxed font-medium">
-               No hidden fees, no surprise costs, and zero confusing tech terminology. We keep you updated at every step.
+               No hidden fees, no surprise bills, and no confusing tech talk. I keep you updated at every step.
              </p>
           </div>
           <div className="group border-2 border-brand-navy p-6 sm:p-8 bg-white shadow-md hover:shadow-2xl transition-all">

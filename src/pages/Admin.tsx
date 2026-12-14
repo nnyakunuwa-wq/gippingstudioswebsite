@@ -466,7 +466,7 @@ export function Admin() {
               <form onSubmit={addPackage} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input name="name" placeholder="Package Name" required className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
-                  <input name="price" placeholder="Price (e.g. £550)" required className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
+                  <input name="price" placeholder="Price (e.g. £249)" required className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
                 </div>
                 <input name="description" placeholder="Short Description" required className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
                 <textarea name="features" placeholder="Features (one per line)" rows={5} className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />

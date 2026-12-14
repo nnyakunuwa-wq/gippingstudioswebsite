@@ -1,4 +1,5 @@
-import { useState, FormEvent, useRef } from "react";
+import { useState, FormEvent, useRef, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
 import { db } from "../lib/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
@@ -26,41 +27,60 @@ import {
 } from "lucide-react";
 
 const SERVICE_OPTIONS = [
-  "Small Business Website (3-5 pages)",
-  "E-Commerce Online Shop",
-  "Website Redesign & Refresh",
-  "Single Landing Page",
-  "Custom Web Application"
+  "01. Starter (£149)",
+  "02. Business (£249)",
+  "03. Premium (£399)",
+  "04. Booking (£599)",
+  "Custom Website / Other"
 ];
 
 const BUDGET_OPTIONS = [
-  "Under £500",
-  "£500 - £1,000",
-  "£1,000 - £2,500",
-  "Flexible / Negotiable"
+  "£149 - £249",
+  "£250 - £450",
+  "£500 - £750+",
+  "Flexible / Open to chat"
 ];
 
 const TIMELINE_OPTIONS = [
   "ASAP (1-2 Weeks)",
   "Within 1 Month",
-  "Flexible / Planning Phase"
+  "Flexible / Just exploring"
 ];
 
 const QUICK_PROMPTS = [
   "Need a clean multi-page website for my local trade business in Suffolk.",
-  "Looking to redesign our existing website to boost local leads.",
-  "Want an online shop to sell products directly to customers.",
-  "Hi Ndinashe! I have a general question about web design services."
+  "Looking to refresh our existing website so it brings in more local enquiries.",
+  "Want a website with a dedicated booking app and appointment alerts.",
+  "Hi Ndinashe, I have a quick question about getting a website built."
 ];
 
 export function Contact() {
   const { settings } = useAppData();
+  const [searchParams] = useSearchParams();
   const [mode, setMode] = useState<"builder" | "quick">("builder");
-  const [selectedService, setSelectedService] = useState<string>("Small Business Website (3-5 pages)");
-  const [selectedBudget, setSelectedBudget] = useState<string>("£500 - £1,000");
+  const [selectedService, setSelectedService] = useState<string>("02. Business (£249)");
+  const [selectedBudget, setSelectedBudget] = useState<string>("£250 - £450");
   const [selectedTimeline, setSelectedTimeline] = useState<string>("ASAP (1-2 Weeks)");
   const [message, setMessage] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
+
+  useEffect(() => {
+    const pkgParam = searchParams.get("package")?.toLowerCase();
+    if (!pkgParam) return;
+    if (pkgParam.includes("starter")) {
+      setSelectedService("01. Starter (£149)");
+      setSelectedBudget("£149 - £249");
+    } else if (pkgParam.includes("business")) {
+      setSelectedService("02. Business (£249)");
+      setSelectedBudget("£250 - £450");
+    } else if (pkgParam.includes("premium")) {
+      setSelectedService("03. Premium (£399)");
+      setSelectedBudget("£250 - £450");
+    } else if (pkgParam.includes("booking")) {
+      setSelectedService("04. Booking (£599)");
+      setSelectedBudget("£500 - £750+");
+    }
+  }, [searchParams]);
   
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [submittedReceiptId, setSubmittedReceiptId] = useState<string>("");
@@ -221,7 +241,7 @@ export function Contact() {
             </motion.h1>
 
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-700 font-medium">
-              Ready to launch or upgrade your website in Stowmarket, Ipswich, or across Suffolk? Choose an inquiry format below to customize your project details, request a quote, or ask a question.
+              Need a new website or a refresh for your business in Stowmarket, Ipswich, or anywhere in Suffolk? Pick a package below or drop me a quick message, and I will get back to you within 24 hours.
             </p>
           </div>
 
@@ -291,11 +311,11 @@ export function Contact() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b-2 border-brand-navy">
               <div>
                 <span className="font-mono text-[11px] font-extrabold uppercase tracking-widest text-amber-700 block mb-1">
-                  PROJECT SPECIFICATION &amp; QUOTE
+                  TELL ME WHAT YOU NEED
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-brand-navy flex items-center gap-2">
                   <SlidersHorizontal className="w-6 h-6 text-amber-600" />
-                  Project Inquiry
+                  Start a Chat
                 </h2>
               </div>
 
@@ -311,7 +331,7 @@ export function Contact() {
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Spec Builder</span>
+                  <span>Package Picker</span>
                 </button>
                 <button
                   type="button"
@@ -323,7 +343,7 @@ export function Contact() {
                   }`}
                 >
                   <Zap className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Quick Note</span>
+                  <span>Quick Message</span>
                 </button>
               </div>
             </div>
@@ -477,7 +497,7 @@ export function Contact() {
                 {/* Quick Prompts */}
                 <div>
                   <span className="font-mono text-[10px] font-extrabold uppercase tracking-widest text-slate-500 block mb-2">
-                    QUICK PROMPTS (CLICK TO INSERT INTO MESSAGE):
+                    NOT SURE WHAT TO WRITE? CLICK ONE OF THESE:
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {QUICK_PROMPTS.map((promptText, idx) => (
@@ -642,14 +662,14 @@ export function Contact() {
                     </>
                   ) : (
                     <>
-                      <span>SUBMIT INQUIRY TO NDINASHE</span>
+                      <span>SEND MESSAGE TO NDINASHE</span>
                       <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </>
                   )}
                 </button>
 
                 <p className="font-mono text-[11px] text-slate-500 text-center uppercase tracking-widest pt-1">
-                  🔒 Confidential &bull; 24-Hour Direct Response &bull; No Obligation
+                  🔒 Direct to Ndinashe &bull; Reply within 24 hours &bull; No pressure
                 </p>
 
               </form>

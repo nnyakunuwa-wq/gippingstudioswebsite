@@ -11,37 +11,37 @@ export interface FaqItem {
 const faqData: FaqItem[] = [
   {
     question: "What web design services does Gipping Studios offer?",
-    answer: "Gipping Studios provides custom web design, front-end development, mobile optimization, website redesigns, and basic local SEO setup for small businesses, trades, and creators across Stowmarket, Ipswich, Bury St Edmunds, and throughout Suffolk.",
+    answer: "I build custom websites, mobile-friendly business sites, redesigns, booking apps, and basic local SEO setups for small businesses, trades, and shops across Stowmarket, Ipswich, Bury St Edmunds, and Suffolk.",
     category: "Services"
   },
   {
     question: "How long does it take to build and launch a new website?",
-    answer: "Most custom business websites are completed within 1 to 2 weeks. Smaller single-page sites or landing pages can be delivered even faster. We establish a clear timeline at project kickoff and keep you updated every step of the way.",
+    answer: "Most business websites take around 1 to 2 weeks from start to finish. Smaller one-page sites can often be ready even sooner. We agree on a clear timeframe up front and I keep you updated along the way.",
     category: "Timeline"
   },
   {
-    question: "How does pricing work and are these base prices?",
-    answer: "Yes, all package prices listed on our site are BASE STARTING PRICES. Because every business is unique, final quotes are tailored to your required scope and feature set. All base prices are 100% open to negotiation, with zero hidden fees!",
+    question: "How does pricing work?",
+    answer: "All prices listed on the site are starting prices. Every business needs slightly different things, so I tailor the final quote to what you actually want. If you're working to a tighter budget, just let me know and we can work around it.",
     category: "Pricing"
   },
   {
     question: "Will my website work on iPhones, Androids, and tablets?",
-    answer: "Yes, absolutely! All websites crafted at Gipping Studios are built mobile-first. They load quickly and adapt fluidly to screen sizes from smartphone displays to widescreen desktop monitors.",
+    answer: "Yes, every site I build is designed for phones first. Your pages will load fast and look great on iPhones, Android phones, tablets, and desktop screens.",
     category: "Technical"
   },
   {
     question: "Do I own my domain name, content, and website code?",
-    answer: "100% yes. Once the site is complete and delivered, you retain complete ownership of all website source files, branding assets, and domain credentials. You are never tied to a proprietary platform.",
+    answer: "Yes, 100%. Once your site is finished, you own your domain name, photos, text, and website code completely. You're never locked into a platform.",
     category: "Ownership"
   },
   {
-    question: "Why choose a local Stowmarket web developer over a big agency?",
-    answer: "Working locally means direct, personal communication with zero corporate jargon, faster turnaround times, and lower overhead costs passed directly to you. We understand the local Suffolk market and care about helping local businesses succeed online.",
+    question: "Why work with a local Stowmarket developer instead of a big agency?",
+    answer: "You deal directly with the person building your site, with no sales teams, no tech jargon, and faster replies. Because I keep my overheads low, you get agency-quality work at a fair local price.",
     category: "About Us"
   },
   {
-    question: "How do we get started on my web project?",
-    answer: "Simply drop us a line via our contact form or send an email explaining what you need. We'll reply within 24 hours with a straightforward proposal and clear next steps—no pressure or sales pitches.",
+    question: "How do we get started?",
+    answer: "Just send a quick message through the contact form or drop me an email with a few lines about your business. I'll reply within 24 hours with a simple plan and next steps, with no pressure or hard sell.",
     category: "Process"
   }
 ];

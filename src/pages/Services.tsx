@@ -12,9 +12,9 @@ export function Services() {
   const [hoveredPkg, setHoveredPkg] = useState<string | null>(null);
 
   const steps = [
-    { num: "01", title: "Discovery & Plan", desc: "We discuss your business goals, target audience, and preferred style in plain, straightforward English." },
-    { num: "02", title: "Design & Build", desc: "We craft your custom layout, optimize images, and ensure flawless performance across mobile and desktop." },
-    { num: "03", title: "Launch & Support", desc: "We deploy your website live to the web, set up domain routing, and ensure everything runs smoothly." },
+    { num: "01", title: "Quick Chat & Plan", desc: "We talk through what your business does, what you want on the site, and the style you like, all in plain English." },
+    { num: "02", title: "Design & Build", desc: "I design and build your website from scratch, add your photos and details, and test it properly on phones and laptops." },
+    { num: "03", title: "Go Live & Handover", desc: "We hook up your domain, put the site live, and make sure you are happy with everything before the final payment." },
   ];
 
   return (
@@ -26,22 +26,22 @@ export function Services() {
           <div>
             <div className="font-mono text-xs font-extrabold uppercase tracking-widest flex items-center gap-2 mb-3 text-amber-800">
               <Sparkles className="w-4 h-4" />
-              <span>03 / Base Packages & Pricing</span>
+              <span>03 / Packages &amp; Pricing</span>
             </div>
             <motion.h1 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-4xl sm:text-6xl md:text-7xl lg:text-[100px] font-extrabold uppercase tracking-tighter leading-[0.9]"
             >
-              CLEAR, BASE PRICING.
+              CLEAR, HONEST PRICING.
             </motion.h1>
           </div>
           <div className="flex flex-col items-start md:items-end gap-2">
             <span className="bg-amber-500 text-brand-navy font-mono text-[11px] sm:text-xs font-extrabold uppercase tracking-widest px-3 py-1.5 border border-brand-navy shadow-sm">
-              🤝 ALL BASE PRICES ARE 100% NEGOTIABLE
+              🤝 OPEN TO CHAT ON BUDGET
             </span>
             <p className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest opacity-80 max-w-xs md:text-right">
-              Starting base rates &bull; 50% Upfront, 50% On Delivery &bull; Tailored Quotes Available
+              Starting prices &bull; 50% upfront, 50% when you launch &bull; Custom quotes welcome
             </p>
           </div>
         </div>
@@ -49,20 +49,21 @@ export function Services() {
         {/* Price Negotiable Highlight Banner */}
         <div className="bg-amber-500/15 border-2 border-brand-navy p-4 sm:p-5 mb-8 text-center font-mono text-xs md:text-sm font-extrabold uppercase tracking-widest text-brand-navy flex flex-col sm:flex-row items-center justify-center gap-3 shadow-md">
           <span className="bg-amber-500 text-brand-navy px-2.5 py-0.5 border border-brand-navy font-black text-xs">
-            BASE PRICING NOTICE
+            PRICING NOTE
           </span>
           <span>
-            All prices listed are <strong>BASE STARTING PRICES</strong>. Your final quote depends on custom scope and requirements, and is <strong>always open to negotiation</strong> to suit your budget!
+            These are <strong>starting prices</strong>, not fixed boxes. Need something different or working to a tighter budget? Just ask and we can work it out.
           </span>
           <Link to="/contact" className="underline font-black hover:text-amber-800 whitespace-nowrap ml-1 min-h-[36px] flex items-center">
-            TALK TO NDINASHE &rarr;
+            CHAT WITH NDINASHE &rarr;
           </Link>
         </div>
 
         {/* Packages Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {packages.map((pkg, i) => {
-            const isFeatured = i === 1 || pkg.name.toLowerCase().includes("growth") || pkg.name.toLowerCase().includes("popular");
+            const isFeatured = i === 1 || pkg.name.toLowerCase().includes("business") || pkg.name.toLowerCase().includes("popular");
+            const pkgNumber = String(i + 1).padStart(2, "0");
             return (
               <motion.div 
                 key={pkg.name}
@@ -79,7 +80,7 @@ export function Services() {
               >
                 {isFeatured && (
                   <div className="absolute -top-3.5 right-4 sm:right-6 bg-amber-500 text-brand-navy font-mono text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 shadow-md border border-brand-navy flex items-center gap-1">
-                    <Zap className="w-3 h-3 fill-brand-navy" /> POPULAR CHOICE
+                    <Zap className="w-3 h-3 fill-brand-navy" /> MOST POPULAR
                   </div>
                 )}
 
@@ -89,16 +90,18 @@ export function Services() {
                       ? "bg-amber-400/20 text-amber-300 border-amber-400/40" 
                       : "bg-slate-100 text-slate-700 border-slate-300"
                   }`}>
-                    BASE STARTING RATE
+                    PACKAGE {pkgNumber}
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tighter mb-1">{pkg.name}</h3>
-                <p className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tighter mb-1 text-amber-800 dark:text-amber-400">
-                  {pkg.price.startsWith("From") ? pkg.price : `From ${pkg.price}`}
+                <h3 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tighter mb-1">
+                  {pkgNumber}. {pkg.name}
+                </h3>
+                <p className={`text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tighter mb-1 ${isFeatured ? "text-amber-400" : "text-amber-800"}`}>
+                  {pkg.price}
                 </p>
                 <p className={`font-mono text-[10px] uppercase font-bold tracking-wider mb-4 ${isFeatured ? "text-amber-300" : "text-amber-800"}`}>
-                  * Base price (Tailored to your scope)
+                  * Starting price, tailored to your project
                 </p>
                 
                 <p className={`text-sm mb-6 min-h-[48px] leading-relaxed font-medium ${isFeatured ? "opacity-90 text-slate-200" : "opacity-75"}`}>
@@ -106,7 +109,7 @@ export function Services() {
                 </p>
                 
                 <ul className="space-y-3 mb-8 flex-grow border-t border-current/20 pt-6">
-                  {pkg.features.map((feature) => (
+                  {pkg.features?.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold">
                       <span className={`p-1 rounded-full text-xs font-bold mt-0.5 flex-shrink-0 ${isFeatured ? "bg-amber-400 text-brand-navy" : "bg-brand-navy text-white"}`}>
                         <Check className="w-3 h-3 stroke-[3]" />
@@ -117,14 +120,14 @@ export function Services() {
                 </ul>
                 
                 <Link 
-                  to="/contact" 
-                  className={`font-mono text-xs tracking-widest uppercase py-3.5 px-4 text-center font-extrabold transition-all border-2 block shadow-md min-h-[44px] flex items-center justify-center ${
+                  to={`/contact?package=${encodeURIComponent(pkg.name)}`} 
+                  className={`font-mono text-xs tracking-widest uppercase py-3.5 px-4 text-center font-extrabold transition-all border-2 shadow-md min-h-[44px] flex items-center justify-center ${
                     isFeatured 
                       ? "bg-white text-brand-navy border-white hover:bg-amber-400 hover:border-amber-400" 
                       : "bg-brand-navy text-white border-brand-navy hover:bg-black"
                   }`}
                 >
-                  GET A BASE QUOTE
+                  GET A QUOTE
                 </Link>
               </motion.div>
             );
@@ -137,19 +140,19 @@ export function Services() {
             <div className="lg:col-span-5 space-y-6">
               <div className="font-mono text-xs font-extrabold uppercase tracking-widest text-amber-800 flex items-center gap-2">
                 <Layers className="w-4 h-4" />
-                <span>Our Workflow</span>
+                <span>How It Works</span>
               </div>
               <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter uppercase leading-none">
                 HOW WE BUILD YOUR WEBSITE IN 3 STEPS
               </h2>
               <p className="text-lg opacity-80 leading-relaxed font-medium">
-                We make getting your new website completely stress-free. From initial call to launch, we guide you every step of the way in Stowmarket & Suffolk.
+                Getting a new website shouldn't feel complicated. From our first chat to launch day, I take care of the technical side and keep things simple.
               </p>
               <img src={studioCraft} alt="Studio Crafting Process" referrerPolicy="no-referrer" className="w-full h-48 object-cover border border-brand-navy/20 shadow-lg mt-4 hidden sm:block" />
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              {steps.map((step, idx) => (
+              {steps.map((step) => (
                 <div key={step.num} className="p-6 bg-brand-bg border-2 border-brand-navy flex flex-col sm:flex-row gap-6 items-start hover:bg-amber-500/10 transition-colors">
                   <div className="font-mono text-2xl font-extrabold text-white bg-brand-navy px-4 py-2 flex-shrink-0">
                     {step.num}
@@ -164,20 +167,20 @@ export function Services() {
           </div>
         </section>
 
-        {/* Screenshot 1 & 5 Style: Dark Split Section "WHO WE HELP // WHAT WE DO" */}
+        {/* Dark Split Section */}
         <section className="mt-24 bg-[#111317] text-white border-2 border-brand-navy shadow-2xl overflow-hidden grid lg:grid-cols-12 relative">
           <div className="lg:col-span-7 p-8 md:p-16 flex flex-col justify-between space-y-10">
             <div>
               <div className="flex items-center justify-between font-mono text-xs font-bold uppercase tracking-widest text-amber-400 mb-6 border-b border-white/15 pb-4">
-                <span>02 // WHO WE HELP & WHAT IS INCLUDED</span>
+                <span>02 // WHO WE HELP &amp; WHAT YOU GET</span>
                 <span className="text-white">BASED IN STOWMARKET</span>
               </div>
 
               <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tighter leading-[0.92] text-white mb-6">
-                WE CRAFT DIGITAL EXPERIENCES PEOPLE SEEK OUT BEFORE THEY KNOW WHY.
+                WEBSITES BUILT FOR REAL LOCAL BUSINESSES.
               </h2>
 
-              {/* Two Column List (Screenshot 1 Style) */}
+              {/* Two Column List */}
               <div className="grid md:grid-cols-2 gap-8 border-t border-white/15 pt-8">
                 <div>
                   <h4 className="font-mono text-xs uppercase tracking-widest text-amber-400 font-bold mb-4">
@@ -185,8 +188,8 @@ export function Services() {
                   </h4>
                   <ul className="space-y-3 font-mono text-xs uppercase tracking-wider text-slate-300">
                     <li className="flex items-center gap-2">&rarr; Stowmarket Local Businesses</li>
-                    <li className="flex items-center gap-2">&rarr; Suffolk Trades & Shops</li>
-                    <li className="flex items-center gap-2">&rarr; Hospitality & Restaurants</li>
+                    <li className="flex items-center gap-2">&rarr; Suffolk Trades &amp; Shops</li>
+                    <li className="flex items-center gap-2">&rarr; Salons, Cafes &amp; Hospitality</li>
                     <li className="flex items-center gap-2">&rarr; Independent Startups</li>
                   </ul>
                 </div>
@@ -196,10 +199,10 @@ export function Services() {
                     [ WHAT WE DO ]
                   </h4>
                   <ul className="space-y-3 font-mono text-xs uppercase tracking-wider text-slate-300">
-                    <li className="flex items-center gap-2"><span className="text-amber-400 font-serif font-bold">I.</span> Custom Responsive Code</li>
-                    <li className="flex items-center gap-2"><span className="text-amber-400 font-serif font-bold">II.</span> Search & Google Maps Setup</li>
-                    <li className="flex items-center gap-2"><span className="text-amber-400 font-serif font-bold">III.</span> High-Speed Cloud Hosting</li>
-                    <li className="flex items-center gap-2"><span className="text-amber-400 font-serif font-bold">IV.</span> Plain English Communication</li>
+                    <li className="flex items-center gap-2"><span className="text-amber-400 font-serif font-bold">I.</span> Hand-Coded Responsive Sites</li>
+                    <li className="flex items-center gap-2"><span className="text-amber-400 font-serif font-bold">II.</span> Google &amp; Local Search Setup</li>
+                    <li className="flex items-center gap-2"><span className="text-amber-400 font-serif font-bold">III.</span> Fast Hosting Included</li>
+                    <li className="flex items-center gap-2"><span className="text-amber-400 font-serif font-bold">IV.</span> Plain English Support</li>
                   </ul>
                 </div>
               </div>
@@ -207,7 +210,7 @@ export function Services() {
 
             <div className="pt-6 flex items-center justify-between border-t border-white/15 font-mono text-xs uppercase tracking-widest text-slate-400">
               <Link to="/contact" className="text-amber-400 hover:underline flex items-center gap-2 font-bold">
-                &rarr; BOOK YOUR FREE CONSULTATION
+                &rarr; BOOK A FREE CHAT
               </Link>
               <span>Stowmarket, Suffolk</span>
             </div>
@@ -223,10 +226,10 @@ export function Services() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 text-white">
               <span className="bg-amber-500 text-brand-navy font-mono text-xs font-extrabold uppercase px-3 py-1 tracking-widest inline-block mb-2">
-                Suffolk Heritage
+                Local Studio
               </span>
               <h4 className="text-2xl font-extrabold uppercase tracking-tight text-white">
-                Woodbridge & Gipping Inspired
+                Built in Suffolk for Suffolk
               </h4>
             </div>
           </div>
@@ -237,7 +240,7 @@ export function Services() {
           <div className="bg-white p-8 border-2 border-brand-navy shadow-lg">
             <h2 className="text-3xl font-extrabold tracking-tighter uppercase mb-8 flex items-center gap-3">
               <Sparkles className="w-6 h-6 text-amber-800" />
-              Popular Addons
+              Useful Extras
             </h2>
             <div className="space-y-6">
               {addons.map((addon) => (
@@ -259,11 +262,11 @@ export function Services() {
             </h2>
             <div className="space-y-6">
               {[
-                "All package rates listed are BASE STARTING PRICES tailored to your project scope.",
-                "Base package prices are 100% negotiable to fit your specific business budget.",
-                "Client keeps their existing domain, or we can set one up at cost.",
-                "Ultra-fast cloud hosting is included at no extra cost.",
-                "Payment structure: 50% upfront deposit, 50% on final delivery.",
+                "Every price listed is a starting price based on what your site needs.",
+                "Working to a tighter budget? Just say so and we can adjust the plan.",
+                "You keep your existing domain, or I can help you set up a new one at cost.",
+                "Fast cloud hosting setup is included at no extra cost.",
+                "Simple 50/50 split: half upfront to start, half when your site goes live.",
               ].map((text, i) => (
                 <p key={i} className="flex items-start gap-4 text-sm font-semibold opacity-90 border-b border-brand-navy/15 pb-6">
                   <span className="bg-brand-navy text-white font-mono font-bold text-xs px-2 py-1 flex-shrink-0">0{i+1}</span>

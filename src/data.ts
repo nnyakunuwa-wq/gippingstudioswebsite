@@ -1,48 +1,56 @@
 export const packages = [
   {
     name: "Starter",
-    price: "From £75",
-    description: "Base starting package for a clean, single-page web presence.",
-    features: ["1 page layout", "Contact info & Google Map", "Photos / gallery", "Base starting price"],
-  },
-  {
-    name: "Standard",
-    price: "From £225",
-    description: "Base starting package for a complete multi-page site for growing businesses.",
+    price: "£149",
+    description: "Everything a small business needs on one clean, fast page.",
     features: [
-      "3 to 5 pages (Home, About, Services, Contact)",
-      "Interactive contact form",
-      "Base starting price",
+      "One-page website",
+      "Mobile-friendly design",
+      "Contact details",
+      "Instagram integration",
     ],
   },
   {
-    name: "Plus",
-    price: "From £350",
-    description: "Base starting package with enhanced functionality and dynamic features.",
+    name: "Business",
+    price: "£249",
+    description: "Our most popular option. A complete custom website built for growing businesses.",
     features: [
-      "Everything in Standard",
-      "Booking calendar integration",
-      "Event listings or blog functionality",
-      "Base starting price",
+      "Up to 5 pages",
+      "Custom design",
+      "Services and pricing",
+      "Contact forms",
+      "Basic SEO",
     ],
   },
   {
-    name: "Shop",
-    price: "From £550",
-    description: "Base starting package to launch an online store with full e-commerce capabilities.",
+    name: "Premium",
+    price: "£399",
+    description: "A larger bespoke site with smooth animations, a photo gallery, and stronger SEO.",
     features: [
-      "Everything in Plus",
-      "Online store & catalog",
-      "Secure checkout & payments",
-      "Base starting price",
+      "Up to 8 pages",
+      "Bespoke design",
+      "Advanced animations",
+      "Image gallery",
+      "Enhanced SEO",
+    ],
+  },
+  {
+    name: "Booking",
+    price: "£599",
+    description: "A full website plus a dedicated booking app so customers can book and you get instant alerts.",
+    features: [
+      "Professional website",
+      "Dedicated booking PWA",
+      "Owner dashboard",
+      "Push notifications",
+      "Appointment management",
     ],
   },
 ];
 
 export const addons = [
-  { name: "Logo / Basic Branding Design", price: "From £20", description: "Base starting price for custom logo mark & palette" },
-  { name: "Extra Page", price: "From £45", description: "Base rate per additional custom content page" },
-  { name: "Monthly Care Plan", description: "Ongoing edits, updates, backups and revisions", price: "From £5/mo (billed annually)" },
+  { name: "Logo & Colour Palette", price: "From £20", description: "A clean custom logo mark and matching brand colours" },
+  { name: "Monthly Care Plan", description: "Ongoing edits, updates, backups, and changes whenever you need them", price: "From £5/mo (billed annually)" },
 ];
 
 export const portfolioItems = [

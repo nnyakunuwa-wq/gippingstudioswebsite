@@ -339,30 +339,30 @@ export function Home() {
               </div>
 
               <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-tighter leading-[0.95] text-white mb-6">
-                WE CREATE WEBSITES AND DIGITAL EXPERIENCES PEOPLE SEEK OUT BEFORE THEY KNOW WHY.
+                WEBSITES BUILT TO MAKE LOCAL BUSINESSES EASY TO TRUST AND EASY TO BOOK.
               </h2>
 
               <p className="text-slate-300 text-sm sm:text-base md:text-lg font-medium leading-relaxed max-w-2xl mb-8">
-                People don't notice a business website just because it exists. They notice it because it gives them a genuine reason to stay. From brand identity to high-speed code, we build digital work that earns trust.
+                People decide within seconds whether they trust a business online. I build fast, straightforward websites that clearly show what you do and make it easy for customers to get in touch.
               </p>
 
               {/* Roman Numerals List (Screenshot 5 Style) */}
               <div className="border-t border-white/15 pt-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs sm:text-sm uppercase tracking-wider">
                   <span className="text-amber-400 font-serif italic font-bold text-base">I</span>
-                  <span className="font-bold text-white text-right">Brand Identity & Visual Systems</span>
+                  <span className="font-bold text-white text-right">Clean Design &amp; Visual Branding</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs sm:text-sm uppercase tracking-wider">
                   <span className="text-amber-400 font-serif italic font-bold text-base">II</span>
-                  <span className="font-bold text-white text-right">High-Speed Custom Web Development</span>
+                  <span className="font-bold text-white text-right">Fast Custom-Built Websites</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs sm:text-sm uppercase tracking-wider">
                   <span className="text-amber-400 font-serif italic font-bold text-base">III</span>
-                  <span className="font-bold text-white text-right">Mobile & Tablet Optimization</span>
+                  <span className="font-bold text-white text-right">Built for Phones &amp; Tablets First</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs sm:text-sm uppercase tracking-wider">
                   <span className="text-amber-400 font-serif italic font-bold text-base">IV</span>
-                  <span className="font-bold text-white text-right">Local Search & Google Setup</span>
+                  <span className="font-bold text-white text-right">Local Google &amp; SEO Setup</span>
                 </div>
               </div>
             </div>
@@ -413,7 +413,7 @@ export function Home() {
               <span>Full-Stack &bull; High Performance &bull; Mobile First</span>
             </div>
             <h2 className="text-white font-extrabold text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-center tracking-tighter uppercase leading-[0.95]">
-              CREATING WEBSITES, DIGITAL EXPERIENCES, AND BRAND IDENTITIES FROM CONCEPT DESIGN TO LAUNCH AND BEYOND.
+              WEBSITES, BOOKING APPS, AND LOCAL BRANDING DESIGNED AND BUILT FROM SCRATCH IN SUFFOLK.
             </h2>
           </div>
         </motion.div>
@@ -512,7 +512,7 @@ export function Home() {
               <span>Open for New Projects</span>
             </div>
             <h3 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tighter uppercase leading-[0.95]">
-              READY TO ELEVATE YOUR ONLINE PRESENCE?
+              READY TO GET YOUR NEW WEBSITE LIVE?
             </h3>
           </div>
 

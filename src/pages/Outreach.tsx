@@ -15,7 +15,7 @@ export function Outreach({ embedded = false }: { embedded?: boolean } = {}) {
   const [activeView, setActiveView] = useState<"preview" | "code">("preview");
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
 
-  const emailSubject = `Free Website Sample for ${businessName} — Gipping Studios`;
+  const emailSubject = `Free Website Sample for ${businessName} - Gipping Studios`;
 
   // Standard production-ready inline HTML email template
   const generatedHtml = `<!DOCTYPE html>
@@ -160,7 +160,7 @@ I’m currently building my portfolio, so I’d like to design a website sample 
 If you love it and want to use it as your actual website, we can talk about taking it further. If not, absolutely no worries.
 
 You can see more about me and some of my work here:
-Gipping Studios — https://${websiteUrl}
+Gipping Studios - https://${websiteUrl}
 ${sampleUrl ? `Custom Sample Link: ${sampleUrl}\n` : ''}
 Being 14, I know I’m probably not the person you’d normally expect an email like this from! But I’m serious about what I do, and I’d really appreciate the opportunity to show you what I can create rather than asking you to take my word for it.
 

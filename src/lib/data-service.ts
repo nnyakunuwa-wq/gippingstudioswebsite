@@ -137,7 +137,7 @@ export function useAppData() {
     const unsubPackages = onSnapshot(
       query(collection(db, "packages"), orderBy("order")),
       (snap) => {
-        if (snap.empty && !initialLoadDone) {
+        if (snap.empty) {
           setPackages(defaultPackages.map((p, i) => ({ id: p.name.toLowerCase().replace(/\s+/g, '-'), ...p, order: i })));
         } else {
           setPackages(snap.docs.map(d => ({ id: d.id, ...d.data() } as Package)));
