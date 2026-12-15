@@ -1,48 +1,43 @@
 export function Privacy() {
   return (
-    <div className="pt-32 pb-20 px-6 md:px-12 text-foreground flex flex-col items-center flex-grow">
-      <div className="max-w-4xl w-full">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-12 flex items-center gap-4">
-          <span className="w-6 h-6 bg-brand-accent inline-block"></span>
-          Privacy Policy
-        </h1>
-        <div className="prose prose-slate prose-lg max-w-none font-medium text-foreground/80 space-y-8">
-          <p className="font-mono text-sm uppercase tracking-widest opacity-60">Last updated: {new Date().toLocaleDateString()}</p>
-          
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">1. Introduction</h2>
-            <p>Welcome to Gipping Studios. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.</p>
+    <div className="pt-32 sm:pt-36 pb-20 px-5 sm:px-8 md:px-12 bg-[#F5F8FF] text-[#163237] flex flex-col items-center flex-grow">
+      <div className="max-w-3xl w-full space-y-10">
+        <div className="border-b border-[#163237]/10 pb-8 space-y-3">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+            Legal
+          </span>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em]">
+            Privacy Policy
+          </h1>
+          <p className="font-mono text-xs uppercase tracking-widest text-[#5C7378]">
+            Last updated: {new Date().toLocaleDateString()}
+          </p>
+        </div>
+
+        <div className="space-y-8 text-base leading-relaxed text-[#5C7378]">
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">1. Introduction</h2>
+            <p>Welcome to Gipping Studios. We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we look after your personal information when you visit our website or contact us about a project.</p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">2. The Data We Collect About You</h2>
-            <p>Personal data, or personal information, means any information about an individual from which that person can be identified. We may collect, use, store and transfer different kinds of personal data about you which we have grouped together follows:</p>
-            <ul className="list-disc pl-6 mt-4 space-y-2">
-              <li><strong>Identity Data</strong> includes first name, last name, username or similar identifier.</li>
-              <li><strong>Contact Data</strong> includes billing address, email address and telephone numbers.</li>
-              <li><strong>Technical Data</strong> includes internet protocol (IP) address, your login data, browser type and version, time zone setting and location, browser plug-in types and versions, operating system and platform and other technology on the devices you use to access this website.</li>
-              <li><strong>Usage Data</strong> includes information about how you use our website, products and services.</li>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">2. The Data We Collect</h2>
+            <p>When you submit an enquiry or browse our website, we may collect:</p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><strong className="text-[#163237]">Identity Data</strong> such as your name and business name.</li>
+              <li><strong className="text-[#163237]">Contact Data</strong> such as your email address, telephone number, and existing website URL.</li>
+              <li><strong className="text-[#163237]">Technical Data</strong> such as browser type, device screen size, and general usage information to keep our site fast and reliable.</li>
             </ul>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">3. How We Use Your Personal Data</h2>
-            <p>We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:</p>
-            <ul className="list-disc pl-6 mt-4 space-y-2">
-              <li>Where we need to perform the contract we are about to enter into or have entered into with you.</li>
-              <li>Where it is necessary for our legitimate interests (or those of a third party) and your interests and fundamental rights do not override those interests.</li>
-              <li>Where we need to comply with a legal or regulatory obligation.</li>
-            </ul>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">3. How We Use Your Data</h2>
+            <p>We use your contact details solely to reply to your project enquiry, provide a quote, deliver your website, and communicate clearly throughout our work together. We never sell or share your information with third-party marketers.</p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">4. Data Security</h2>
-            <p>We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorised way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know.</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">5. Your Legal Rights</h2>
-            <p>Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to request access, correction, erasure, restriction, transfer, to object to processing, to portability of data and (where the lawful ground of processing is consent) to withdraw consent.</p>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">4. Data Security &amp; Your Rights</h2>
+            <p>We apply sensible security safeguards to keep your enquiry data protected. You may contact us anytime at gippingstudios@outlook.com to view, update, or request deletion of any personal information you have sent us.</p>
           </section>
         </div>
       </div>

@@ -74,7 +74,7 @@ export function FaqSection() {
   };
 
   return (
-    <section className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 max-w-[1440px] mx-auto w-full border-t border-[#163237]/10">
+    <section className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto w-full border-t border-[#163237]/10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -82,11 +82,11 @@ export function FaqSection() {
 
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div className="lg:col-span-4 space-y-4">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5C7378] block">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
             Questions &amp; Answers
           </span>
-          <h2 className="font-display text-4xl sm:text-6xl uppercase leading-[0.94] text-[#163237]">
-            FREQUENTLY ASKED QUESTIONS.
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.08] text-[#163237]">
+            Frequently asked questions.
           </h2>
           <p className="text-sm sm:text-base text-[#5C7378] leading-relaxed">
             Clear answers about web design, pricing, timelines, and working with Gipping Studios.
@@ -94,7 +94,7 @@ export function FaqSection() {
           <div className="pt-2">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-xs font-semibold uppercase tracking-[0.12em] px-6 py-3 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-sm font-semibold px-6 py-3 transition-colors"
             >
               <span>Ask Us Anything</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -102,7 +102,7 @@ export function FaqSection() {
           </div>
         </div>
 
-        <div className="lg:col-span-8 divide-y divide-[#163237]/12 border-t border-b border-[#163237]/12">
+        <div className="lg:col-span-8 divide-y divide-[#163237]/10 border-t border-b border-[#163237]/10">
           {faqData.map((item, index) => {
             const isOpen = openIndex === index;
             return (
@@ -113,10 +113,10 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs font-semibold text-[#5C7378]">
+                    <span className="font-mono text-xs font-semibold text-[#2A5C64]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#163237] group-hover:text-[#2A5C64] transition-colors">
+                    <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#163237] group-hover:text-[#2A5C64] transition-colors">
                       {item.question}
                     </h3>
                   </div>

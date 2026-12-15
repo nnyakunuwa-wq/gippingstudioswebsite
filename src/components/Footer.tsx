@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { useAppData } from "../lib/data-service";
 import { GippingLogo } from "./GippingLogo";
 
@@ -8,129 +9,114 @@ export function Footer() {
   const contactLocation = settings?.contactLocation || "Stowmarket, Suffolk, UK";
 
   return (
-    <footer className="bg-[#F5F8FF] text-[#163237] pt-16 sm:pt-24 pb-10 px-5 sm:px-8 md:px-12 mt-auto border-t border-[#163237]/12 selection:bg-[#163237] selection:text-[#F5F8FF]">
-      <div className="max-w-[1440px] mx-auto w-full">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Editorial Headline & Action Buttons */}
-          <div className="lg:col-span-7 space-y-8">
-            <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#5C7378]">
-              Let&apos;s Collaborate
+    <footer className="bg-[#163237] text-[#F5F8FF] pt-16 sm:pt-24 pb-10 px-5 sm:px-8 md:px-12 mt-auto selection:bg-[#E4ECF2] selection:text-[#163237]">
+      <div className="max-w-[1360px] mx-auto w-full">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-14 border-b border-white/12">
+          {/* Left CTA Block */}
+          <div className="lg:col-span-7 space-y-6">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A8C2CA] block">
+              Start a Conversation
             </span>
-
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl xl:text-[82px] uppercase leading-[0.94] tracking-[-0.01em] text-[#163237] max-w-3xl">
-              WE{" "}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="inline-block w-[0.78em] h-[0.78em] -mt-2 mx-0.5 fill-[#163237]"
-              >
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>{" "}
-              WORKING WITH LOCAL BUSINESSES ACROSS SUFFOLK
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.06] text-[#F5F8FF] max-w-2xl">
+              Ready for a website that brings in{" "}
+              <span className="font-serif italic font-normal text-[#A8C2CA]">
+                real local customers?
+              </span>
             </h2>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <p className="text-base text-[#DCE7EE]/80 max-w-xl leading-relaxed">
+              Send over a quick note about your business and what you need. Clear starting prices, direct support, and zero jargon.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center rounded-full bg-[#E4ECF2] hover:bg-[#D4E1EA] text-[#163237] text-xs font-semibold uppercase tracking-[0.12em] px-7 py-3.5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F5F8FF] hover:bg-[#E4ECF2] text-[#163237] text-sm font-semibold px-7 py-3.5 transition-colors"
               >
-                Let&apos;s Work Together
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center justify-center rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-xs font-semibold uppercase tracking-[0.12em] px-7 py-3.5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/18 text-[#F5F8FF] text-sm font-semibold px-7 py-3.5 transition-colors"
               >
-                View Packages
+                <span>View Packages</span>
               </Link>
             </div>
           </div>
 
-          {/* Right Columns: Studio Locations & Direct Contact */}
-          <div className="lg:col-span-5 grid sm:grid-cols-2 gap-10 pt-1">
+          {/* Right Columns */}
+          <div className="lg:col-span-5 grid sm:grid-cols-2 gap-10">
             <div className="space-y-4">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5C7378]">
-                Stowmarket
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A8C2CA]">
+                Studio Details
               </h3>
-              <div className="text-sm sm:text-base leading-relaxed text-[#163237] font-medium space-y-3">
-                <p>
-                  {contactLocation}
-                  <br />
-                  Ipswich, Bury St Edmunds
-                  <br />
-                  &amp; Mid Suffolk
+              <div className="space-y-3 text-sm text-[#DCE7EE]">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-[#A8C2CA] mt-0.5 shrink-0" />
+                  <span>
+                    {contactLocation}
+                    <br />
+                    Serving Ipswich, Bury St Edmunds &amp; Suffolk
+                  </span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Mail className="w-4 h-4 text-[#A8C2CA] mt-0.5 shrink-0" />
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    className="hover:text-white underline underline-offset-4 break-all"
+                  >
+                    {contactEmail}
+                  </a>
+                </div>
+                <p className="text-xs text-[#A8C2CA] pt-1">
+                  Ndinashe Nyakunuwa &middot; Founder &amp; Lead Developer
                 </p>
-                <p className="text-[#5C7378] text-sm">Mon to Sat, 9am to 6pm</p>
-                <a
-                  href={`mailto:${contactEmail}`}
-                  className="block font-semibold text-[#163237] hover:text-[#2A5C64] underline underline-offset-4 break-all"
-                >
-                  {contactEmail}
-                </a>
               </div>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5C7378]">
-                Studio
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A8C2CA]">
+                Navigation
               </h3>
-              <div className="text-sm sm:text-base leading-relaxed text-[#163237] font-medium space-y-3">
-                <p>
-                  Ndinashe Nyakunuwa
-                  <br />
-                  Founder &amp; Lead Developer
-                  <br />
-                  Independent Web Studio
-                </p>
-                <div className="flex flex-col gap-1.5 pt-1 text-xs uppercase tracking-[0.12em] font-semibold text-[#5C7378]">
-                  <Link to="/portfolio" className="hover:text-[#163237] transition-colors">
-                    Recent Work
-                  </Link>
-                  <Link to="/services" className="hover:text-[#163237] transition-colors">
-                    Packages &amp; Pricing
-                  </Link>
-                  <Link to="/about" className="hover:text-[#163237] transition-colors">
-                    Our Story
-                  </Link>
-                  <Link to="/contact" className="hover:text-[#163237] transition-colors">
-                    Start a Project
-                  </Link>
-                </div>
+              <div className="flex flex-col gap-2.5 text-sm text-[#DCE7EE]">
+                <Link to="/" className="hover:text-white transition-colors w-fit">
+                  Home
+                </Link>
+                <Link to="/services" className="hover:text-white transition-colors w-fit">
+                  Packages &amp; Pricing
+                </Link>
+                <Link to="/portfolio" className="hover:text-white transition-colors w-fit">
+                  Recent Work
+                </Link>
+                <Link to="/about" className="hover:text-white transition-colors w-fit">
+                  About Us
+                </Link>
+                <Link to="/contact" className="hover:text-white transition-colors w-fit">
+                  Contact
+                </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Directory & Copyright Row */}
-        <div className="mt-16 pt-8 border-t border-[#163237]/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5C7378]">
-            <Link to="/" className="hover:text-[#163237] transition-colors">
-              Home
-            </Link>
-            <Link to="/services" className="hover:text-[#163237] transition-colors">
-              Services
-            </Link>
-            <Link to="/portfolio" className="hover:text-[#163237] transition-colors">
-              Portfolio
-            </Link>
-            <Link to="/about" className="hover:text-[#163237] transition-colors">
-              About
-            </Link>
-            <Link to="/privacy" className="hover:text-[#163237] transition-colors">
-              Privacy
-            </Link>
-            <Link to="/terms" className="hover:text-[#163237] transition-colors">
-              Terms
-            </Link>
-            <Link to="/admin" className="hover:text-[#163237] transition-colors">
-              Admin
-            </Link>
+        {/* Bottom Copyright & Legal */}
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-4">
+            <GippingLogo size={28} showText={true} variant="light" />
+            <span className="text-xs text-[#A8C2CA]">
+              &copy; {new Date().getFullYear()} Gipping Studios. All rights reserved.
+            </span>
           </div>
 
-          <div className="flex items-center gap-5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5C7378]">
-              &copy; Gipping Studios {new Date().getFullYear()}
-            </span>
-            <GippingLogo size={28} showText={true} />
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#A8C2CA]">
+            <Link to="/privacy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-white transition-colors">
+              Terms of Service
+            </Link>
+            <Link to="/admin" className="hover:text-white transition-colors">
+              Admin
+            </Link>
           </div>
         </div>
       </div>

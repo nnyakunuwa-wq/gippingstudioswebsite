@@ -214,35 +214,38 @@ export function Contact() {
   };
 
   return (
-    <div className="min-h-screen pt-28 md:pt-32 pb-20 px-5 sm:px-8 md:px-12 bg-[#F5F8FF] text-[#163237] selection:bg-[#163237] selection:text-[#F5F8FF]">
-      <div className="max-w-[1440px] mx-auto w-full grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Left Column: Studio Introduction & Direct Contact */}
+    <div className="min-h-screen pt-28 md:pt-36 pb-20 px-5 sm:px-8 md:px-12 bg-[#F5F8FF] text-[#163237] selection:bg-[#163237] selection:text-[#F5F8FF]">
+      <div className="max-w-[1360px] mx-auto w-full grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left Column */}
         <div className="lg:col-span-5 space-y-10">
           <div className="space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5C7378] block">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
               Gipping Studios &middot; {contactLocation}
             </span>
 
             <motion.h1
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              className="font-display text-5xl sm:text-7xl uppercase leading-[0.92] tracking-[-0.01em] text-[#163237]"
+              className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.04] text-[#163237]"
             >
-              LET&apos;S START YOUR WEB PROJECT.
+              Let&apos;s start your{" "}
+              <span className="font-serif italic font-normal text-[#2A5C64]">
+                web project.
+              </span>
             </motion.h1>
 
             <p className="text-base sm:text-lg leading-relaxed text-[#5C7378]">
-              Need a new website or a refresh for your business in Stowmarket, Ipswich, or anywhere in Suffolk? Pick a package or send a quick message and I will get back to you within 24 hours.
+              Need a new website or a refresh for your business in Stowmarket, Ipswich, or anywhere in Suffolk? Pick a package or send a quick message and I will reply within 24 hours.
             </p>
           </div>
 
-          <div className="border-t border-b border-[#163237]/12 py-8 space-y-6">
+          <div className="border-t border-b border-[#163237]/10 py-8 space-y-6">
             <div className="flex items-start gap-4">
               <div className="p-2.5 rounded-full bg-[#E4ECF2] text-[#163237] shrink-0">
                 <Mail className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C7378]">
+                <div className="text-xs font-medium uppercase tracking-wider text-[#5C7378]">
                   Direct Email
                 </div>
                 <a
@@ -259,7 +262,7 @@ export function Contact() {
                 <User className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C7378]">
+                <div className="text-xs font-medium uppercase tracking-wider text-[#5C7378]">
                   Lead Developer
                 </div>
                 <div className="font-semibold text-[#163237]">{contactPhone}</div>
@@ -271,7 +274,7 @@ export function Contact() {
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C7378]">
+                <div className="text-xs font-medium uppercase tracking-wider text-[#5C7378]">
                   Coverage Area
                 </div>
                 <div className="font-semibold text-[#163237]">
@@ -290,29 +293,29 @@ export function Contact() {
           </div>
         </div>
 
-        {/* Right Column: Clean Project Form */}
+        {/* Right Column */}
         <div className="lg:col-span-7">
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 }}
-            className="bg-white text-[#163237] p-6 sm:p-10 rounded-2xl border border-[#163237]/12 shadow-sm"
+            className="bg-white text-[#163237] p-6 sm:p-10 rounded-2xl border border-[#163237]/10 shadow-sm"
           >
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b border-[#163237]/12">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b border-[#163237]/10">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C7378] block mb-1">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64] block mb-1">
                   Tell Me What You Need
                 </span>
-                <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-tight text-[#163237]">
-                  START A CHAT
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#163237]">
+                  Start a chat
                 </h2>
               </div>
 
-              <div className="inline-flex rounded-full bg-[#F5F8FF] p-1 border border-[#163237]/12 w-full sm:w-auto">
+              <div className="inline-flex rounded-full bg-[#F5F8FF] p-1 border border-[#163237]/10 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setMode("builder")}
-                  className={`flex-1 sm:flex-initial px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors ${
+                  className={`flex-1 sm:flex-initial px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
                     mode === "builder"
                       ? "bg-[#163237] text-[#F5F8FF]"
                       : "text-[#5C7378] hover:text-[#163237]"
@@ -323,7 +326,7 @@ export function Contact() {
                 <button
                   type="button"
                   onClick={() => setMode("quick")}
-                  className={`flex-1 sm:flex-initial px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors ${
+                  className={`flex-1 sm:flex-initial px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
                     mode === "quick"
                       ? "bg-[#163237] text-[#F5F8FF]"
                       : "text-[#5C7378] hover:text-[#163237]"
@@ -343,8 +346,8 @@ export function Contact() {
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64]">
                     <CheckCircle2 className="w-4 h-4" /> Enquiry Delivered
                   </span>
-                  <h3 className="font-display text-4xl uppercase tracking-tight text-[#163237]">
-                    THANK YOU FOR REACHING OUT
+                  <h3 className="text-3xl font-bold tracking-tight text-[#163237]">
+                    Thank you for reaching out
                   </h3>
                   <p className="text-sm text-[#5C7378] max-w-md mx-auto leading-relaxed">
                     Your message has gone straight to <strong>Ndinashe Nyakunuwa</strong> at{" "}
@@ -352,8 +355,8 @@ export function Contact() {
                   </p>
                 </div>
 
-                <div className="bg-[#F5F8FF] rounded-xl border border-[#163237]/12 p-5 text-left font-mono text-xs text-[#163237] max-w-md mx-auto space-y-2">
-                  <div className="font-bold uppercase tracking-wider border-b border-[#163237]/12 pb-2 flex justify-between">
+                <div className="bg-[#F5F8FF] rounded-xl border border-[#163237]/10 p-5 text-left font-mono text-xs text-[#163237] max-w-md mx-auto space-y-2">
+                  <div className="font-semibold uppercase tracking-wider border-b border-[#163237]/10 pb-2 flex justify-between">
                     <span>Summary Receipt</span>
                     <span className="text-[#5C7378]">{new Date().toLocaleDateString()}</span>
                   </div>
@@ -379,7 +382,7 @@ export function Contact() {
 
                 <button
                   onClick={() => setStatus("idle")}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-xs font-semibold uppercase tracking-[0.12em] py-3.5 px-7 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-sm font-semibold py-3.5 px-7 transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Send Another Message</span>
@@ -390,7 +393,7 @@ export function Contact() {
                 {mode === "builder" && (
                   <div className="space-y-6 bg-[#F5F8FF] rounded-2xl p-5 md:p-6 border border-[#163237]/10">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5C7378] mb-3">
+                      <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64] mb-3">
                         01. Select What You Need
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -399,7 +402,7 @@ export function Contact() {
                             key={srv}
                             type="button"
                             onClick={() => setSelectedService(srv)}
-                            className={`px-4 py-3 rounded-xl text-left text-xs font-semibold tracking-wide border transition-colors flex items-center justify-between ${
+                            className={`px-4 py-3 rounded-xl text-left text-xs font-semibold border transition-colors flex items-center justify-between ${
                               selectedService === srv
                                 ? "bg-[#163237] text-[#F5F8FF] border-[#163237]"
                                 : "bg-white text-[#163237] border-[#163237]/15 hover:border-[#163237]"
@@ -414,7 +417,7 @@ export function Contact() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5C7378] mb-3">
+                        <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64] mb-3">
                           02. Estimated Budget
                         </label>
                         <div className="space-y-2">
@@ -437,7 +440,7 @@ export function Contact() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5C7378] mb-3">
+                        <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64] mb-3">
                           03. Launch Timeline
                         </label>
                         <div className="space-y-2">
@@ -463,7 +466,7 @@ export function Contact() {
                 )}
 
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C7378] block mb-2.5">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5C7378] block mb-2.5">
                     Quick Starters
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -472,7 +475,7 @@ export function Contact() {
                         key={idx}
                         type="button"
                         onClick={() => handleApplyPrompt(promptText)}
-                        className="bg-[#F5F8FF] hover:bg-[#E4ECF2] text-[#163237] border border-[#163237]/15 rounded-full px-3.5 py-1.5 text-xs text-left transition-colors"
+                        className="bg-[#F5F8FF] hover:bg-[#E4ECF2] text-[#163237] border border-[#163237]/12 rounded-xl px-3.5 py-2 text-xs text-left transition-colors"
                       >
                         &ldquo;{promptText}&rdquo;
                       </button>
@@ -483,7 +486,7 @@ export function Contact() {
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#163237] mb-2 flex items-center gap-2">
+                      <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
                         <User className="w-3.5 h-3.5 text-[#5C7378]" />
                         Your Name *
                       </label>
@@ -495,12 +498,12 @@ export function Contact() {
                         onChange={(e) => setName(e.target.value)}
                         disabled={status === "submitting"}
                         placeholder="Sarah Jenkins"
-                        className="w-full bg-[#F5F8FF] border border-[#163237]/20 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                        className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#163237] mb-2 flex items-center gap-2">
+                      <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
                         <Mail className="w-3.5 h-3.5 text-[#5C7378]" />
                         Email Address *
                       </label>
@@ -512,14 +515,14 @@ export function Contact() {
                         onChange={(e) => setEmail(e.target.value)}
                         disabled={status === "submitting"}
                         placeholder="sarah@business.co.uk"
-                        className="w-full bg-[#F5F8FF] border border-[#163237]/20 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                        className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#163237] mb-2 flex items-center gap-2">
+                      <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
                         <Building2 className="w-3.5 h-3.5 text-[#5C7378]" />
                         Business Name
                       </label>
@@ -530,12 +533,12 @@ export function Contact() {
                         onChange={(e) => setBusinessName(e.target.value)}
                         disabled={status === "submitting"}
                         placeholder="Bella Sorrento Trattoria"
-                        className="w-full bg-[#F5F8FF] border border-[#163237]/20 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                        className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#163237] mb-2 flex items-center gap-2">
+                      <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
                         <Globe className="w-3.5 h-3.5 text-[#5C7378]" />
                         Existing Website <span className="text-[#5C7378] font-normal">(Optional)</span>
                       </label>
@@ -546,7 +549,7 @@ export function Contact() {
                         onChange={(e) => setExistingWebsite(e.target.value)}
                         disabled={status === "submitting"}
                         placeholder="bellasorrento.co.uk"
-                        className="w-full bg-[#F5F8FF] border border-[#163237]/20 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                        className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
                       />
                     </div>
                   </div>
@@ -563,7 +566,7 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#163237] mb-2 flex items-center gap-2">
+                    <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
                       <Phone className="w-3.5 h-3.5 text-[#5C7378]" />
                       Phone / WhatsApp <span className="text-[#5C7378] font-normal">(Optional)</span>
                     </label>
@@ -574,13 +577,13 @@ export function Contact() {
                       onChange={(e) => setPhone(e.target.value)}
                       disabled={status === "submitting"}
                       placeholder="07123 456789"
-                      className="w-full bg-[#F5F8FF] border border-[#163237]/20 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                      className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between items-center mb-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-[#163237] flex items-center gap-2">
+                      <label className="text-xs font-semibold text-[#163237] flex items-center gap-2">
                         <MessageSquare className="w-3.5 h-3.5 text-[#5C7378]" />
                         Project Details or Message *
                       </label>
@@ -596,7 +599,7 @@ export function Contact() {
                       disabled={status === "submitting"}
                       rows={4}
                       placeholder="Tell me a little about your business, what you need, or any questions..."
-                      className="w-full bg-[#F5F8FF] border border-[#163237]/20 focus:border-[#163237] rounded-xl p-4 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors resize-y disabled:opacity-50"
+                      className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl p-4 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors resize-y disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -610,7 +613,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] py-4 px-8 text-xs font-semibold uppercase tracking-[0.14em] transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
+                  className="w-full rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] py-4 px-8 text-sm font-semibold transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
                 >
                   {status === "submitting" ? (
                     <>
@@ -625,7 +628,7 @@ export function Contact() {
                   )}
                 </button>
 
-                <p className="text-[11px] text-[#5C7378] text-center uppercase tracking-[0.12em]">
+                <p className="text-xs text-[#5C7378] text-center">
                   Direct to Ndinashe &middot; Reply within 24 hours &middot; No pressure
                 </p>
               </form>

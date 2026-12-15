@@ -360,7 +360,7 @@ export function Admin() {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-bold mb-2">Lead Developer / Team Tagline</label>
-                      <input name="contactPhone" defaultValue={settings.contactPhone || "Ndinashe • 14-Year-Old Lead Developer"} className="w-full border border-foreground/20 p-3 font-medium bg-surface focus:outline-none focus:border-brand-accent" placeholder="Ndinashe • 14-Year-Old Lead Developer" />
+                      <input name="contactPhone" defaultValue={settings.contactPhone || "Ndinashe Nyakunuwa · Founder & Lead Developer"} className="w-full border border-foreground/20 p-3 font-medium bg-surface focus:outline-none focus:border-brand-accent" placeholder="Ndinashe Nyakunuwa · Founder & Lead Developer" />
                     </div>
                     <div>
                       <label className="block text-sm font-bold mb-2">Our Response Promise / Note</label>

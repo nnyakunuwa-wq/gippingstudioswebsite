@@ -59,7 +59,7 @@ export function Outreach({ embedded = false }: { embedded?: boolean } = {}) {
 
               <!-- Intro Paragraph -->
               <p style="margin: 0 0 16px 0; color: #163237;">
-                My name’s <strong>Ndinashe</strong>. I’m 14 years old and from Suffolk, and I recently started <strong>Gipping Studios</strong> because I wanted to use my web design skills to help businesses in my local community.
+                My name’s <strong>Ndinashe</strong>. I’m a web developer based in Stowmarket, Suffolk, and I started <strong>Gipping Studios</strong> to help businesses in my local community stand out online.
               </p>
 
               <!-- Business Specific Mention -->
@@ -110,7 +110,7 @@ export function Outreach({ embedded = false }: { embedded?: boolean } = {}) {
 
               <!-- Personal Note -->
               <p style="margin: 0 0 20px 0; color: #163237; line-height: 1.6;">
-                Being 14, I know I’m probably not the person you’d normally expect an email like this from! But I’m serious about what I do, and I’d really appreciate the opportunity to show you what I can create rather than asking you to take my word for it.
+                I focus on fast turnaround, clear pricing, and direct communication, and I’d really appreciate the opportunity to show you what I can create rather than asking you to take my word for it.
               </p>
 
               <p style="margin: 0 0 24px 0; color: #163237;">
@@ -150,7 +150,7 @@ export function Outreach({ embedded = false }: { embedded?: boolean } = {}) {
   // Clean plain text version
   const generatedText = `Hi ${recipientName},
 
-My name’s Ndinashe. I’m 14 years old and from Suffolk, and I recently started Gipping Studios because I wanted to use my web design skills to help businesses in my local community.
+My name’s Ndinashe. I’m a web developer based in Stowmarket, Suffolk, and I started Gipping Studios to help businesses in my local community stand out online.
 
 I came across ${businessName} and noticed you mainly use Facebook and don’t currently have your own website. I’d genuinely love to help with that.
 
@@ -161,7 +161,7 @@ If you love it and want to use it as your actual website, we can talk about taki
 You can see more about me and some of my work here:
 Gipping Studios - https://${websiteUrl}
 ${sampleUrl ? `Custom Sample Link: ${sampleUrl}\n` : ''}
-Being 14, I know I’m probably not the person you’d normally expect an email like this from! But I’m serious about what I do, and I’d really appreciate the opportunity to show you what I can create rather than asking you to take my word for it.
+I focus on fast turnaround, clear pricing, and direct communication, and I’d really appreciate the opportunity to show you what I can create rather than asking you to take my word for it.
 
 Thanks for taking the time to read this.
 

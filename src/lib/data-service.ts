@@ -158,11 +158,26 @@ export function useAppData() {
       }
     );
 
+    const cleanAgeCopy = (val?: string) => {
+      if (!val) return val;
+      return val
+        .replace(/I['’]?m a 14[- ]year[- ]old developer based in Stowmarket, Suffolk\./gi, "I'm a web developer based in Stowmarket, Suffolk.")
+        .replace(/14[- ]year[- ]old\s*/gi, "")
+        .replace(/I['’]?m 14 years old and\s*/gi, "I'm ")
+        .replace(/Being 14,\s*/gi, "");
+    };
+
     const unsubSettings = onSnapshot(
       doc(db, "settings", "global"),
       (snap) => {
         if (snap.exists()) {
-          setSettings(snap.data() as SiteSettings);
+          const raw = snap.data() as SiteSettings;
+          setSettings({
+            ...raw,
+            aboutBio: cleanAgeCopy(raw.aboutBio) || "",
+            homeAboutText: cleanAgeCopy(raw.homeAboutText),
+            contactPhone: cleanAgeCopy(raw.contactPhone),
+          });
         } else {
           setSettings({ aboutBio: "" });
         }

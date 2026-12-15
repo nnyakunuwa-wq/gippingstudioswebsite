@@ -14,7 +14,7 @@
   --color-brand-grey: #5C7378;
   --color-brand-gold: #2A5C64;
 
-  --font-display: "Anton", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
@@ -42,29 +42,4 @@ body {
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
   letter-spacing: -0.01em;
-}
-
-@keyframes editorial-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-editorial-marquee {
-  display: flex;
-  width: max-content;
-  animation: editorial-marquee 26s linear infinite;
-}
-
-.animate-editorial-marquee:hover {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-editorial-marquee {
-    animation: none;
-  }
 }

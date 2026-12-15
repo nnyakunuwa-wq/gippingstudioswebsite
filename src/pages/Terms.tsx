@@ -1,42 +1,43 @@
 export function Terms() {
   return (
-    <div className="pt-32 pb-20 px-6 md:px-12 text-foreground flex flex-col items-center flex-grow">
-      <div className="max-w-4xl w-full">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-12 flex items-center gap-4">
-          <span className="w-6 h-6 bg-brand-accent inline-block"></span>
-          Terms of Service
-        </h1>
-        <div className="prose prose-slate prose-lg max-w-none font-medium text-foreground/80 space-y-8">
-          <p className="font-mono text-sm uppercase tracking-widest opacity-60">Last updated: {new Date().toLocaleDateString()}</p>
-          
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">1. Acceptance of Terms</h2>
-            <p>By accessing and using the website and services of Gipping Studios ("we", "us", "our"), you accept and agree to be bound by the terms and provision of this agreement. In addition, when using these particular services, you shall be subject to any posted guidelines or rules applicable to such services.</p>
+    <div className="pt-32 sm:pt-36 pb-20 px-5 sm:px-8 md:px-12 bg-[#F5F8FF] text-[#163237] flex flex-col items-center flex-grow">
+      <div className="max-w-3xl w-full space-y-10">
+        <div className="border-b border-[#163237]/10 pb-8 space-y-3">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+            Legal
+          </span>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em]">
+            Terms of Service
+          </h1>
+          <p className="font-mono text-xs uppercase tracking-widest text-[#5C7378]">
+            Last updated: {new Date().toLocaleDateString()}
+          </p>
+        </div>
+
+        <div className="space-y-8 text-base leading-relaxed text-[#5C7378]">
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">1. Acceptance of Terms</h2>
+            <p>By using the Gipping Studios website or engaging our web design and development services, you agree to these terms alongside any specific project quote or agreement shared with you in writing.</p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">2. Provision of Services</h2>
-            <p>We provide custom web design, development, and maintenance services. The specific scope of work, deliverables, timeline, and pricing will be outlined in a separate Statement of Work (SOW) or project proposal agreed upon by both parties before work commences.</p>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">2. Project Scope &amp; Delivery</h2>
+            <p>We provide custom web design, development, booking apps, and ongoing maintenance. Your deliverables, pages, timeline, and agreed price are confirmed clearly in writing before work begins.</p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">3. Payment Terms</h2>
-            <p>Unless otherwise agreed in writing, we require a 50% non-refundable deposit prior to the commencement of any design or development work. The remaining 50% balance is due upon project completion and before the final website is launched or source code is handed over. We reserve the right to suspend services if payments are not made in a timely manner.</p>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">3. Payment Terms</h2>
+            <p>Unless agreed otherwise, projects operate on a simple 50/50 split: 50% upfront deposit to begin design and build work, and the remaining 50% balance upon completion prior to final launch and handover.</p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">4. Intellectual Property</h2>
-            <p>Upon final payment, the client is granted full ownership and rights to the final website design and custom code developed specifically for their project. We reserve the right to showcase the completed work in our portfolio and marketing materials unless a non-disclosure agreement (NDA) is explicitly signed.</p>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">4. Ownership &amp; Intellectual Property</h2>
+            <p>Once final payment is completed, you own 100% of your completed website, domain name, content, and custom code built for your project. We may display completed work in our portfolio unless agreed otherwise.</p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">5. Revisions and Scope Creep</h2>
-            <p>Our packages include a specified number of revision rounds. Additional revisions, features, or functionality requested outside the original scope of work will be billed at our standard hourly rate or negotiated as a separate project phase.</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">6. Limitation of Liability</h2>
-            <p>In no event shall Gipping Studios be liable for any direct, indirect, incidental, consequential, special, or exemplary damages arising out of or in connection with your access or use of or inability to access or use the services and products we provide.</p>
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-[#163237]">5. Revisions &amp; Changes</h2>
+            <p>Reasonable design and copy revisions are included during the build stage. Additional pages or major new features requested outside the agreed project scope will be quoted clearly in advance.</p>
           </section>
         </div>
       </div>
