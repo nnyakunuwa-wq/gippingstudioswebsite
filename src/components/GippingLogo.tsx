@@ -1,51 +1,49 @@
 import React from "react";
-import logoImg from "../assets/images/logo.png";
 
 interface GippingLogoProps {
   className?: string;
   size?: number;
   showText?: boolean;
-  variant?: "amber" | "white" | "navy";
+  variant?: "amber" | "white" | "navy" | "dark" | "light";
 }
 
 export function GippingLogo({ 
   className = "", 
   size = 38, 
   showText = false,
-  variant = "amber" 
+  variant = "dark" 
 }: GippingLogoProps) {
   if (showText) {
-    // Full Image Logo Lockup as provided by user
+    const heightPx = size ? Math.min(Math.max(size, 28), 44) : 36;
+    const isLight = variant === "white" || variant === "light";
     return (
       <div className={`inline-flex items-center ${className}`}>
         <img
-          src={logoImg}
-          alt="Gipping Studios Web Design Agency Logo"
-          style={{ height: size ? (size > 40 ? 44 : size) : 40 }}
-          className="w-auto max-h-12 object-contain hover:opacity-95 transition-opacity"
+          src="/assets/gipping-studios-logo-tight.png"
+          alt="Gipping Studios"
+          style={{ height: heightPx }}
+          className={`w-auto object-contain transition-opacity hover:opacity-90 ${
+            isLight ? "ring-1 ring-white/25" : ""
+          }`}
           referrerPolicy="no-referrer"
         />
       </div>
     );
   }
 
-  // Symbol Icon Only Image
+  const isWhite = variant === "white" || variant === "light";
   return (
     <div className={`inline-flex items-center ${className}`}>
       <div 
         style={{ width: size, height: size }} 
-        className="relative flex items-center justify-center flex-shrink-0 transition-transform duration-300 hover:scale-105"
+        className={`relative flex items-center justify-center flex-shrink-0 font-extrabold tracking-tighter text-sm transition-transform duration-300 hover:scale-105 ${
+          isWhite
+            ? "bg-white text-[#163237]"
+            : "bg-[#163237] text-[#F5F8FF]"
+        }`}
       >
-        <img
-          src="/favicon.png"
-          alt="Gipping Studios Icon Mark"
-          style={{ width: size, height: size }}
-          className="object-cover rounded-sm border border-amber-500/50 shadow-sm"
-          referrerPolicy="no-referrer"
-        />
+        gs
       </div>
     </div>
   );
 }
-
-

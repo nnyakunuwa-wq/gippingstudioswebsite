@@ -15,13 +15,12 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 16);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
@@ -38,30 +37,27 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-50 transition-all duration-300 py-3 sm:py-4 px-4 sm:px-6 md:px-12 border-b",
+          "fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4 px-5 sm:px-8 md:px-12",
           scrolled || mobileMenuOpen
-            ? "bg-[#101b2d]/95 backdrop-blur-md border-white/10 text-white shadow-xl"
-            : "bg-[#101b2d]/85 backdrop-blur-xs border-white/10 text-white"
+            ? "bg-[#F5F8FF]/95 backdrop-blur-md border-b border-[#163237]/12 text-[#163237]"
+            : "bg-[#F5F8FF]/85 backdrop-blur-xs border-b border-transparent text-[#163237]"
         )}
       >
-        <div className="max-w-[1400px] mx-auto flex items-center justify-between w-full">
-          
-          {/* Logo */}
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-8 w-full">
           <Link
             to="/"
             aria-label="Gipping Studios Home"
-            className="flex items-center gap-2 sm:gap-3 group"
+            className="flex items-center shrink-0"
           >
             <div className="hidden sm:block">
-              <GippingLogo size={54} showText={true} />
+              <GippingLogo size={34} showText={true} />
             </div>
             <div className="sm:hidden">
-              <GippingLogo size={42} showText={true} />
+              <GippingLogo size={28} showText={true} />
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1 bg-white/10 p-1.5 rounded-full border border-white/15 backdrop-blur-md">
+          <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
@@ -69,10 +65,10 @@ export function Header() {
                   key={link.path}
                   to={link.path}
                   className={cn(
-                    "px-4 xl:px-5 py-2 rounded-full font-mono text-xs uppercase font-bold tracking-widest transition-all duration-200",
+                    "text-xs uppercase tracking-[0.14em] transition-colors duration-200 whitespace-nowrap shrink-0 py-1 border-b",
                     isActive
-                      ? "bg-amber-500 text-brand-navy shadow-md font-extrabold"
-                      : "text-slate-200 hover:text-white hover:bg-white/10"
+                      ? "text-[#163237] border-[#163237] font-bold"
+                      : "text-[#5C7378] border-transparent hover:text-[#163237] hover:border-[#163237]/30 font-medium"
                   )}
                 >
                   {link.label}
@@ -81,50 +77,36 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right Action & Mobile Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
-            
-            {/* Direct Email Link on Large Screens */}
-            <a
-              href={`mailto:${contactEmail}`}
-              className="hidden xl:flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-amber-400 hover:text-white transition-colors border-r border-white/20 pr-4"
-            >
-              <Mail className="w-3.5 h-3.5 text-amber-400" />
-              <span>{contactEmail}</span>
-            </a>
-
-            {/* GET IN TOUCH CTA */}
+          <div className="flex items-center gap-3 shrink-0">
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-brand-navy font-mono text-xs font-extrabold uppercase tracking-widest px-4 py-2.5 shadow-md transition-all hover:scale-105"
+              className="hidden sm:inline-flex items-center gap-2 bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-xs font-semibold uppercase tracking-[0.12em] px-6 py-2.5 rounded-full transition-colors whitespace-nowrap shrink-0"
             >
-              <span>GET IN TOUCH</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span>Get in Touch</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
 
-            {/* Mobile / Tablet Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden p-2 sm:p-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors flex items-center justify-center min-w-[44px] min-h-[44px]"
+              className="lg:hidden px-4 py-2 rounded-full bg-[#E4ECF2] hover:bg-[#163237] text-[#163237] hover:text-[#F5F8FF] transition-colors flex items-center gap-2 min-h-[40px] text-xs font-semibold uppercase tracking-widest"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-amber-400" /> : <Menu className="w-6 h-6" />}
+              <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile / Tablet Full Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#111317] text-white pt-24 pb-8 px-4 sm:px-8 flex flex-col justify-between overflow-y-auto lg:hidden animate-in fade-in slide-in-from-top-4 duration-300">
-          <div className="max-w-md mx-auto w-full space-y-6">
-            
-            <div className="font-mono text-xs font-bold uppercase tracking-widest text-amber-400 border-b border-white/15 pb-3 flex justify-between items-center">
-              <span>NAVIGATION</span>
-              <span className="text-slate-400">&bull; STOWMARKET, SUFFOLK</span>
+        <div className="fixed inset-0 z-40 bg-[#163237] text-[#F5F8FF] pt-24 pb-10 px-6 sm:px-10 flex flex-col justify-between overflow-y-auto lg:hidden">
+          <div className="max-w-lg mx-auto w-full space-y-8">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A8C2CA] border-b border-white/15 pb-3 flex justify-between items-center">
+              <span>Navigation</span>
+              <span>Stowmarket, Suffolk</span>
             </div>
 
-            <nav className="flex flex-col space-y-2.5 sm:space-y-3">
+            <nav className="flex flex-col divide-y divide-white/10">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
@@ -133,47 +115,48 @@ export function Header() {
                     to={link.path}
                     onClick={() => setMobileMenuOpen(false)}
                     className={cn(
-                      "flex items-center justify-between p-3.5 sm:p-4 border-2 font-extrabold uppercase tracking-tight text-xl sm:text-2xl transition-all min-h-[52px]",
-                      isActive
-                        ? "bg-amber-500 text-brand-navy border-amber-500 shadow-lg"
-                        : "bg-white/5 text-white border-white/15 hover:border-amber-400"
+                      "flex items-center justify-between py-4 transition-colors",
+                      isActive ? "text-[#F5F8FF]" : "text-[#A8C2CA] hover:text-[#F5F8FF]"
                     )}
                   >
-                    <span className="font-mono text-xs opacity-60 font-bold">{link.num} //</span>
-                    <span className="text-2xl sm:text-3xl">{link.label}</span>
-                    <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 opacity-60" />
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-mono text-xs opacity-60">{link.num}</span>
+                      <span className="font-display text-4xl sm:text-5xl uppercase tracking-tight">
+                        {link.label}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="w-5 h-5 opacity-70" />
                   </Link>
                 );
               })}
             </nav>
 
-            <div className="pt-4 border-t border-white/15 space-y-3">
+            <div className="pt-4 space-y-4">
               <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full bg-amber-500 hover:bg-amber-400 text-brand-navy font-mono text-xs uppercase font-black tracking-widest p-3.5 flex items-center justify-center gap-2 shadow-lg min-h-[48px]"
+                className="w-full bg-[#F5F8FF] hover:bg-[#E4ECF2] text-[#163237] text-xs uppercase font-bold tracking-[0.14em] py-4 px-6 rounded-full flex items-center justify-center gap-2"
               >
-                <span>START A PROJECT / GET IN TOUCH</span>
+                <span>Start a Project</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
 
               <a
                 href={`mailto:${contactEmail}`}
-                className="w-full bg-white/10 border border-white/20 p-3 font-mono text-xs uppercase font-bold tracking-widest text-amber-400 hover:bg-white/20 flex items-center justify-center gap-2 transition-colors min-h-[44px] break-all"
+                className="w-full border border-white/25 rounded-full py-3 px-6 text-xs uppercase font-semibold tracking-widest text-[#DCE7EE] hover:bg-white/10 flex items-center justify-center gap-2 transition-colors"
               >
-                <Mail className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                <Mail className="w-4 h-4 flex-shrink-0" />
                 <span className="truncate">{contactEmail}</span>
               </a>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-slate-400 pt-2 gap-1 text-center sm:text-left">
+              <div className="flex flex-col sm:flex-row items-center justify-between text-[11px] uppercase tracking-widest text-[#A8C2CA] pt-2 gap-1 text-center">
                 <span className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
                   Stowmarket, Suffolk, UK
                 </span>
-                <span>Ndinashe Nyakunuwa (Lead Developer)</span>
+                <span>Ndinashe Nyakunuwa</span>
               </div>
             </div>
-
           </div>
         </div>
       )}

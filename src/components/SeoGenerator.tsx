@@ -144,7 +144,7 @@ export function SeoGenerator() {
         <div className="flex items-center gap-2">
           {seoResult?.poweredBy && (
             <span className="font-mono text-xs px-3 py-1.5 bg-foreground/5 border border-foreground/10 rounded-sm font-semibold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <Sparkles className="w-3.5 h-3.5 text-[#2A5C64]" />
               {seoResult.poweredBy}
             </span>
           )}
@@ -244,7 +244,7 @@ export function SeoGenerator() {
           <button
             onClick={() => handleGenerate()}
             disabled={loading || !topic.trim()}
-            className="w-full bg-brand-accent text-white py-3 font-mono text-xs font-bold uppercase tracking-widest hover:bg-amber-600 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 rounded-sm shadow-sm"
+            className="w-full bg-[#163237] text-[#F5F8FF] py-3 font-mono text-xs font-bold uppercase tracking-widest hover:bg-[#0E2226] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 rounded-sm shadow-sm"
           >
             {loading ? (
               <>
@@ -316,8 +316,8 @@ export function SeoGenerator() {
                   {/* Google SERP Snippet Box */}
                   <div className="bg-white text-slate-900 p-5 rounded-md border border-slate-200 shadow-sm font-sans space-y-1.5">
                     <div className="flex items-center gap-2 text-xs text-slate-600">
-                      <div className="w-5 h-5 rounded-full bg-slate-900 text-amber-400 font-bold font-mono text-[9px] flex items-center justify-center">
-                        GS
+                      <div className="w-5 h-5 rounded-full bg-[#163237] text-[#F5F8FF] font-bold font-mono text-[9px] flex items-center justify-center">
+                        gs
                       </div>
                       <div className="flex flex-col">
                         <span className="text-slate-900 font-semibold text-[11px] leading-tight">Gipping Studios</span>
@@ -339,13 +339,13 @@ export function SeoGenerator() {
                     <div className="p-3 bg-foreground/5 border border-foreground/10 rounded-sm">
                       <div className="flex justify-between items-center text-xs font-mono mb-1">
                         <span className="font-bold uppercase text-foreground/70">Title Length</span>
-                        <span className={`font-bold ${titleLength >= 50 && titleLength <= 60 ? "text-emerald-500" : "text-amber-500"}`}>
+                        <span className={`font-bold ${titleLength >= 50 && titleLength <= 60 ? "text-[#163237]" : "text-[#2A5C64]"}`}>
                           {titleLength} / 60 chars
                         </span>
                       </div>
                       <div className="w-full bg-foreground/10 h-1.5 rounded-full overflow-hidden">
                         <div
-                          className={`h-full ${titleLength >= 50 && titleLength <= 60 ? "bg-emerald-500" : "bg-amber-500"}`}
+                          className={`h-full ${titleLength >= 50 && titleLength <= 60 ? "bg-[#163237]" : "bg-[#2A5C64]"}`}
                           style={{ width: `${Math.min(100, (titleLength / 60) * 100)}%` }}
                         />
                       </div>
@@ -354,13 +354,13 @@ export function SeoGenerator() {
                     <div className="p-3 bg-foreground/5 border border-foreground/10 rounded-sm">
                       <div className="flex justify-between items-center text-xs font-mono mb-1">
                         <span className="font-bold uppercase text-foreground/70">Meta Desc Length</span>
-                        <span className={`font-bold ${descLength >= 140 && descLength <= 160 ? "text-emerald-500" : "text-amber-500"}`}>
+                        <span className={`font-bold ${descLength >= 140 && descLength <= 160 ? "text-[#163237]" : "text-[#2A5C64]"}`}>
                           {descLength} / 160 chars
                         </span>
                       </div>
                       <div className="w-full bg-foreground/10 h-1.5 rounded-full overflow-hidden">
                         <div
-                          className={`h-full ${descLength >= 140 && descLength <= 160 ? "bg-emerald-500" : "bg-amber-500"}`}
+                          className={`h-full ${descLength >= 140 && descLength <= 160 ? "bg-[#163237]" : "bg-[#2A5C64]"}`}
                           style={{ width: `${Math.min(100, (descLength / 160) * 100)}%` }}
                         />
                       </div>
@@ -392,14 +392,14 @@ export function SeoGenerator() {
                     </span>
                     <button
                       onClick={() => handleCopy(generateHtmlMetaCode(), "html")}
-                      className="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-brand-accent text-white hover:bg-amber-600 transition-colors rounded-sm flex items-center gap-1.5"
+                      className="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-[#163237] text-[#F5F8FF] hover:bg-[#0E2226] transition-colors rounded-sm flex items-center gap-1.5"
                     >
                       {copiedField === "html" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       {copiedField === "html" ? "COPIED TO CLIPBOARD" : "COPY HTML CODE"}
                     </button>
                   </div>
 
-                  <pre className="p-4 bg-slate-950 text-emerald-400 font-mono text-xs overflow-x-auto rounded-sm border border-slate-800 leading-relaxed max-h-[320px]">
+                  <pre className="p-4 bg-[#0E2226] text-[#DCE7EE] font-mono text-xs overflow-x-auto rounded-sm border border-[#163237] leading-relaxed max-h-[320px]">
                     {generateHtmlMetaCode()}
                   </pre>
                 </div>
@@ -414,14 +414,14 @@ export function SeoGenerator() {
                     </span>
                     <button
                       onClick={() => handleCopy(JSON.stringify(seoResult.schemaJson, null, 2), "jsonld")}
-                      className="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-brand-accent text-white hover:bg-amber-600 transition-colors rounded-sm flex items-center gap-1.5"
+                      className="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-[#163237] text-[#F5F8FF] hover:bg-[#0E2226] transition-colors rounded-sm flex items-center gap-1.5"
                     >
                       {copiedField === "jsonld" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       {copiedField === "jsonld" ? "COPIED TO CLIPBOARD" : "COPY JSON-LD"}
                     </button>
                   </div>
 
-                  <pre className="p-4 bg-slate-950 text-amber-300 font-mono text-xs overflow-x-auto rounded-sm border border-slate-800 leading-relaxed max-h-[320px]">
+                  <pre className="p-4 bg-[#0E2226] text-[#A8C2CA] font-mono text-xs overflow-x-auto rounded-sm border border-[#163237] leading-relaxed max-h-[320px]">
                     {`<script type="application/ld+json">\n${JSON.stringify(seoResult.schemaJson, null, 2)}\n</script>`}
                   </pre>
                 </div>
