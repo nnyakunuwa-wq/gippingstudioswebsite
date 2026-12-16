@@ -31,14 +31,16 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   
   let bgClass = 'bg-background text-foreground';
-  let title = 'Gipping Studios';
-  let description = 'Gipping Studios - Web Design & Development';
+  let title = 'Gipping Studios | Web Design & Development';
+  let description = 'We design and build professional, affordable websites that help local businesses stand out, win trust, and grow.';
+  let ogDescription = 'Professional website design and development for local businesses.';
   
   switch(location.pathname) {
     case '/':
       bgClass = 'bg-brand-bg text-brand-navy';
       title = 'Gipping Studios | Web Design & Development';
-      description = 'Custom websites for local businesses built for growth. Gipping Studios delivers clean, modern web design.';
+      description = 'We design and build professional, affordable websites that help local businesses stand out, win trust, and grow.';
+      ogDescription = 'Professional website design and development for local businesses.';
       break;
     case '/services':
       bgClass = 'bg-brand-bg text-brand-navy';
@@ -77,8 +79,8 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
-    updateMetaTags(title, description, location.pathname);
-  }, [title, description, location.pathname]);
+    updateMetaTags(title, description, location.pathname, ogDescription);
+  }, [title, description, ogDescription, location.pathname]);
 
   return (
     <div className={cn("min-h-screen flex flex-col font-sans transition-colors duration-500", bgClass)}>
