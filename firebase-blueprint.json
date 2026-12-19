@@ -8,6 +8,10 @@
         "title": { "type": "string", "maxLength": 100 },
         "description": { "type": "string", "maxLength": 500 },
         "link": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 500000 },
+        "thumbnailHtml": { "type": "string", "maxLength": 350000 },
+        "thumbnailMode": { "type": "string", "maxLength": 16 },
+        "thumbnailScaleDesktop": { "type": "boolean" },
         "tags": { "type": "array", "items": { "type": "string", "maxLength": 50 } },
         "order": { "type": "number" },
         "createdAt": { "type": "number" }

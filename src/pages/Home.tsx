@@ -7,6 +7,7 @@ import { ArrowDownRight, ArrowUpRight, Check } from "lucide-react";
 
 import cobaltHero from "../assets/images/cobalt_sculpture_hero_1797548615633.jpg";
 import cobaltWhite from "../assets/images/cobalt_sculpture_white_1797548614993.jpg";
+import { PortfolioThumbnail } from "../components/PortfolioThumbnail";
 
 const CAPABILITY_CHIPS = [
   {
@@ -455,12 +456,16 @@ export function Home() {
               </div>
 
               <div className="aspect-[16/10] overflow-hidden border border-[#0D0D0D] bg-[#F7FAFE] group">
-                <img
-                  src={cobaltWhite}
-                  alt={featuredProject ? featuredProject.title : "Fox Yard Studio"}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                {featuredProject ? (
+                  <PortfolioThumbnail item={featuredProject} className="w-full h-full" />
+                ) : (
+                  <img
+                    src={cobaltWhite}
+                    alt="Fox Yard Studio"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                )}
               </div>
 
               <h2 className="font-[Syne] text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D]">

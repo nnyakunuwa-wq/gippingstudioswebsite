@@ -1,13 +1,14 @@
-import { useAppData } from "../lib/data-service";
+import { useAppData, type PortfolioItem } from "../lib/data-service";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, ExternalLink, X, Eye } from "lucide-react";
 import { useState } from "react";
+import { PortfolioThumbnail, isSafeExternalUrl } from "../components/PortfolioThumbnail";
 import cobaltHero from "../assets/images/cobalt_sculpture_hero_1797548615633.jpg";
 import cobaltWhite from "../assets/images/cobalt_sculpture_white_1797548614993.jpg";
 
 export function Portfolio() {
   const { portfolio } = useAppData();
-  const [selectedProject, setSelectedProject] = useState<any | null>(null);
+  const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
 
   return (
     <div className="min-h-screen pt-[61px] sm:pt-[63px] flex flex-col bg-white text-[#0D0D0D] selection:bg-[#0D0D0D] selection:text-white">
@@ -85,23 +86,13 @@ export function Portfolio() {
                   <span>{item.tags?.[0] || "Website"}</span>
                 </div>
 
-                <div className="flex items-center gap-4">
-                  {item.imageUrl ? (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      referrerPolicy="no-referrer"
-                      className="w-16 h-16 object-cover shrink-0 border border-[#0D0D0D]"
-                    />
-                  ) : (
-                    <div className="w-16 h-16 bg-[#0D0D0D] text-white flex items-center justify-center font-bold text-xl uppercase shrink-0">
-                      {item.title.substring(0, 2)}
-                    </div>
-                  )}
-                  <h2 className="font-[Syne] text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D] group-hover:text-[#2B8AE8] transition-colors">
-                    {item.title}
-                  </h2>
+                <div className="w-full aspect-[16/10] border border-[#0D0D0D] overflow-hidden bg-[#F7FAFE]">
+                  <PortfolioThumbnail item={item} className="w-full h-full" />
                 </div>
+
+                <h2 className="font-[Syne] text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D] group-hover:text-[#2B8AE8] transition-colors">
+                  {item.title}
+                </h2>
 
                 <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
                   {item.description}
@@ -155,14 +146,13 @@ export function Portfolio() {
                   {selectedProject.title}
                 </h2>
 
-                {selectedProject.imageUrl && (
-                  <img
-                    src={selectedProject.imageUrl}
-                    alt={selectedProject.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-56 sm:h-64 object-cover border border-[#0D0D0D]"
+                <div className="w-full aspect-[16/10] border border-[#0D0D0D] overflow-hidden bg-[#F7FAFE]">
+                  <PortfolioThumbnail
+                    item={selectedProject}
+                    interactive={true}
+                    className="w-full h-full"
                   />
-                )}
+                </div>
 
                 <p className="text-base leading-relaxed text-[#52525B]">
                   {selectedProject.description}
@@ -175,7 +165,7 @@ export function Portfolio() {
                 )}
 
                 <div className="pt-6 border-t border-[#0D0D0D]/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                  {selectedProject.link ? (
+                  {isSafeExternalUrl(selectedProject.link) ? (
                     <a
                       href={selectedProject.link}
                       target="_blank"

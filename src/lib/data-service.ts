@@ -57,6 +57,9 @@ export interface PortfolioItem {
   link?: string;
   tags?: string[];
   imageUrl?: string;
+  thumbnailHtml?: string;
+  thumbnailMode?: "image" | "html" | "url";
+  thumbnailScaleDesktop?: boolean;
   order: number;
   createdAt: number;
 }

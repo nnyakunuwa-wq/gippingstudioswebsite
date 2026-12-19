@@ -6,6 +6,15 @@ import { portfolioItems as defaultPortfolio, testimonials as defaultTestimonials
 import { Outreach } from "./Outreach";
 import { BrandGuidelines } from "./BrandGuidelines";
 import { SeoGenerator } from "../components/SeoGenerator";
+import { PortfolioThumbnail, isSafeExternalUrl } from "../components/PortfolioThumbnail";
+import { PortfolioThumbnailInput, type ThumbnailValue } from "../components/PortfolioThumbnailInput";
+
+const EMPTY_THUMBNAIL: ThumbnailValue = {
+  imageUrl: "",
+  thumbnailHtml: "",
+  thumbnailMode: "image",
+  thumbnailScaleDesktop: true,
+};
 
 export function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(() => localStorage.getItem("admin_auth") === "true");
@@ -13,11 +22,21 @@ export function Admin() {
   const [errorMsg, setErrorMsg] = useState("");
   const [activeTab, setActiveTab] = useState("outreach");
   const [editingPortfolioId, setEditingPortfolioId] = useState<string | null>(null);
-  const [editingPortfolioData, setEditingPortfolioData] = useState({ title: "", description: "", link: "", tags: "", imageUrl: "" });
-  
+  const [editingPortfolioData, setEditingPortfolioData] = useState<{
+    title: string;
+    description: string;
+    link: string;
+    tags: string;
+    thumbnail: ThumbnailValue;
+  }>({ title: "", description: "", link: "", tags: "", thumbnail: { ...EMPTY_THUMBNAIL } });
+  const [newPortfolioTitle, setNewPortfolioTitle] = useState("");
+  const [newPortfolioThumbnail, setNewPortfolioThumbnail] = useState<ThumbnailValue>({ ...EMPTY_THUMBNAIL });
+  const [portfolioStatus, setPortfolioStatus] = useState<{ type: "error" | "ok"; text: string } | null>(null);
+  const [savingPortfolio, setSavingPortfolio] = useState(false);
+
   const [editingPackageId, setEditingPackageId] = useState<string | null>(null);
   const [editingPackageData, setEditingPackageData] = useState({ name: "", price: "", description: "", features: "" });
-  
+
   const { portfolio, testimonials, packages, settings, subscribers, loading } = useAppData();
 
   const handleLogin = (e: FormEvent) => {
@@ -181,36 +200,71 @@ export function Admin() {
 
   const addPortfolio = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const tags = fd.get("tags")?.toString().split(",").map(t => t.trim()).filter(Boolean) || [];
-    await addDoc(collection(db, "portfolio"), {
-      title: fd.get("title")?.toString() || "",
-      description: fd.get("description")?.toString() || "",
-      link: fd.get("link")?.toString() || "",
-      imageUrl: fd.get("imageUrl")?.toString() || "",
-      tags,
-      order: portfolio.length,
-      createdAt: Date.now()
-    });
-    (e.target as HTMLFormElement).reset();
+    setSavingPortfolio(true);
+    setPortfolioStatus(null);
+    try {
+      await addDoc(collection(db, "portfolio"), {
+        title: (fd.get("title")?.toString() || newPortfolioTitle).trim(),
+        description: fd.get("description")?.toString() || "",
+        link: fd.get("link")?.toString().trim() || "",
+        imageUrl: newPortfolioThumbnail.imageUrl || "",
+        thumbnailHtml: newPortfolioThumbnail.thumbnailHtml || "",
+        thumbnailMode: newPortfolioThumbnail.thumbnailMode || "image",
+        thumbnailScaleDesktop: newPortfolioThumbnail.thumbnailScaleDesktop,
+        tags,
+        order: portfolio.length,
+        createdAt: Date.now()
+      });
+      form.reset();
+      setNewPortfolioTitle("");
+      setNewPortfolioThumbnail({ ...EMPTY_THUMBNAIL });
+      setPortfolioStatus({ type: "ok", text: "Project added with thumbnail." });
+    } catch (err) {
+      console.error(err);
+      setPortfolioStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Could not save project. Try a smaller thumbnail.",
+      });
+    } finally {
+      setSavingPortfolio(false);
+    }
   };
 
   const updatePortfolio = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!editingPortfolioId) return;
     if (editingPortfolioId.startsWith("def-")) {
-      alert("This is a demo project. Add a real project first.");
+      setPortfolioStatus({ type: "error", text: "This is a demo project. Add a real project first." });
       return;
     }
     const tags = editingPortfolioData.tags.split(",").map(t => t.trim()).filter(Boolean);
-    await updateDoc(doc(db, "portfolio", editingPortfolioId), {
-      title: editingPortfolioData.title,
-      description: editingPortfolioData.description,
-      link: editingPortfolioData.link,
-      imageUrl: editingPortfolioData.imageUrl,
-      tags
-    });
-    setEditingPortfolioId(null);
+    setSavingPortfolio(true);
+    setPortfolioStatus(null);
+    try {
+      await updateDoc(doc(db, "portfolio", editingPortfolioId), {
+        title: editingPortfolioData.title.trim(),
+        description: editingPortfolioData.description,
+        link: editingPortfolioData.link.trim(),
+        imageUrl: editingPortfolioData.thumbnail.imageUrl || "",
+        thumbnailHtml: editingPortfolioData.thumbnail.thumbnailHtml || "",
+        thumbnailMode: editingPortfolioData.thumbnail.thumbnailMode || "image",
+        thumbnailScaleDesktop: editingPortfolioData.thumbnail.thumbnailScaleDesktop,
+        tags
+      });
+      setEditingPortfolioId(null);
+      setPortfolioStatus({ type: "ok", text: "Project updated." });
+    } catch (err) {
+      console.error(err);
+      setPortfolioStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Could not update project. Try a smaller thumbnail.",
+      });
+    } finally {
+      setSavingPortfolio(false);
+    }
   };
 
   const deletePortfolio = async (id: string) => {
@@ -477,88 +531,119 @@ export function Admin() {
 
           {activeTab === 'portfolio' && (
             <section className="animate-in fade-in duration-300">
-              <h2 className="text-2xl font-bold mb-8 flex items-center gap-4">
+              <h2 className="text-2xl font-bold mb-6 flex items-center gap-4">
                 <span className="w-4 h-4 bg-brand-accent inline-block"></span>
                 Portfolio Projects
               </h2>
+
+              {portfolioStatus && (
+                <div
+                  className={`mb-6 p-3 border text-xs font-mono ${
+                    portfolioStatus.type === "error"
+                      ? "border-red-300 bg-red-50 text-red-700"
+                      : "border-emerald-300 bg-emerald-50 text-emerald-800"
+                  }`}
+                >
+                  {portfolioStatus.text}
+                </div>
+              )}
+
               <div className="grid gap-4 mb-12">
                 {portfolio.map(p => (
                   <div key={p.id} className="p-6 bg-background/50 border border-foreground/10 flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
                     {editingPortfolioId === p.id ? (
                       <form onSubmit={updatePortfolio} className="space-y-4 w-full">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <input 
-                            value={editingPortfolioData.title} 
-                            onChange={e => setEditingPortfolioData({ ...editingPortfolioData, title: e.target.value })} 
-                            placeholder="Project Title" 
-                            required 
-                            className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" 
+                          <input
+                            value={editingPortfolioData.title}
+                            onChange={e => setEditingPortfolioData({ ...editingPortfolioData, title: e.target.value })}
+                            placeholder="Project Title"
+                            required
+                            className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent"
                           />
-                          <input 
-                            value={editingPortfolioData.link} 
-                            onChange={e => setEditingPortfolioData({ ...editingPortfolioData, link: e.target.value })} 
-                            placeholder="Project URL (optional)" 
-                            className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" 
+                          <input
+                            value={editingPortfolioData.link}
+                            onChange={e => setEditingPortfolioData({ ...editingPortfolioData, link: e.target.value })}
+                            placeholder="Project URL (optional)"
+                            className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent"
                           />
                         </div>
-                        <input 
-                          value={editingPortfolioData.imageUrl} 
-                          onChange={e => setEditingPortfolioData({ ...editingPortfolioData, imageUrl: e.target.value })} 
-                          placeholder="Image Thumbnail URL (optional)" 
-                          className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" 
+                        <PortfolioThumbnailInput
+                          title={editingPortfolioData.title}
+                          value={editingPortfolioData.thumbnail}
+                          onChange={thumbnail => setEditingPortfolioData({ ...editingPortfolioData, thumbnail })}
                         />
-                        <input 
-                          value={editingPortfolioData.tags} 
-                          onChange={e => setEditingPortfolioData({ ...editingPortfolioData, tags: e.target.value })} 
-                          placeholder="Tags (comma separated)" 
-                          className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" 
+                        <input
+                          value={editingPortfolioData.tags}
+                          onChange={e => setEditingPortfolioData({ ...editingPortfolioData, tags: e.target.value })}
+                          placeholder="Tags (comma separated)"
+                          className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent"
                         />
-                        <textarea 
-                          value={editingPortfolioData.description} 
-                          onChange={e => setEditingPortfolioData({ ...editingPortfolioData, description: e.target.value })} 
-                          placeholder="Description" 
-                          required 
-                          rows={4} 
-                          className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" 
+                        <textarea
+                          value={editingPortfolioData.description}
+                          onChange={e => setEditingPortfolioData({ ...editingPortfolioData, description: e.target.value })}
+                          placeholder="Description"
+                          required
+                          rows={4}
+                          className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent"
                         />
                         <div className="flex gap-4">
-                          <button type="submit" className="px-6 py-2 bg-brand-accent text-white font-mono text-sm tracking-widest uppercase hover:bg-opacity-90 transition-opacity">Save</button>
-                          <button type="button" onClick={() => setEditingPortfolioId(null)} className="px-6 py-2 border border-foreground/20 text-foreground font-mono text-sm tracking-widest uppercase hover:bg-foreground/5 transition-colors">Cancel</button>
+                          <button type="submit" disabled={savingPortfolio} className="px-6 py-2 bg-brand-accent text-white font-mono text-sm tracking-widest uppercase hover:bg-opacity-90 transition-opacity disabled:opacity-50 cursor-pointer">
+                            {savingPortfolio ? "Saving..." : "Save"}
+                          </button>
+                          <button type="button" onClick={() => setEditingPortfolioId(null)} className="px-6 py-2 border border-foreground/20 text-foreground font-mono text-sm tracking-widest uppercase hover:bg-foreground/5 transition-colors cursor-pointer">Cancel</button>
                         </div>
                       </form>
                     ) : (
                       <>
-                        <div>
-                          <p className="font-bold text-lg mb-1">{p.title}</p>
-                          {p.link && <a href={p.link} target="_blank" rel="noreferrer" className="text-brand-accent text-sm hover:underline mb-2 inline-block">{p.link}</a>}
-                          <p className="font-medium opacity-80 mb-3">{p.description}</p>
-                          {p.tags && p.tags.length > 0 && (
-                            <div className="flex gap-2 flex-wrap">
-                              {p.tags.map(t => <span key={t} className="text-xs border border-foreground/20 px-2 py-1">{t}</span>)}
-                            </div>
-                          )}
+                        <div className="flex flex-col sm:flex-row gap-5 flex-grow min-w-0">
+                          <div className="w-full sm:w-44 aspect-[16/10] shrink-0 border border-[#0D0D0D] overflow-hidden bg-white">
+                            <PortfolioThumbnail item={p} className="w-full h-full" showFallbackLabel={false} />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-bold text-lg mb-1">{p.title}</p>
+                            {isSafeExternalUrl(p.link) && (
+                              <a href={p.link} target="_blank" rel="noreferrer" className="text-brand-accent text-sm hover:underline mb-2 inline-block break-all">{p.link}</a>
+                            )}
+                            <p className="font-medium opacity-80 mb-3 text-sm">{p.description}</p>
+                            {p.tags && p.tags.length > 0 && (
+                              <div className="flex gap-2 flex-wrap">
+                                {p.tags.map(t => <span key={t} className="text-xs border border-foreground/20 px-2 py-1">{t}</span>)}
+                              </div>
+                            )}
+                          </div>
                         </div>
-                        <div className="flex sm:flex-col gap-4 sm:gap-2">
-                          <button 
+                        <div className="flex sm:flex-col gap-4 sm:gap-2 shrink-0">
+                          <button
                             onClick={() => {
                               if (p.id.startsWith("def-")) {
-                                alert("This is a demo project. Click 'Seed Demo Data' to make these editable, or add a new project.");
+                                setPortfolioStatus({
+                                  type: "error",
+                                  text: "This is a demo project. Click 'Seed Demo Data' to make it editable, or add a new project below.",
+                                });
                                 return;
                               }
+                              setPortfolioStatus(null);
                               setEditingPortfolioId(p.id);
                               setEditingPortfolioData({
                                 title: p.title,
                                 description: p.description,
                                 link: p.link || "",
-                                imageUrl: p.imageUrl || "",
-                                tags: (p.tags || []).join(", ")
+                                tags: (p.tags || []).join(", "),
+                                thumbnail: {
+                                  imageUrl: p.imageUrl || "",
+                                  thumbnailHtml: p.thumbnailHtml || "",
+                                  thumbnailMode:
+                                    p.thumbnailMode || (p.thumbnailHtml ? "html" : p.imageUrl?.startsWith("data:") ? "image" : p.imageUrl ? "url" : "image"),
+                                  thumbnailScaleDesktop: p.thumbnailScaleDesktop ?? true,
+                                },
                               });
-                            }} 
-                            className="text-brand-accent font-mono text-xs uppercase tracking-widest hover:opacity-70 transition-opacity whitespace-nowrap"
+                            }}
+                            className="text-brand-accent font-mono text-xs uppercase tracking-widest hover:opacity-70 transition-opacity whitespace-nowrap cursor-pointer"
                           >
                             Edit
                           </button>
-                          <button onClick={() => deletePortfolio(p.id)} className="text-red-500 font-mono text-xs uppercase tracking-widest hover:opacity-70 transition-opacity whitespace-nowrap">Delete</button>
+                          <button onClick={() => deletePortfolio(p.id)} className="text-red-500 font-mono text-xs uppercase tracking-widest hover:opacity-70 transition-opacity whitespace-nowrap cursor-pointer">Delete</button>
                         </div>
                       </>
                     )}
@@ -570,13 +655,26 @@ export function Admin() {
               <h3 className="font-bold border-b border-foreground/10 pb-4 mb-6">Add New Project</h3>
               <form onSubmit={addPortfolio} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input name="title" placeholder="Project Title" required className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
+                  <input
+                    name="title"
+                    value={newPortfolioTitle}
+                    onChange={e => setNewPortfolioTitle(e.target.value)}
+                    placeholder="Project Title"
+                    required
+                    className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent"
+                  />
                   <input name="link" placeholder="Project URL (optional)" className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
                 </div>
-                <input name="imageUrl" placeholder="Image Thumbnail URL (optional)" className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
+                <PortfolioThumbnailInput
+                  title={newPortfolioTitle}
+                  value={newPortfolioThumbnail}
+                  onChange={setNewPortfolioThumbnail}
+                />
                 <input name="tags" placeholder="Tags (comma separated, e.g. React, Design)" className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
                 <textarea name="description" placeholder="Description" required rows={4} className="w-full border border-foreground/20 p-3 bg-surface focus:outline-none focus:border-brand-accent" />
-                <button type="submit" className="px-8 py-4 bg-brand-accent text-white font-mono text-sm tracking-widest uppercase hover:bg-opacity-90 transition-opacity">Add Project</button>
+                <button type="submit" disabled={savingPortfolio} className="px-8 py-4 bg-brand-accent text-white font-mono text-sm tracking-widest uppercase hover:bg-opacity-90 transition-opacity disabled:opacity-50 cursor-pointer">
+                  {savingPortfolio ? "Adding..." : "Add Project"}
+                </button>
               </form>
             </section>
           )}
