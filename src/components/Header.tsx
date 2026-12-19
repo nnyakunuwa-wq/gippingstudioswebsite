@@ -6,7 +6,6 @@ import { cn } from "../lib/utils";
 import { useAppData } from "../lib/data-service";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { settings } = useAppData();
@@ -14,100 +13,89 @@ export function Header() {
   const contactEmail = settings?.contactEmail || "gippingstudios@outlook.com";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
   const navLinks = [
-    { path: "/", label: "Home", num: "01" },
+    { path: "/about", label: "About", num: "01" },
     { path: "/services", label: "Packages", num: "02" },
     { path: "/portfolio", label: "Work", num: "03" },
-    { path: "/about", label: "About", num: "04" },
-    { path: "/contact", label: "Contact", num: "05" },
+    { path: "/contact", label: "Contact", num: "04" },
   ];
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed top-0 inset-x-0 z-50 transition-all duration-300 py-4 px-5 sm:px-8 md:px-12",
-          scrolled || mobileMenuOpen
-            ? "bg-[#F5F8FF]/95 backdrop-blur-md border-b border-[#163237]/10 text-[#163237]"
-            : "bg-[#F5F8FF]/85 backdrop-blur-xs border-b border-[#163237]/5 text-[#163237]"
-        )}
-      >
-        <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-8 w-full">
-          <Link
-            to="/"
-            aria-label="Gipping Studios Home"
-            className="flex items-center shrink-0"
-          >
-            <div className="hidden sm:block">
-              <GippingLogo size={32} showText={true} />
-            </div>
-            <div className="sm:hidden">
-              <GippingLogo size={28} showText={true} />
-            </div>
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
-              return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={cn(
-                    "text-sm transition-colors duration-200 whitespace-nowrap shrink-0 py-1 border-b-2",
-                    isActive
-                      ? "text-[#163237] border-[#163237] font-semibold"
-                      : "text-[#5C7378] border-transparent hover:text-[#163237] font-medium"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-3 shrink-0">
+      <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-[#0D0D0D] text-[#0D0D0D]">
+        <div className="max-w-[1440px] mx-auto w-full grid grid-cols-12 items-stretch">
+          {/* Zone 1: Left Cell aligned with 58.33% split (col-span-7 on lg) */}
+          <div className="col-span-7 lg:border-r lg:border-[#0D0D0D] px-5 sm:px-8 py-3.5 flex items-center justify-between">
             <Link
-              to="/contact"
-              className="hidden sm:inline-flex items-center gap-2 bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-sm font-semibold px-5 py-2.5 rounded-full transition-colors whitespace-nowrap shrink-0"
+              to="/"
+              aria-label="Gipping Studios Home"
+              className="inline-flex items-center shrink-0 whitespace-nowrap"
             >
-              <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <div className="hidden sm:block">
+                <GippingLogo size={30} showText={true} variant="dark" />
+              </div>
+              <div className="sm:hidden">
+                <GippingLogo size={24} showText={true} variant="dark" />
+              </div>
             </Link>
+          </div>
 
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation menu"
-              className="lg:hidden px-4 py-2 rounded-full bg-[#E4ECF2] hover:bg-[#163237] text-[#163237] hover:text-[#F5F8FF] transition-colors flex items-center gap-2 min-h-[40px] text-sm font-semibold"
-            >
-              <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
+          {/* Zone 2 & 3: Right Cell aligned with 41.67% split (col-span-5 on lg) */}
+          <div className="col-span-5 px-5 sm:px-8 py-3.5 flex items-center justify-end lg:justify-between gap-6">
+            <nav className="hidden lg:flex items-center gap-7">
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.path;
+                return (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    className={cn(
+                      "text-xs font-bold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2",
+                      isActive
+                        ? "text-[#2B8AE8] border-[#2B8AE8]"
+                        : "text-[#0D0D0D] border-transparent hover:text-[#2B8AE8]"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                to="/contact"
+                className="hidden sm:inline-flex items-center gap-1.5 bg-[#0D0D0D] hover:bg-[#2B8AE8] text-white text-xs font-semibold px-4 py-2 rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Start Project</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label="Toggle navigation menu"
+                className="lg:hidden p-2 border border-[#0D0D0D] hover:bg-[#0D0D0D] hover:text-white transition-colors flex items-center justify-center min-h-[40px] min-w-[40px] cursor-pointer"
+              >
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#163237] text-[#F5F8FF] pt-24 pb-10 px-6 sm:px-10 flex flex-col justify-between overflow-y-auto lg:hidden">
+        <div className="fixed inset-0 z-40 bg-[#0D0D0D] text-white pt-24 pb-10 px-6 sm:px-10 flex flex-col justify-between overflow-y-auto lg:hidden">
           <div className="max-w-lg mx-auto w-full space-y-8">
-            <div className="text-xs font-medium uppercase tracking-widest text-[#A8C2CA] border-b border-white/15 pb-3 flex justify-between items-center">
-              <span>Menu</span>
+            <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#3B9BF5] border-b border-white/15 pb-3 flex justify-between items-center">
+              <span>Navigation</span>
               <span>Stowmarket, Suffolk</span>
             </div>
 
-            <nav className="flex flex-col divide-y divide-white/10">
-              {navLinks.map((link) => {
+            <nav className="flex flex-col divide-y divide-white/15">
+              {[{ path: "/", label: "Home", num: "00" }, ...navLinks].map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
                   <Link
@@ -116,16 +104,16 @@ export function Header() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={cn(
                       "flex items-center justify-between py-4 transition-colors",
-                      isActive ? "text-[#F5F8FF]" : "text-[#A8C2CA] hover:text-[#F5F8FF]"
+                      isActive ? "text-[#3B9BF5]" : "text-white hover:text-[#3B9BF5]"
                     )}
                   >
                     <div className="flex items-baseline gap-4">
-                      <span className="font-mono text-xs opacity-60">{link.num}</span>
-                      <span className="text-3xl font-bold tracking-tight">
+                      <span className="font-mono text-xs text-white/50">{link.num}</span>
+                      <span className="text-2xl font-bold uppercase tracking-tight">
                         {link.label}
                       </span>
                     </div>
-                    <ArrowUpRight className="w-5 h-5 opacity-70" />
+                    <ArrowUpRight className="w-5 h-5" />
                   </Link>
                 );
               })}
@@ -135,7 +123,7 @@ export function Header() {
               <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full bg-[#F5F8FF] hover:bg-[#E4ECF2] text-[#163237] text-sm font-semibold py-4 px-6 rounded-full flex items-center justify-center gap-2"
+                className="w-full bg-[#3B9BF5] hover:bg-[#2B8AE8] text-white text-xs font-bold uppercase tracking-[0.14em] py-4 px-6 rounded-md flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -143,13 +131,13 @@ export function Header() {
 
               <a
                 href={`mailto:${contactEmail}`}
-                className="w-full border border-white/25 rounded-full py-3 px-6 text-sm font-medium text-[#DCE7EE] hover:bg-white/10 flex items-center justify-center gap-2 transition-colors"
+                className="w-full border border-white/25 rounded-md py-3 px-6 text-xs font-medium text-white/90 hover:bg-white/10 flex items-center justify-center gap-2 transition-colors"
               >
                 <Mail className="w-4 h-4 flex-shrink-0" />
                 <span className="truncate">{contactEmail}</span>
               </a>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-[#A8C2CA] pt-2 gap-1 text-center">
+              <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 pt-2 gap-1 text-center">
                 <span className="flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
                   Stowmarket, Suffolk, UK

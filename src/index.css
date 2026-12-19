@@ -5,30 +5,31 @@
   --color-foreground: var(--theme-text);
   --color-surface: var(--theme-surface);
 
-  --color-brand-bg: #F5F8FF;
-  --color-brand-accent: #163237;
-  --color-brand-navy: #163237;
-  --color-brand-deep: #0E2226;
-  --color-brand-teal: #2A5C64;
-  --color-brand-tint: #E4ECF2;
-  --color-brand-grey: #5C7378;
-  --color-brand-gold: #2A5C64;
+  --color-brand-bg: #FFFFFF;
+  --color-brand-accent: #2B8AE8;
+  --color-brand-navy: #0D0D0D;
+  --color-brand-deep: #0D0D0D;
+  --color-brand-teal: #2B8AE8;
+  --color-brand-tint: #EFF6FF;
+  --color-brand-grey: #52525B;
+  --color-brand-gold: #3B9BF5;
 
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Syne", "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --theme-bg: #F5F8FF;
-  --theme-text: #163237;
+  --theme-bg: #FFFFFF;
+  --theme-text: #0D0D0D;
   --theme-surface: #FFFFFF;
 }
 
 .dark {
-  --theme-bg: #0E2226;
-  --theme-text: #F5F8FF;
-  --theme-surface: #163237;
+  --theme-bg: #0D0D0D;
+  --theme-text: #FFFFFF;
+  --theme-surface: #141414;
 }
 
 html {
@@ -40,6 +41,6 @@ body {
   color: var(--theme-text);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   letter-spacing: -0.01em;
 }

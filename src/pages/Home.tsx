@@ -1,38 +1,56 @@
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import { useState } from "react";
 import { useAppData } from "../lib/data-service";
-import {
-  ArrowUpRight,
-  Check,
-  Laptop,
-  CalendarCheck2,
-  Gauge,
-  MapPin,
-} from "lucide-react";
+import { addons } from "../data";
+import { ArrowDownRight, ArrowUpRight, Check } from "lucide-react";
 
-import suffolkCoast from "../assets/images/suffolk_coastline_1786142132038.jpg";
-import studioCraft from "../assets/images/studio_craft_1786142276578.jpg";
+import cobaltHero from "../assets/images/cobalt_sculpture_hero_1797548615633.jpg";
+import cobaltWhite from "../assets/images/cobalt_sculpture_white_1797548614993.jpg";
+
+const CAPABILITY_CHIPS = [
+  {
+    label: "Custom Websites",
+    summary: "Tailored from scratch for local Suffolk trades, shops, and service businesses.",
+  },
+  {
+    label: "Booking Apps",
+    summary: "Dedicated booking PWA so customers can book anytime with instant alerts.",
+  },
+  {
+    label: "Mobile First",
+    summary: "Fast loading pages tested across iPhones, Android phones, and desktops.",
+  },
+  {
+    label: "Local SEO",
+    summary: "Clean page structure and schema so customers across Suffolk find you first.",
+  },
+  {
+    label: "Owner Dashboard",
+    summary: "Manage appointments and incoming bookings clearly from one place.",
+  },
+  {
+    label: "Fast Hosting",
+    summary: "Reliable cloud hosting setup included at no extra cost when you go live.",
+  },
+  {
+    label: "From £149",
+    summary: "Transparent starting prices with zero agency bloat and zero hidden fees.",
+  },
+  {
+    label: "Client Owned",
+    summary: "You own 100% of your domain name, words, images, and website code.",
+  },
+];
 
 export function Home() {
   const { testimonials, packages, portfolio, settings } = useAppData();
+  const [selectedChipIdx, setSelectedChipIdx] = useState(0);
+  const [showTermsNote, setShowTermsNote] = useState(true);
 
-  const capabilities = [
-    {
-      icon: Laptop,
-      title: "Custom Business Websites",
-      desc: "Clean, tailored sites built from scratch for local trades, shops, cafes, and independent service businesses.",
-    },
-    {
-      icon: CalendarCheck2,
-      title: "Dedicated Booking Apps",
-      desc: "Let customers book online anytime with a dedicated booking PWA, owner dashboard, and instant push notifications.",
-    },
-    {
-      icon: Gauge,
-      title: "Fast Speeds & Local SEO",
-      desc: "Designed for phones first, tuned for quick loading, and structured so local customers across Suffolk can find you.",
-    },
-  ];
+  const activeChip = CAPABILITY_CHIPS[selectedChipIdx];
+  const featuredProject = portfolio[0];
+  const featuredTestimonial = testimonials[0];
 
   const processSteps = [
     {
@@ -48,7 +66,7 @@ export function Home() {
     {
       num: "03",
       title: "Hand-Coded Build",
-      desc: "Your pages, contact forms, and booking features are built cleanly and tested properly on iPhones, Androids, and laptops.",
+      desc: "Your pages, contact forms, and booking features are built cleanly and tested properly on phones and laptops.",
     },
     {
       num: "04",
@@ -57,327 +75,474 @@ export function Home() {
     },
   ];
 
-  const featuredProject = portfolio[0];
-  const featuredTestimonial = testimonials[0];
-
   return (
-    <div className="bg-[#F5F8FF] text-[#163237] selection:bg-[#163237] selection:text-[#F5F8FF]">
-      {/* SECTION 1: Editorial Split Hero */}
-      <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 px-5 sm:px-8 md:px-12">
-        <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Left Copy Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-7 space-y-7"
-          >
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64]">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>Stowmarket &amp; Suffolk Web Studio</span>
-            </div>
+    <div className="bg-white text-[#0D0D0D] selection:bg-[#0D0D0D] selection:text-white pt-[61px] sm:pt-[63px]">
+      <div className="max-w-[1440px] mx-auto w-full border-x border-[#0D0D0D]/0 xl:border-x-[#0D0D0D]">
+        {/* SECTION 1: Swiss Split Bento Hero */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#0D0D0D]">
+          {/* Left Hero Column (58.33% = 7 cols) */}
+          <div className="lg:col-span-7 relative overflow-hidden bg-[#3B9BF5] text-white border-b lg:border-b-0 lg:border-r border-[#0D0D0D] flex flex-col justify-between p-6 sm:p-10 md:p-12 min-h-[540px] lg:min-h-[660px]">
+            {/* Sculptural 3D Cobalt Artwork Backdrop with subtle ambient drift */}
+            <motion.img
+              src={cobaltHero}
+              alt="Sculptural cobalt architectural form"
+              referrerPolicy="no-referrer"
+              initial={{ scale: 1.06, opacity: 0.7 }}
+              animate={{ scale: [1.02, 1.06, 1.02], y: [0, -8, 0], opacity: 0.92 }}
+              transition={{
+                opacity: { duration: 0.8, ease: "easeOut" },
+                scale: { duration: 14, repeat: Infinity, ease: "easeInOut" },
+                y: { duration: 14, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(135deg, rgba(43,138,232,0.52) 0%, rgba(59,155,245,0.24) 55%, rgba(13,13,13,0.45) 100%)",
+              }}
+            />
 
-            <h1 className="text-4xl sm:text-6xl lg:text-[66px] font-bold tracking-[-0.03em] leading-[1.04] text-[#163237]">
-              Websites and booking apps built for businesses{" "}
-              <span className="font-serif italic font-normal text-[#2A5C64]">
-                that want to grow.
-              </span>
+            {/* Staggered Bold White Display Headline */}
+            <h1 className="relative z-10 font-[Syne] font-extrabold uppercase tracking-[-0.02em] leading-[0.94] text-[clamp(2.2rem,4.7vw,4.35rem)] text-white drop-shadow-sm select-none">
+              {[
+                { text: "LOCAL", align: "" },
+                { text: "BUSINESSES", align: "" },
+                { text: "NEED GREAT", align: "" },
+                { text: "MODERN", align: "text-right" },
+                { text: "WEBSITES", align: "text-right" },
+              ].map((line, idx) => (
+                <span key={line.text} className={`block overflow-hidden ${line.align}`}>
+                  <motion.span
+                    className="block"
+                    initial={{ y: "105%", opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.08 + idx * 0.07,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {line.text}
+                  </motion.span>
+                </span>
+              ))}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#5C7378] max-w-xl leading-relaxed">
-              {settings?.homeHeroSubtitle ||
-                "Gipping Studios designs and hand-codes fast, mobile-first websites with transparent starting prices from £149, plain English communication, and direct support."}
-            </p>
+            {/* Wide Solid Black Primary CTA + Bottom Toggle Bar */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 space-y-5 pt-16 sm:pt-20"
+            >
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.99 }}>
+                <Link
+                  to="/services"
+                  className="w-full bg-[#0D0D0D] hover:bg-[#1E1E1E] text-white rounded-md py-4 px-6 text-sm sm:text-base font-medium flex items-center justify-center gap-2 transition-colors group"
+                >
+                  <span>Explore website packages &amp; pricing</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </motion.div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-sm font-semibold px-7 py-3.5 transition-colors"
-              >
-                <span>Explore Packages</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/portfolio"
-                className="inline-flex items-center gap-2 rounded-full bg-[#E4ECF2] hover:bg-[#D4E1EA] text-[#163237] text-sm font-semibold px-7 py-3.5 transition-colors"
-              >
-                <span>See Recent Work</span>
-              </Link>
-            </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#0D0D0D] font-medium">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={showTermsNote}
+                    onClick={() => setShowTermsNote((prev) => !prev)}
+                    aria-label="Toggle 50/50 split terms summary"
+                    className={`w-11 h-6 rounded-full p-0.5 transition-colors flex items-center cursor-pointer border border-[#0D0D0D] ${
+                      showTermsNote ? "bg-[#0D0D0D] justify-end" : "bg-white/75 justify-start"
+                    }`}
+                  >
+                    <motion.span
+                      layout
+                      transition={{ type: "spring", stiffness: 500, damping: 32 }}
+                      className="w-4 h-4 rounded-full bg-white flex items-center justify-center text-[#0D0D0D]"
+                    >
+                      {showTermsNote && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                    </motion.span>
+                  </button>
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={showTermsNote ? "split" : "price"}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18 }}
+                      className="text-[#0D0D0D] font-semibold"
+                    >
+                      {showTermsNote
+                        ? "Simple 50/50 split, 100% client owned"
+                        : "Starting from £149 across Suffolk"}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
 
-            <div className="pt-4 border-t border-[#163237]/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[#5C7378]">
-              <span>Starting from £149</span>
-              <span>&middot;</span>
-              <span>1 to 2 week turnaround</span>
-              <span>&middot;</span>
-              <span>100% client owned</span>
-            </div>
-          </motion.div>
+                <span className="font-mono text-xs font-semibold tabular-nums text-[#0D0D0D]">
+                  2026
+                </span>
+              </div>
+            </motion.div>
+          </div>
 
-          {/* Right Visual Showcase Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="lg:col-span-5 space-y-4"
-          >
-            <div className="overflow-hidden rounded-2xl aspect-[4/3] bg-[#E4ECF2] border border-[#163237]/10 shadow-sm">
-              <img
-                src={studioCraft}
-                alt="Gipping Studios clean web design workspace"
+          {/* Right Split Stack (41.67% = 5 cols, 3 White Bento Cells with 1px Borders) */}
+          <div className="lg:col-span-5 flex flex-col divide-y divide-[#0D0D0D] bg-white">
+            {/* Top Right Cell: Centered Proposition */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.2, ease: "easeOut" }}
+              className="p-8 sm:p-10 flex items-center justify-center text-center min-h-[180px]"
+            >
+              <p className="text-base sm:text-lg leading-relaxed text-[#0D0D0D] max-w-sm">
+                {settings?.homeHeroSubtitle || (
+                  <>
+                    We design and build{" "}
+                    <Link
+                      to="/services"
+                      className="underline underline-offset-4 decoration-[#0D0D0D] hover:text-[#2B8AE8] hover:decoration-[#2B8AE8] transition-colors font-medium"
+                    >
+                      clear, fast websites
+                    </Link>{" "}
+                    and booking apps that help local businesses win trust and grow.
+                  </>
+                )}
+              </p>
+            </motion.div>
+
+            {/* Middle Right Cell: Sculptural Cobalt-on-White Visual Continuation */}
+            <div className="relative overflow-hidden bg-white min-h-[240px] sm:min-h-[280px] flex-grow">
+              <motion.img
+                src={cobaltWhite}
+                alt="Architectural blue geometric studio element on crisp white"
+                referrerPolicy="no-referrer"
+                initial={{ opacity: 0, scale: 1.08 }}
+                animate={{ opacity: 1, scale: [1, 1.03, 1] }}
+                transition={{
+                  opacity: { duration: 0.6, delay: 0.25 },
+                  scale: { duration: 16, repeat: Infinity, ease: "easeInOut" },
+                }}
                 className="w-full h-full object-cover"
               />
             </div>
 
-            <div className="grid grid-cols-12 gap-4 items-stretch">
-              <div className="col-span-5 overflow-hidden rounded-2xl aspect-[4/3] bg-[#E4ECF2] border border-[#163237]/10">
-                <img
-                  src={suffolkCoast}
-                  alt="Suffolk coast landscape"
-                  className="w-full h-full object-cover"
-                />
+            {/* Bottom Right Cell: Interactive Topic Controls + Forward Action Arrow */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.35, ease: "easeOut" }}
+              className="p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white"
+            >
+              <div className="flex flex-wrap gap-2">
+                {CAPABILITY_CHIPS.map((chip, idx) => {
+                  const isActive = idx === selectedChipIdx;
+                  return (
+                    <motion.button
+                      key={chip.label}
+                      type="button"
+                      onClick={() => setSelectedChipIdx(idx)}
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.96 }}
+                      transition={{ duration: 0.15 }}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border whitespace-nowrap ${
+                        isActive
+                          ? "bg-[#2B8AE8] text-white border-[#2B8AE8]"
+                          : "bg-[#0D0D0D] text-white border-[#0D0D0D] hover:bg-[#2B8AE8] hover:border-[#2B8AE8]"
+                      }`}
+                    >
+                      {chip.label}
+                    </motion.button>
+                  );
+                })}
               </div>
-              <div className="col-span-7 rounded-2xl bg-[#163237] text-[#F5F8FF] p-5 flex flex-col justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A8C2CA]">
-                  Direct Developer Support
-                </span>
-                <div>
-                  <p className="text-sm font-semibold leading-snug">
-                    Work directly with Ndinashe from first chat to launch day.
-                  </p>
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#A8C2CA] hover:text-white mt-2 transition-colors"
+
+              <div className="pt-4 border-t border-[#0D0D0D]/20 flex items-center justify-between gap-4 min-h-[60px]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeChip.label}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="space-y-0.5"
                   >
-                    <span>Book a chat</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#2B8AE8]">
+                      {activeChip.label}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#0D0D0D] leading-snug">
+                      {activeChip.summary}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+
+                <motion.div whileHover={{ scale: 1.08, rotate: -45 }} whileTap={{ scale: 0.95 }}>
+                  <Link
+                    to="/services"
+                    aria-label="View all packages"
+                    className="w-11 h-11 rounded-full border border-[#0D0D0D] hover:bg-[#0D0D0D] text-[#0D0D0D] hover:text-white flex items-center justify-center shrink-0 transition-colors"
+                  >
+                    <ArrowDownRight className="w-5 h-5" />
                   </Link>
-                </div>
+                </motion.div>
               </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* SECTION 2: Packages Matrix & Optional Extras (Hairline Grid) */}
+        <section className="border-b border-[#0D0D0D]">
+          {/* Section Header Row */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="grid lg:grid-cols-12 border-b border-[#0D0D0D]"
+          >
+            <div className="lg:col-span-7 p-6 sm:p-10 lg:border-r lg:border-[#0D0D0D]">
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block mb-2">
+                Packages &amp; Pricing
+              </span>
+              <h2 className="font-[Syne] text-3xl sm:text-5xl font-extrabold uppercase tracking-[-0.02em] leading-[1.02] text-[#0D0D0D]">
+                Clear, honest starting prices.
+              </h2>
+            </div>
+            <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-4 bg-[#F7FAFE]">
+              <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
+                Every figure below is a starting price, tailored to what your business actually needs. Half upfront to begin, half when your site launches.
+              </p>
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#0D0D0D] hover:text-[#2B8AE8] w-fit transition-colors group"
+              >
+                <span>Compare Package Details</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
             </div>
           </motion.div>
-        </div>
-      </section>
 
-      {/* SECTION 2: What We Build */}
-      <section className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 border-t border-[#163237]/10">
-        <div className="max-w-[1360px] mx-auto space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
-                What We Build
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#163237]">
-                Everything you need to look credible online and turn visitors into enquiries.
-              </h2>
-            </div>
-            <Link
-              to="/about"
-              className="text-sm font-semibold text-[#163237] hover:text-[#2A5C64] inline-flex items-center gap-1.5 shrink-0"
-            >
-              <span>About Gipping Studios</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {capabilities.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.06 }}
-                  className="bg-white rounded-2xl p-7 border border-[#163237]/10 space-y-4 hover:border-[#163237]/25 transition-colors"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-[#E4ECF2] text-[#163237] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-xl font-bold tracking-tight text-[#163237]">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#5C7378]">
-                    {item.desc}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: How Every Project Works */}
-      <section className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 border-t border-[#163237]/10 bg-white">
-        <div className="max-w-[1360px] mx-auto space-y-14">
-          <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
-              Our Process
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#163237]">
-              Good websites don&apos;t just happen.{" "}
-              <span className="font-serif italic font-normal text-[#2A5C64]">
-                Here is how we build yours.
-              </span>
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-            {processSteps.map((step) => (
-              <div
-                key={step.num}
-                className="space-y-3 border-t border-[#163237]/15 pt-6"
-              >
-                <span className="font-mono text-xs font-semibold text-[#2A5C64] block">
-                  {step.num}
-                </span>
-                <h3 className="text-xl font-bold tracking-tight text-[#163237]">
-                  {step.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#5C7378]">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: Packages Showcase */}
-      <section className="py-20 sm:py-28 px-5 sm:px-8 md:px-12 bg-[#163237] text-[#F5F8FF]">
-        <div className="max-w-[1360px] mx-auto space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/12">
-            <div className="space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A8C2CA] block">
-                Starting Prices
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#F5F8FF]">
-                Clear, honest packages.
-              </h2>
-            </div>
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F5F8FF] hover:bg-[#E4ECF2] text-[#163237] text-sm font-semibold px-6 py-3 transition-colors w-fit shrink-0"
-            >
-              <span>View Full Details</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* 4-Column Packages Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#0D0D0D]">
             {packages.map((pkg, idx) => {
               const isPopular = idx === 1 || pkg.name.toLowerCase().includes("business");
               return (
-                <div
+                <motion.div
                   key={pkg.name}
-                  className={`rounded-2xl p-7 flex flex-col justify-between transition-all ${
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className={`p-7 sm:p-8 flex flex-col justify-between transition-colors ${
                     isPopular
-                      ? "bg-[#F5F8FF] text-[#163237]"
-                      : "bg-[#1C3D43] text-[#F5F8FF] border border-white/10"
+                      ? "bg-[#3B9BF5] text-white"
+                      : "bg-white text-[#0D0D0D] hover:bg-[#F7FAFE]"
                   }`}
                 >
                   <div className="space-y-5">
                     <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest">
-                      <span className={isPopular ? "text-[#2A5C64]" : "text-[#A8C2CA]"}>
+                      <span className={isPopular ? "text-[#0D0D0D] font-bold" : "text-[#52525B]"}>
                         0{idx + 1}
                       </span>
                       {isPopular && (
-                        <span className="text-[11px] font-semibold tracking-wider text-[#2A5C64]">
+                        <span className="bg-[#0D0D0D] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
                           Most Popular
                         </span>
                       )}
                     </div>
 
                     <div>
-                      <h3 className="text-2xl font-bold tracking-tight">{pkg.name}</h3>
-                      <p className="text-4xl font-bold tracking-[-0.03em] mt-1">
+                      <h3 className="font-[Syne] text-2xl font-extrabold uppercase tracking-tight">
+                        {pkg.name}
+                      </h3>
+                      <p
+                        className={`text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] tabular-nums mt-1 ${
+                          isPopular ? "text-white" : "text-[#0D0D0D]"
+                        }`}
+                      >
                         {pkg.price}
                       </p>
                     </div>
 
                     <p
                       className={`text-sm leading-relaxed ${
-                        isPopular ? "text-[#5C7378]" : "text-[#DCE7EE]/85"
+                        isPopular ? "text-white/95" : "text-[#52525B]"
                       }`}
                     >
                       {pkg.description}
                     </p>
 
-                    <ul className="space-y-2.5 pt-4 border-t border-current/12">
+                    <ul
+                      className={`space-y-2.5 pt-5 border-t ${
+                        isPopular ? "border-white/30" : "border-[#0D0D0D]/15"
+                      }`}
+                    >
                       {pkg.features?.map((feature) => (
                         <li key={feature} className="flex items-start gap-2.5 text-sm">
-                          <Check className="w-4 h-4 mt-0.5 shrink-0 opacity-75" />
+                          <Check
+                            className={`w-4 h-4 mt-0.5 shrink-0 ${
+                              isPopular ? "text-[#0D0D0D]" : "text-[#2B8AE8]"
+                            }`}
+                          />
                           <span>{feature}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <Link
-                    to={`/contact?package=${encodeURIComponent(pkg.name)}`}
-                    className={`mt-8 inline-flex items-center justify-center rounded-full py-3 px-6 text-sm font-semibold transition-colors ${
-                      isPopular
-                        ? "bg-[#163237] text-[#F5F8FF] hover:bg-[#2A5C64]"
-                        : "bg-[#F5F8FF] text-[#163237] hover:bg-[#E4ECF2]"
-                    }`}
-                  >
-                    Get Started
-                  </Link>
-                </div>
+                  <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} className="mt-8">
+                    <Link
+                      to={`/contact?package=${encodeURIComponent(pkg.name)}`}
+                      className={`w-full inline-flex items-center justify-center gap-2 rounded-md py-3.5 px-6 text-xs font-bold uppercase tracking-[0.12em] transition-colors whitespace-nowrap group ${
+                        isPopular
+                          ? "bg-[#0D0D0D] text-white hover:bg-[#1E1E1E]"
+                          : "bg-[#0D0D0D] text-white hover:bg-[#2B8AE8]"
+                      }`}
+                    >
+                      <span>Get Started</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                  </motion.div>
+                </motion.div>
               );
             })}
           </div>
-        </div>
-      </section>
 
-      {/* SECTION 5: Selected Work & Client Note */}
-      <section className="py-20 sm:py-28 px-5 sm:px-8 md:px-12">
-        <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
-              Recent Project
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#163237]">
-              {featuredProject ? featuredProject.title : "Fox Yard Studio"}
-            </h2>
-            <p className="text-base text-[#5C7378] leading-relaxed max-w-xl">
-              {featuredProject
-                ? featuredProject.description
-                : "A clean website rebuild for an art studio and gallery, putting artwork and exhibitions front and centre."}
-            </p>
-            {featuredProject?.tags && (
-              <div className="text-xs font-medium text-[#2A5C64] tracking-wide">
-                {featuredProject.tags.join(" · ")}
+          {/* Optional Extras Bar */}
+          <div className="grid sm:grid-cols-2 border-t border-[#0D0D0D] divide-y sm:divide-y-0 sm:divide-x divide-[#0D0D0D] bg-[#F7FAFE]">
+            {addons.map((addon, idx) => (
+              <motion.div
+                key={addon.name}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                className="p-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white transition-colors"
+              >
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#2B8AE8] block">
+                    Optional Add-On
+                  </span>
+                  <h3 className="text-base font-bold text-[#0D0D0D] mt-0.5">{addon.name}</h3>
+                  <p className="text-xs text-[#52525B] mt-0.5">{addon.description}</p>
+                </div>
+                <span className="font-bold text-lg tabular-nums text-[#0D0D0D] shrink-0">
+                  {addon.price}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 3: Featured Client Project & 4-Step Studio Process */}
+        <section className="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#0D0D0D]">
+          {/* Left Featured Work Cell */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-6 bg-white"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-[#2B8AE8]">
+                <span>Recent Project</span>
+                <span>01</span>
               </div>
-            )}
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+
+              <div className="aspect-[16/10] overflow-hidden border border-[#0D0D0D] bg-[#F7FAFE] group">
+                <img
+                  src={cobaltWhite}
+                  alt={featuredProject ? featuredProject.title : "Fox Yard Studio"}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+
+              <h2 className="font-[Syne] text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D]">
+                {featuredProject ? featuredProject.title : "Fox Yard Studio"}
+              </h2>
+
+              <p className="text-sm text-[#52525B] leading-relaxed">
+                {featuredProject
+                  ? featuredProject.description
+                  : "A comprehensive rebuild for an art studio and gallery, focusing on showcasing artwork and exhibitions clearly."}
+              </p>
+
+              {featuredProject?.tags && (
+                <div className="font-mono text-xs text-[#2B8AE8] tracking-wide">
+                  {featuredProject.tags.join(" · ")}
+                </div>
+              )}
+            </div>
+
+            <div className="pt-5 border-t border-[#0D0D0D]/15 flex flex-wrap items-center justify-between gap-4">
               <Link
                 to="/portfolio"
-                className="inline-flex items-center gap-2 rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-sm font-semibold px-7 py-3.5 transition-colors"
+                className="inline-flex items-center gap-2 bg-[#0D0D0D] hover:bg-[#2B8AE8] text-white text-xs font-bold uppercase tracking-[0.12em] px-5 py-3 rounded-md transition-colors group"
               >
                 <span>View Portfolio</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
+              {featuredTestimonial && (
+                <span className="text-xs text-[#52525B] italic">
+                  &ldquo;{featuredTestimonial.quote}&rdquo;
+                </span>
+              )}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-6 bg-white rounded-2xl p-8 sm:p-10 border border-[#163237]/10 space-y-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
-              Why Local Businesses Choose Us
-            </span>
-            <p className="text-lg sm:text-xl font-medium leading-relaxed text-[#163237]">
+          {/* Right 4-Step Process & Studio Note */}
+          <div className="lg:col-span-7 flex flex-col divide-y divide-[#0D0D0D]">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.4 }}
+              className="p-6 sm:p-10 space-y-2 bg-[#F7FAFE]"
+            >
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block">
+                Studio Process
+              </span>
+              <h2 className="font-[Syne] text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#0D0D0D]">
+                From first chat to live site in 4 clear steps.
+              </h2>
+            </motion.div>
+
+            <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#0D0D0D] flex-grow">
+              {processSteps.map((step, idx) => (
+                <motion.div
+                  key={step.num}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                  className={`p-6 sm:p-8 space-y-3 bg-white hover:bg-[#F7FAFE] transition-colors ${
+                    idx >= 2 ? "sm:border-t sm:border-[#0D0D0D]" : ""
+                  }`}
+                >
+                  <span className="font-mono text-xs font-bold text-[#2B8AE8] block">
+                    {step.num}
+                  </span>
+                  <h3 className="text-lg font-bold tracking-tight text-[#0D0D0D]">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-[#52525B] leading-relaxed">{step.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="p-6 sm:px-8 bg-white text-sm text-[#52525B] leading-relaxed">
               {settings?.homeAboutText ||
                 "Founded in Stowmarket by Ndinashe Nyakunuwa, Gipping Studios gives local businesses modern, high-speed websites and booking tools without bloated agency fees or confusing jargon."}
-            </p>
-            {featuredTestimonial && (
-              <div className="pt-5 border-t border-[#163237]/10 text-sm text-[#5C7378]">
-                &ldquo;{featuredTestimonial.quote}&rdquo;
-              </div>
-            )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

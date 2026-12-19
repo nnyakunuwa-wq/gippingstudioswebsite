@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { useAppData } from "../lib/data-service";
 import { Check, ArrowUpRight } from "lucide-react";
-import studioCraft from "../assets/images/studio_craft_1786142276578.jpg";
+import cobaltWhite from "../assets/images/cobalt_sculpture_white_1797548614993.jpg";
 
 export function Services() {
   const { packages } = useAppData();
@@ -27,32 +27,29 @@ export function Services() {
   ];
 
   return (
-    <div className="min-h-screen pt-28 sm:pt-36 pb-20 px-5 sm:px-8 md:px-12 bg-[#F5F8FF] text-[#163237]">
-      <div className="max-w-[1360px] mx-auto w-full space-y-20 sm:space-y-28">
-        {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#163237]/10">
-          <div className="space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+    <div className="min-h-screen pt-[61px] sm:pt-[63px] bg-white text-[#0D0D0D] selection:bg-[#0D0D0D] selection:text-white">
+      <div className="max-w-[1440px] mx-auto w-full border-x border-[#0D0D0D]/0 xl:border-x-[#0D0D0D]">
+        {/* Header Split */}
+        <div className="grid lg:grid-cols-12 border-b border-[#0D0D0D]">
+          <div className="lg:col-span-7 p-6 sm:p-12 lg:border-r lg:border-[#0D0D0D] space-y-4">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block">
               Packages &amp; Pricing
             </span>
             <motion.h1
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.04] text-[#163237]"
+              className="font-[Syne] text-4xl sm:text-6xl font-extrabold uppercase tracking-[-0.03em] leading-[0.98] text-[#0D0D0D]"
             >
-              Clear, honest{" "}
-              <span className="font-serif italic font-normal text-[#2A5C64]">
-                starting prices.
-              </span>
+              Clear, honest starting prices.
             </motion.h1>
           </div>
-          <div className="space-y-4 max-w-md lg:text-right">
-            <p className="text-sm sm:text-base text-[#5C7378] leading-relaxed">
+          <div className="lg:col-span-5 p-6 sm:p-12 flex flex-col justify-between gap-5 bg-[#3B9BF5] text-white">
+            <p className="text-base leading-relaxed font-medium">
               Every figure below is a starting price, not a rigid box. Simple 50/50 split: half upfront to get started, half when you launch.
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#E4ECF2] hover:bg-[#D4E1EA] text-[#163237] text-sm font-semibold px-6 py-3 transition-colors"
+              className="inline-flex items-center gap-2 bg-[#0D0D0D] hover:bg-[#1E1E1E] text-white text-xs font-bold uppercase tracking-[0.12em] px-6 py-3.5 rounded-md transition-colors w-fit whitespace-nowrap"
             >
               <span>Discuss a Custom Quote</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -61,7 +58,7 @@ export function Services() {
         </div>
 
         {/* Packages Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-[#0D0D0D] divide-y md:divide-y-0 md:divide-x divide-[#0D0D0D]">
           {packages.map((pkg, i) => {
             const isFeatured =
               i === 1 ||
@@ -72,34 +69,36 @@ export function Services() {
             return (
               <motion.div
                 key={pkg.name}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.06 }}
-                className={`rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                transition={{ delay: i * 0.05 }}
+                className={`p-7 sm:p-8 flex flex-col justify-between transition-colors ${
                   isFeatured
-                    ? "bg-[#163237] text-[#F5F8FF] shadow-lg"
-                    : "bg-white text-[#163237] border border-[#163237]/10 hover:border-[#163237]/25"
+                    ? "bg-[#3B9BF5] text-white"
+                    : "bg-white text-[#0D0D0D]"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest mb-4">
-                    <span className={isFeatured ? "text-[#A8C2CA]" : "text-[#5C7378]"}>
+                  <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest mb-5">
+                    <span className={isFeatured ? "text-[#0D0D0D] font-bold" : "text-[#52525B]"}>
                       {pkgNumber}
                     </span>
                     {isFeatured && (
-                      <span className="text-[11px] font-semibold text-[#A8C2CA]">
+                      <span className="bg-[#0D0D0D] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
                         Most Popular
                       </span>
                     )}
                   </div>
 
-                  <h2 className="text-2xl font-bold tracking-tight">{pkg.name}</h2>
-                  <p className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] mt-1 mb-2">
+                  <h2 className="font-[Syne] text-2xl font-extrabold uppercase tracking-tight">
+                    {pkg.name}
+                  </h2>
+                  <p className="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] tabular-nums mt-1 mb-2">
                     {pkg.price}
                   </p>
                   <p
                     className={`text-xs mb-6 ${
-                      isFeatured ? "text-[#A8C2CA]" : "text-[#5C7378]"
+                      isFeatured ? "text-white/85" : "text-[#52525B]"
                     }`}
                   >
                     Starting price, tailored to your project
@@ -107,16 +106,24 @@ export function Services() {
 
                   <p
                     className={`text-sm mb-6 leading-relaxed ${
-                      isFeatured ? "text-[#DCE7EE]" : "text-[#5C7378]"
+                      isFeatured ? "text-white" : "text-[#52525B]"
                     }`}
                   >
                     {pkg.description}
                   </p>
 
-                  <ul className="space-y-2.5 mb-8 pt-6 border-t border-current/12">
+                  <ul
+                    className={`space-y-2.5 mb-8 pt-6 border-t ${
+                      isFeatured ? "border-white/30" : "border-[#0D0D0D]/15"
+                    }`}
+                  >
                     {pkg.features?.map((feature) => (
                       <li key={feature} className="flex items-start gap-2.5 text-sm">
-                        <Check className="w-4 h-4 mt-0.5 shrink-0 opacity-75" />
+                        <Check
+                          className={`w-4 h-4 mt-0.5 shrink-0 ${
+                            isFeatured ? "text-[#0D0D0D]" : "text-[#2B8AE8]"
+                          }`}
+                        />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -125,14 +132,10 @@ export function Services() {
 
                 <Link
                   to={`/contact?package=${encodeURIComponent(pkg.name)}`}
-                  className={`rounded-full py-3 px-6 text-center text-sm font-semibold transition-colors flex items-center justify-center gap-2 ${
-                    isFeatured
-                      ? "bg-[#F5F8FF] text-[#163237] hover:bg-[#E4ECF2]"
-                      : "bg-[#163237] text-[#F5F8FF] hover:bg-[#2A5C64]"
-                  }`}
+                  className="bg-[#0D0D0D] hover:bg-[#1E1E1E] text-white rounded-md py-3.5 px-6 text-center text-xs font-bold uppercase tracking-[0.12em] transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <span>Get a Quote</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </motion.div>
             );
@@ -140,37 +143,38 @@ export function Services() {
         </div>
 
         {/* 3-Step Process */}
-        <section className="pt-12 border-t border-[#163237]/10 grid lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 space-y-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+        <section className="grid lg:grid-cols-12 border-b border-[#0D0D0D]">
+          <div className="lg:col-span-5 p-6 sm:p-12 lg:border-r lg:border-[#0D0D0D] space-y-6 bg-[#F7FAFE]">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block">
               How It Works
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#163237]">
+            <h2 className="font-[Syne] text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-[1.04] text-[#0D0D0D]">
               From first chat to launch in 3 clear steps.
             </h2>
-            <p className="text-base text-[#5C7378] leading-relaxed">
+            <p className="text-base text-[#52525B] leading-relaxed">
               Getting a new website shouldn&apos;t feel complicated. I handle the design, build, and launch while keeping you updated at every stage.
             </p>
-            <div className="overflow-hidden rounded-2xl aspect-[16/10] bg-[#E4ECF2] hidden sm:block">
+            <div className="overflow-hidden aspect-[4/3] border border-[#0D0D0D] bg-white hidden sm:block">
               <img
-                src={studioCraft}
-                alt="Gipping Studios development setup"
+                src={cobaltWhite}
+                alt="Gipping Studios sculptural cobalt architecture"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
 
-          <div className="lg:col-span-7 divide-y divide-[#163237]/10 border-t border-b border-[#163237]/10">
+          <div className="lg:col-span-7 divide-y divide-[#0D0D0D]">
             {steps.map((step) => (
-              <div key={step.num} className="py-8 flex flex-col sm:flex-row gap-6 items-start">
-                <span className="font-mono text-xs font-semibold text-[#2A5C64] pt-1.5 shrink-0">
+              <div key={step.num} className="p-6 sm:p-10 flex flex-col sm:flex-row gap-6 items-start">
+                <span className="font-mono text-xs font-bold text-[#2B8AE8] pt-1.5 shrink-0">
                   {step.num}
                 </span>
                 <div className="space-y-2">
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#163237]">
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0D0D0D]">
                     {step.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#5C7378] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
@@ -180,29 +184,29 @@ export function Services() {
         </section>
 
         {/* Useful Extras & Good to Know */}
-        <section className="pt-12 border-t border-[#163237]/10 grid lg:grid-cols-2 gap-12">
-          <div className="space-y-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+        <section className="grid lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#0D0D0D]">
+          <div className="p-6 sm:p-12 space-y-6">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block">
               Optional Add-ons
             </span>
-            <h2 className="text-3xl font-bold tracking-[-0.025em] text-[#163237]">
+            <h2 className="font-[Syne] text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D]">
               Useful Extras
             </h2>
-            <div className="divide-y divide-[#163237]/10 border-t border-b border-[#163237]/10">
+            <div className="divide-y divide-[#0D0D0D] border-t border-b border-[#0D0D0D]">
               {addons.map((addon) => (
                 <div
                   key={addon.name}
                   className="py-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3"
                 >
                   <div>
-                    <h3 className="text-base font-semibold tracking-tight text-[#163237]">
+                    <h3 className="text-base font-bold tracking-tight text-[#0D0D0D]">
                       {addon.name}
                     </h3>
                     {addon.description && (
-                      <p className="text-sm text-[#5C7378] mt-1">{addon.description}</p>
+                      <p className="text-sm text-[#52525B] mt-1">{addon.description}</p>
                     )}
                   </div>
-                  <span className="text-xl font-bold tracking-tight text-[#163237] shrink-0">
+                  <span className="text-xl font-bold tracking-tight tabular-nums text-[#0D0D0D] shrink-0">
                     {addon.price}
                   </span>
                 </div>
@@ -210,14 +214,14 @@ export function Services() {
             </div>
           </div>
 
-          <div className="space-y-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+          <div className="p-6 sm:p-12 space-y-6 bg-[#F7FAFE]">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block">
               Plain English Terms
             </span>
-            <h2 className="text-3xl font-bold tracking-[-0.025em] text-[#163237]">
+            <h2 className="font-[Syne] text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D]">
               Good to Know
             </h2>
-            <div className="divide-y divide-[#163237]/10 border-t border-b border-[#163237]/10">
+            <div className="divide-y divide-[#0D0D0D]/20 border-t border-b border-[#0D0D0D]">
               {[
                 "Every price listed is a starting price based on what your site needs.",
                 "Working to a tighter budget? Just say so and we can adjust the plan.",
@@ -225,8 +229,8 @@ export function Services() {
                 "Fast cloud hosting setup is included at no extra cost.",
                 "Simple 50/50 split: half upfront to start, half when your site goes live.",
               ].map((text, i) => (
-                <div key={i} className="py-5 flex items-baseline gap-4 text-sm sm:text-base text-[#163237]">
-                  <span className="font-mono text-xs font-semibold text-[#2A5C64]">
+                <div key={i} className="py-5 flex items-baseline gap-4 text-sm sm:text-base text-[#0D0D0D]">
+                  <span className="font-mono text-xs font-bold text-[#2B8AE8]">
                     0{i + 1}
                   </span>
                   <span>{text}</span>

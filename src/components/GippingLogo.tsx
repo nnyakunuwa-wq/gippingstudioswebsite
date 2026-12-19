@@ -4,42 +4,49 @@ interface GippingLogoProps {
   className?: string;
   size?: number;
   showText?: boolean;
-  variant?: "amber" | "white" | "navy" | "dark" | "light";
+  variant?: "amber" | "white" | "navy" | "dark" | "light" | "cobalt";
 }
 
-export function GippingLogo({ 
-  className = "", 
-  size = 38, 
+export function GippingLogo({
+  className = "",
+  size = 34,
   showText = false,
-  variant = "dark" 
+  variant = "dark",
 }: GippingLogoProps) {
+  const isLight = variant === "white" || variant === "light";
+  const isCobalt = variant === "cobalt" || variant === "amber";
+
   if (showText) {
-    const heightPx = size ? Math.min(Math.max(size, 28), 44) : 36;
-    const isLight = variant === "white" || variant === "light";
+    const heightPx = size ? Math.min(Math.max(size, 24), 44) : 32;
+    const src = isLight
+      ? "/assets/gipping-studios-logo-obsidian.png"
+      : isCobalt
+      ? "/assets/gipping-studios-logo-cobalt.png"
+      : "/assets/gipping-studios-logo-white-bg.png";
+
     return (
-      <div className={`inline-flex items-center ${className}`}>
+      <div className={`inline-flex items-center shrink-0 ${className}`}>
         <img
-          src="/assets/gipping-studios-logo-tight.png"
+          src={src}
           alt="Gipping Studios"
           style={{ height: heightPx }}
-          className={`w-auto object-contain transition-opacity hover:opacity-90 ${
-            isLight ? "ring-1 ring-white/25" : ""
-          }`}
+          className="w-auto object-contain transition-opacity duration-200 hover:opacity-80"
           referrerPolicy="no-referrer"
         />
       </div>
     );
   }
 
-  const isWhite = variant === "white" || variant === "light";
   return (
     <div className={`inline-flex items-center ${className}`}>
-      <div 
-        style={{ width: size, height: size }} 
-        className={`relative flex items-center justify-center flex-shrink-0 font-extrabold tracking-tighter text-sm transition-transform duration-300 hover:scale-105 ${
-          isWhite
-            ? "bg-white text-[#163237]"
-            : "bg-[#163237] text-[#F5F8FF]"
+      <div
+        style={{ width: size, height: size }}
+        className={`relative flex items-center justify-center flex-shrink-0 font-extrabold tracking-tighter text-xs transition-colors ${
+          isLight
+            ? "bg-white text-[#0D0D0D]"
+            : isCobalt
+            ? "bg-[#2B8AE8] text-white"
+            : "bg-[#0D0D0D] text-white"
         }`}
       >
         gs

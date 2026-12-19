@@ -214,43 +214,40 @@ export function Contact() {
   };
 
   return (
-    <div className="min-h-screen pt-28 md:pt-36 pb-20 px-5 sm:px-8 md:px-12 bg-[#F5F8FF] text-[#163237] selection:bg-[#163237] selection:text-[#F5F8FF]">
-      <div className="max-w-[1360px] mx-auto w-full grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <div className="min-h-screen pt-[61px] sm:pt-[63px] bg-white text-[#0D0D0D] selection:bg-[#0D0D0D] selection:text-white">
+      <div className="max-w-[1440px] mx-auto w-full grid lg:grid-cols-12 border-x border-[#0D0D0D]/0 xl:border-x-[#0D0D0D]">
         {/* Left Column */}
-        <div className="lg:col-span-5 space-y-10">
-          <div className="space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+        <div className="lg:col-span-5 lg:border-r lg:border-[#0D0D0D] flex flex-col divide-y divide-[#0D0D0D]">
+          <div className="p-6 sm:p-10 space-y-4 bg-[#3B9BF5] text-white">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#0D0D0D] font-bold block">
               Gipping Studios &middot; {contactLocation}
             </span>
 
             <motion.h1
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.04] text-[#163237]"
+              className="font-[Syne] text-4xl sm:text-5xl font-extrabold uppercase tracking-[-0.03em] leading-[0.98]"
             >
-              Let&apos;s start your{" "}
-              <span className="font-serif italic font-normal text-[#2A5C64]">
-                web project.
-              </span>
+              Let&apos;s start your web project.
             </motion.h1>
 
-            <p className="text-base sm:text-lg leading-relaxed text-[#5C7378]">
+            <p className="text-base leading-relaxed text-white/95">
               Need a new website or a refresh for your business in Stowmarket, Ipswich, or anywhere in Suffolk? Pick a package or send a quick message and I will reply within 24 hours.
             </p>
           </div>
 
-          <div className="border-t border-b border-[#163237]/10 py-8 space-y-6">
+          <div className="p-6 sm:p-10 space-y-6 bg-white">
             <div className="flex items-start gap-4">
-              <div className="p-2.5 rounded-full bg-[#E4ECF2] text-[#163237] shrink-0">
+              <div className="p-2.5 border border-[#0D0D0D] text-[#0D0D0D] shrink-0">
                 <Mail className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-[#5C7378]">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">
                   Direct Email
                 </div>
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="font-semibold text-[#163237] hover:text-[#2A5C64] underline underline-offset-4 break-all"
+                  className="font-semibold text-[#0D0D0D] hover:text-[#2B8AE8] underline underline-offset-4 break-all"
                 >
                   {contactEmail}
                 </a>
@@ -258,382 +255,375 @@ export function Contact() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-2.5 rounded-full bg-[#E4ECF2] text-[#163237] shrink-0">
+              <div className="p-2.5 border border-[#0D0D0D] text-[#0D0D0D] shrink-0">
                 <User className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-[#5C7378]">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">
                   Lead Developer
                 </div>
-                <div className="font-semibold text-[#163237]">{contactPhone}</div>
+                <div className="font-semibold text-[#0D0D0D]">{contactPhone}</div>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-2.5 rounded-full bg-[#E4ECF2] text-[#163237] shrink-0">
+              <div className="p-2.5 border border-[#0D0D0D] text-[#0D0D0D] shrink-0">
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-[#5C7378]">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">
                   Coverage Area
                 </div>
-                <div className="font-semibold text-[#163237]">
+                <div className="font-semibold text-[#0D0D0D]">
                   Stowmarket &amp; Suffolk Businesses
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#163237] text-[#F5F8FF] p-7 rounded-2xl space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#A8C2CA]">
+          <div className="p-6 sm:p-10 bg-[#0D0D0D] text-white space-y-2 flex-grow">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#3B9BF5]">
               <Clock className="w-4 h-4" />
               <span>24-Hour Reply Promise</span>
             </div>
-            <p className="text-sm text-[#DCE7EE] leading-relaxed">{contactPromise}</p>
+            <p className="text-sm text-white/80 leading-relaxed">{contactPromise}</p>
           </div>
         </div>
 
         {/* Right Column */}
-        <div className="lg:col-span-7">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className="bg-white text-[#163237] p-6 sm:p-10 rounded-2xl border border-[#163237]/10 shadow-sm"
-          >
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b border-[#163237]/10">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64] block mb-1">
-                  Tell Me What You Need
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#163237]">
-                  Start a chat
-                </h2>
-              </div>
-
-              <div className="inline-flex rounded-full bg-[#F5F8FF] p-1 border border-[#163237]/10 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => setMode("builder")}
-                  className={`flex-1 sm:flex-initial px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
-                    mode === "builder"
-                      ? "bg-[#163237] text-[#F5F8FF]"
-                      : "text-[#5C7378] hover:text-[#163237]"
-                  }`}
-                >
-                  Package Picker
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMode("quick")}
-                  className={`flex-1 sm:flex-initial px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
-                    mode === "quick"
-                      ? "bg-[#163237] text-[#F5F8FF]"
-                      : "text-[#5C7378] hover:text-[#163237]"
-                  }`}
-                >
-                  Quick Message
-                </button>
-              </div>
+        <div className="lg:col-span-7 p-6 sm:p-10 md:p-12 bg-white">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b border-[#0D0D0D]">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block mb-1">
+                Tell Me What You Need
+              </span>
+              <h2 className="font-[Syne] text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D]">
+                Start a chat
+              </h2>
             </div>
 
-            {status === "success" ? (
-              <div className="py-10 text-center space-y-6">
-                <div className="w-16 h-16 bg-[#163237] text-[#F5F8FF] rounded-full flex items-center justify-center mx-auto">
-                  <Check className="w-7 h-7 stroke-[2.5]" />
-                </div>
-                <div className="space-y-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64]">
-                    <CheckCircle2 className="w-4 h-4" /> Enquiry Delivered
-                  </span>
-                  <h3 className="text-3xl font-bold tracking-tight text-[#163237]">
-                    Thank you for reaching out
-                  </h3>
-                  <p className="text-sm text-[#5C7378] max-w-md mx-auto leading-relaxed">
-                    Your message has gone straight to <strong>Ndinashe Nyakunuwa</strong> at{" "}
-                    <strong>{contactEmail}</strong>. I will review your details and reply within 24 hours.
-                  </p>
-                </div>
+            <div className="inline-flex bg-[#F7FAFE] p-1 border border-[#0D0D0D] w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => setMode("builder")}
+                className={`flex-1 sm:flex-initial px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                  mode === "builder"
+                    ? "bg-[#0D0D0D] text-white"
+                    : "text-[#52525B] hover:text-[#0D0D0D]"
+                }`}
+              >
+                Package Picker
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("quick")}
+                className={`flex-1 sm:flex-initial px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                  mode === "quick"
+                    ? "bg-[#0D0D0D] text-white"
+                    : "text-[#52525B] hover:text-[#0D0D0D]"
+                }`}
+              >
+                Quick Message
+              </button>
+            </div>
+          </div>
 
-                <div className="bg-[#F5F8FF] rounded-xl border border-[#163237]/10 p-5 text-left font-mono text-xs text-[#163237] max-w-md mx-auto space-y-2">
-                  <div className="font-semibold uppercase tracking-wider border-b border-[#163237]/10 pb-2 flex justify-between">
-                    <span>Summary Receipt</span>
-                    <span className="text-[#5C7378]">{new Date().toLocaleDateString()}</span>
-                  </div>
-                  {submittedReceiptId && (
-                    <div className="text-[11px] text-[#5C7378] break-all">
-                      <strong className="text-[#163237]">Reference:</strong> {submittedReceiptId}
-                    </div>
-                  )}
-                  <div>
-                    <strong>Package:</strong> {mode === "builder" ? selectedService : "Quick Enquiry"}
-                  </div>
-                  {mode === "builder" && (
-                    <>
-                      <div>
-                        <strong>Budget:</strong> {selectedBudget}
-                      </div>
-                      <div>
-                        <strong>Timeline:</strong> {selectedTimeline}
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                <button
-                  onClick={() => setStatus("idle")}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] text-sm font-semibold py-3.5 px-7 transition-colors"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                  <span>Send Another Message</span>
-                </button>
+          {status === "success" ? (
+            <div className="py-10 text-center space-y-6">
+              <div className="w-16 h-16 bg-[#3B9BF5] text-white flex items-center justify-center mx-auto border border-[#0D0D0D]">
+                <Check className="w-7 h-7 stroke-[2.5]" />
               </div>
-            ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-8">
+              <div className="space-y-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8]">
+                  <CheckCircle2 className="w-4 h-4" /> Enquiry Delivered
+                </span>
+                <h3 className="font-[Syne] text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D]">
+                  Thank you for reaching out
+                </h3>
+                <p className="text-sm text-[#52525B] max-w-md mx-auto leading-relaxed">
+                  Your message has gone straight to <strong>Ndinashe Nyakunuwa</strong> at{" "}
+                  <strong>{contactEmail}</strong>. I will review your details and reply within 24 hours.
+                </p>
+              </div>
+
+              <div className="bg-[#F7FAFE] border border-[#0D0D0D] p-5 text-left font-mono text-xs text-[#0D0D0D] max-w-md mx-auto space-y-2">
+                <div className="font-semibold uppercase tracking-wider border-b border-[#0D0D0D]/15 pb-2 flex justify-between">
+                  <span>Summary Receipt</span>
+                  <span className="text-[#52525B]">{new Date().toLocaleDateString()}</span>
+                </div>
+                {submittedReceiptId && (
+                  <div className="text-[11px] text-[#52525B] break-all">
+                    <strong className="text-[#0D0D0D]">Reference:</strong> {submittedReceiptId}
+                  </div>
+                )}
+                <div>
+                  <strong>Package:</strong> {mode === "builder" ? selectedService : "Quick Enquiry"}
+                </div>
                 {mode === "builder" && (
-                  <div className="space-y-6 bg-[#F5F8FF] rounded-2xl p-5 md:p-6 border border-[#163237]/10">
+                  <>
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64] mb-3">
-                        01. Select What You Need
+                      <strong>Budget:</strong> {selectedBudget}
+                    </div>
+                    <div>
+                      <strong>Timeline:</strong> {selectedTimeline}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <button
+                onClick={() => setStatus("idle")}
+                className="inline-flex items-center justify-center gap-2 bg-[#0D0D0D] hover:bg-[#2B8AE8] text-white text-xs font-bold uppercase tracking-[0.12em] py-3.5 px-7 rounded-md transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Send Another Message</span>
+              </button>
+            </div>
+          ) : (
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-8">
+              {mode === "builder" && (
+                <div className="space-y-6 bg-[#F7FAFE] p-5 md:p-6 border border-[#0D0D0D]">
+                  <div>
+                    <label className="block font-mono text-xs uppercase tracking-[0.14em] text-[#2B8AE8] font-bold mb-3">
+                      01. Select What You Need
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {SERVICE_OPTIONS.map((srv) => (
+                        <button
+                          key={srv}
+                          type="button"
+                          onClick={() => setSelectedService(srv)}
+                          className={`px-4 py-3 text-left text-xs font-bold border transition-colors flex items-center justify-between cursor-pointer ${
+                            selectedService === srv
+                              ? "bg-[#0D0D0D] text-white border-[#0D0D0D]"
+                              : "bg-white text-[#0D0D0D] border-[#0D0D0D]/25 hover:border-[#0D0D0D]"
+                          }`}
+                        >
+                          <span>{srv}</span>
+                          {selectedService === srv && <Check className="w-4 h-4 text-[#3B9BF5]" />}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block font-mono text-xs uppercase tracking-[0.14em] text-[#2B8AE8] font-bold mb-3">
+                        02. Estimated Budget
                       </label>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {SERVICE_OPTIONS.map((srv) => (
+                      <div className="space-y-2">
+                        {BUDGET_OPTIONS.map((bgt) => (
                           <button
-                            key={srv}
+                            key={bgt}
                             type="button"
-                            onClick={() => setSelectedService(srv)}
-                            className={`px-4 py-3 rounded-xl text-left text-xs font-semibold border transition-colors flex items-center justify-between ${
-                              selectedService === srv
-                                ? "bg-[#163237] text-[#F5F8FF] border-[#163237]"
-                                : "bg-white text-[#163237] border-[#163237]/15 hover:border-[#163237]"
+                            onClick={() => setSelectedBudget(bgt)}
+                            className={`w-full px-4 py-2.5 text-left text-xs font-bold border transition-colors flex items-center justify-between cursor-pointer ${
+                              selectedBudget === bgt
+                                ? "bg-[#0D0D0D] text-white border-[#0D0D0D]"
+                                : "bg-white text-[#0D0D0D] border-[#0D0D0D]/25 hover:border-[#0D0D0D]"
                             }`}
                           >
-                            <span>{srv}</span>
-                            {selectedService === srv && <Check className="w-4 h-4" />}
+                            <span>{bgt}</span>
+                            {selectedBudget === bgt && <Check className="w-3.5 h-3.5 text-[#3B9BF5]" />}
                           </button>
                         ))}
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64] mb-3">
-                          02. Estimated Budget
-                        </label>
-                        <div className="space-y-2">
-                          {BUDGET_OPTIONS.map((bgt) => (
-                            <button
-                              key={bgt}
-                              type="button"
-                              onClick={() => setSelectedBudget(bgt)}
-                              className={`w-full px-4 py-2.5 rounded-xl text-left text-xs font-semibold border transition-colors flex items-center justify-between ${
-                                selectedBudget === bgt
-                                  ? "bg-[#163237] text-[#F5F8FF] border-[#163237]"
-                                  : "bg-white text-[#163237] border-[#163237]/15 hover:border-[#163237]"
-                              }`}
-                            >
-                              <span>{bgt}</span>
-                              {selectedBudget === bgt && <Check className="w-3.5 h-3.5" />}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#2A5C64] mb-3">
-                          03. Launch Timeline
-                        </label>
-                        <div className="space-y-2">
-                          {TIMELINE_OPTIONS.map((tml) => (
-                            <button
-                              key={tml}
-                              type="button"
-                              onClick={() => setSelectedTimeline(tml)}
-                              className={`w-full px-4 py-2.5 rounded-xl text-left text-xs font-semibold border transition-colors flex items-center justify-between ${
-                                selectedTimeline === tml
-                                  ? "bg-[#163237] text-[#F5F8FF] border-[#163237]"
-                                  : "bg-white text-[#163237] border-[#163237]/15 hover:border-[#163237]"
-                              }`}
-                            >
-                              <span>{tml}</span>
-                              {selectedTimeline === tml && <Check className="w-3.5 h-3.5" />}
-                            </button>
-                          ))}
-                        </div>
+                    <div>
+                      <label className="block font-mono text-xs uppercase tracking-[0.14em] text-[#2B8AE8] font-bold mb-3">
+                        03. Launch Timeline
+                      </label>
+                      <div className="space-y-2">
+                        {TIMELINE_OPTIONS.map((tml) => (
+                          <button
+                            key={tml}
+                            type="button"
+                            onClick={() => setSelectedTimeline(tml)}
+                            className={`w-full px-4 py-2.5 text-left text-xs font-bold border transition-colors flex items-center justify-between cursor-pointer ${
+                              selectedTimeline === tml
+                                ? "bg-[#0D0D0D] text-white border-[#0D0D0D]"
+                                : "bg-white text-[#0D0D0D] border-[#0D0D0D]/25 hover:border-[#0D0D0D]"
+                            }`}
+                          >
+                            <span>{tml}</span>
+                            {selectedTimeline === tml && <Check className="w-3.5 h-3.5 text-[#3B9BF5]" />}
+                          </button>
+                        ))}
                       </div>
                     </div>
-                  </div>
-                )}
-
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5C7378] block mb-2.5">
-                    Quick Starters
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {QUICK_PROMPTS.map((promptText, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => handleApplyPrompt(promptText)}
-                        className="bg-[#F5F8FF] hover:bg-[#E4ECF2] text-[#163237] border border-[#163237]/12 rounded-xl px-3.5 py-2 text-xs text-left transition-colors"
-                      >
-                        &ldquo;{promptText}&rdquo;
-                      </button>
-                    ))}
                   </div>
                 </div>
+              )}
 
-                <div className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
-                        <User className="w-3.5 h-3.5 text-[#5C7378]" />
-                        Your Name *
-                      </label>
-                      <input
-                        type="text"
-                        name="name"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        disabled={status === "submitting"}
-                        placeholder="Sarah Jenkins"
-                        className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
-                      />
-                    </div>
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#52525B] block mb-2.5">
+                  Quick Starters
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {QUICK_PROMPTS.map((promptText, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => handleApplyPrompt(promptText)}
+                      className="bg-[#F7FAFE] hover:bg-[#E0EEFC] text-[#0D0D0D] border border-[#0D0D0D]/25 px-3.5 py-2 text-xs text-left transition-colors cursor-pointer"
+                    >
+                      &ldquo;{promptText}&rdquo;
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-                    <div>
-                      <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
-                        <Mail className="w-3.5 h-3.5 text-[#5C7378]" />
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        disabled={status === "submitting"}
-                        placeholder="sarah@business.co.uk"
-                        className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
-                        <Building2 className="w-3.5 h-3.5 text-[#5C7378]" />
-                        Business Name
-                      </label>
-                      <input
-                        type="text"
-                        name="businessName"
-                        value={businessName}
-                        onChange={(e) => setBusinessName(e.target.value)}
-                        disabled={status === "submitting"}
-                        placeholder="Bella Sorrento Trattoria"
-                        className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
-                        <Globe className="w-3.5 h-3.5 text-[#5C7378]" />
-                        Existing Website <span className="text-[#5C7378] font-normal">(Optional)</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="website"
-                        value={existingWebsite}
-                        onChange={(e) => setExistingWebsite(e.target.value)}
-                        disabled={status === "submitting"}
-                        placeholder="bellasorrento.co.uk"
-                        className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="hidden aria-hidden:true">
-                    <input
-                      type="text"
-                      name="website_url_hp"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={honeypot}
-                      onChange={(e) => setHoneypot(e.target.value)}
-                    />
-                  </div>
-
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-semibold text-[#163237] mb-2 flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-[#5C7378]" />
-                      Phone / WhatsApp <span className="text-[#5C7378] font-normal">(Optional)</span>
+                    <label className="block text-xs font-bold text-[#0D0D0D] mb-2 flex items-center gap-2">
+                      <User className="w-3.5 h-3.5 text-[#52525B]" />
+                      Your Name *
                     </label>
                     <input
-                      type="tel"
-                      name="phone"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      type="text"
+                      name="name"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
                       disabled={status === "submitting"}
-                      placeholder="07123 456789"
-                      className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl px-4 py-3 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                      placeholder="Sarah Jenkins"
+                      className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] px-4 py-3 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors disabled:opacity-50"
                     />
                   </div>
 
                   <div>
-                    <div className="flex justify-between items-center mb-2">
-                      <label className="text-xs font-semibold text-[#163237] flex items-center gap-2">
-                        <MessageSquare className="w-3.5 h-3.5 text-[#5C7378]" />
-                        Project Details or Message *
-                      </label>
-                      <span className="font-mono text-[11px] text-[#5C7378]">
-                        {message.length} chars
-                      </span>
-                    </div>
-                    <textarea
-                      name="message"
+                    <label className="block text-xs font-bold text-[#0D0D0D] mb-2 flex items-center gap-2">
+                      <Mail className="w-3.5 h-3.5 text-[#52525B]" />
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
                       required
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       disabled={status === "submitting"}
-                      rows={4}
-                      placeholder="Tell me a little about your business, what you need, or any questions..."
-                      className="w-full bg-[#F5F8FF] border border-[#163237]/15 focus:border-[#163237] rounded-xl p-4 text-[#163237] placeholder:text-[#5C7378]/60 text-sm focus:outline-none transition-colors resize-y disabled:opacity-50"
+                      placeholder="sarah@business.co.uk"
+                      className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] px-4 py-3 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors disabled:opacity-50"
                     />
                   </div>
                 </div>
 
-                {errorMessage && (
-                  <div className="bg-red-50 border border-red-300 rounded-xl p-3 text-red-900 text-xs font-semibold">
-                    {errorMessage}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-xs font-bold text-[#0D0D0D] mb-2 flex items-center gap-2">
+                      <Building2 className="w-3.5 h-3.5 text-[#52525B]" />
+                      Business Name
+                    </label>
+                    <input
+                      type="text"
+                      name="businessName"
+                      value={businessName}
+                      onChange={(e) => setBusinessName(e.target.value)}
+                      disabled={status === "submitting"}
+                      placeholder="Bella Sorrento Trattoria"
+                      className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] px-4 py-3 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                    />
                   </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#0D0D0D] mb-2 flex items-center gap-2">
+                      <Globe className="w-3.5 h-3.5 text-[#52525B]" />
+                      Existing Website <span className="text-[#52525B] font-normal">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="website"
+                      value={existingWebsite}
+                      onChange={(e) => setExistingWebsite(e.target.value)}
+                      disabled={status === "submitting"}
+                      placeholder="bellasorrento.co.uk"
+                      className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] px-4 py-3 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                    />
+                  </div>
+                </div>
+
+                <div className="hidden aria-hidden:true">
+                  <input
+                    type="text"
+                    name="website_url_hp"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#0D0D0D] mb-2 flex items-center gap-2">
+                    <Phone className="w-3.5 h-3.5 text-[#52525B]" />
+                    Phone / WhatsApp <span className="text-[#52525B] font-normal">(Optional)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    disabled={status === "submitting"}
+                    placeholder="07123 456789"
+                    className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] px-4 py-3 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <label className="text-xs font-bold text-[#0D0D0D] flex items-center gap-2">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#52525B]" />
+                      Project Details or Message *
+                    </label>
+                    <span className="font-mono text-[11px] text-[#52525B] tabular-nums">
+                      {message.length} chars
+                    </span>
+                  </div>
+                  <textarea
+                    name="message"
+                    required
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    disabled={status === "submitting"}
+                    rows={4}
+                    placeholder="Tell me a little about your business, what you need, or any questions..."
+                    className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] p-4 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors resize-y disabled:opacity-50"
+                  />
+                </div>
+              </div>
+
+              {errorMessage && (
+                <div className="bg-red-50 border border-red-600 p-3 text-red-700 text-xs font-semibold">
+                  {errorMessage}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="w-full bg-[#0D0D0D] hover:bg-[#2B8AE8] text-white py-4 px-8 rounded-md text-xs font-bold uppercase tracking-[0.14em] transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
+              >
+                {status === "submitting" ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span>Sending Message...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message to Ndinashe</span>
+                    <Send className="w-4 h-4" />
+                  </>
                 )}
+              </button>
 
-                <button
-                  type="submit"
-                  disabled={status === "submitting"}
-                  className="w-full rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] py-4 px-8 text-sm font-semibold transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
-                >
-                  {status === "submitting" ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-[#F5F8FF] border-t-transparent rounded-full animate-spin" />
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send Message to Ndinashe</span>
-                      <Send className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-
-                <p className="text-xs text-[#5C7378] text-center">
-                  Direct to Ndinashe &middot; Reply within 24 hours &middot; No pressure
-                </p>
-              </form>
-            )}
-          </motion.div>
+              <p className="font-mono text-[11px] text-[#52525B] text-center uppercase tracking-wider">
+                Direct to Ndinashe &middot; Reply within 24 hours &middot; No pressure
+              </p>
+            </form>
+          )}
         </div>
       </div>
     </div>

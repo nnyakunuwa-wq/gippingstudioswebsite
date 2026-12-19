@@ -2,73 +2,72 @@ import { useAppData } from "../lib/data-service";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, ExternalLink, X, Eye } from "lucide-react";
 import { useState } from "react";
-import suffolkCoast from "../assets/images/suffolk_coastline_1786142132038.jpg";
-import studioCraft from "../assets/images/studio_craft_1786142276578.jpg";
+import cobaltHero from "../assets/images/cobalt_sculpture_hero_1797548615633.jpg";
+import cobaltWhite from "../assets/images/cobalt_sculpture_white_1797548614993.jpg";
 
 export function Portfolio() {
   const { portfolio } = useAppData();
   const [selectedProject, setSelectedProject] = useState<any | null>(null);
 
   return (
-    <div className="min-h-screen pt-28 sm:pt-36 pb-20 px-5 sm:px-8 md:px-12 flex flex-col bg-[#F5F8FF] text-[#163237]">
-      <div className="max-w-[1360px] mx-auto w-full flex-grow flex flex-col space-y-16">
-        {/* Editorial Header */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#163237]/10 items-end">
-          <div className="md:col-span-7 space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+    <div className="min-h-screen pt-[61px] sm:pt-[63px] flex flex-col bg-white text-[#0D0D0D] selection:bg-[#0D0D0D] selection:text-white">
+      <div className="max-w-[1440px] mx-auto w-full flex-grow flex flex-col border-x border-[#0D0D0D]/0 xl:border-x-[#0D0D0D]">
+        {/* Header Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#0D0D0D]">
+          <div className="lg:col-span-7 p-6 sm:p-12 lg:border-r lg:border-[#0D0D0D] space-y-4">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block">
               Selected Work
             </span>
             <motion.h1
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.04]"
+              className="font-[Syne] text-4xl sm:text-6xl font-extrabold uppercase tracking-[-0.03em] leading-[0.98]"
             >
-              Websites built for{" "}
-              <span className="font-serif italic font-normal text-[#2A5C64]">
-                real local businesses.
-              </span>
+              Websites built for real local businesses.
             </motion.h1>
           </div>
-          <div className="md:col-span-5 md:text-right space-y-2">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#2A5C64] block">
+          <div className="lg:col-span-5 p-6 sm:p-12 flex flex-col justify-between gap-4 bg-[#3B9BF5] text-white">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0D0D0D] font-bold tabular-nums block">
               Featured Projects: {portfolio.length < 10 ? `0${portfolio.length}` : portfolio.length}
             </span>
-            <p className="text-base text-[#5C7378] leading-relaxed">
+            <p className="text-base font-medium leading-relaxed">
               Every website is built from scratch to look sharp, load quickly, and help local businesses win more enquiries.
             </p>
           </div>
         </div>
 
-        {/* Clean Visual Pair */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="relative h-56 sm:h-72 overflow-hidden rounded-2xl bg-[#163237] group">
+        {/* Visual Showcase Split */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-[#0D0D0D] divide-y sm:divide-y-0 sm:divide-x divide-[#0D0D0D]">
+          <div className="relative h-60 sm:h-72 overflow-hidden bg-[#3B9BF5] group">
             <img
-              src={studioCraft}
-              alt="Custom web design and development workspace"
-              className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
+              src={cobaltHero}
+              alt="Custom web design and development architecture"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0E2226]/75 via-transparent to-transparent p-6 flex items-end">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F8FF]">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent p-6 flex items-end">
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-white">
                 Handcrafted Code &amp; Interfaces
               </span>
             </div>
           </div>
-          <div className="relative h-56 sm:h-72 overflow-hidden rounded-2xl bg-[#163237] group">
+          <div className="relative h-60 sm:h-72 overflow-hidden bg-white group">
             <img
-              src={suffolkCoast}
-              alt="Suffolk coastal heritage"
-              className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
+              src={cobaltWhite}
+              alt="Architectural cobalt studio form"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0E2226]/75 via-transparent to-transparent p-6 flex items-end">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F8FF]">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent p-6 flex items-end">
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-white">
                 Based in Stowmarket, Suffolk
               </span>
             </div>
           </div>
         </div>
 
-        {/* Portfolio Grid Cards */}
-        <div className="grid md:grid-cols-2 gap-6">
+        {/* Portfolio Grid */}
+        <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#0D0D0D] border-b border-[#0D0D0D] flex-grow">
           {portfolio.map((item, i) => (
             <motion.div
               key={item.id}
@@ -76,11 +75,11 @@ export function Portfolio() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }}
               onClick={() => setSelectedProject(item)}
-              className="group bg-white rounded-2xl p-7 border border-[#163237]/10 hover:border-[#163237]/30 transition-all cursor-pointer flex flex-col justify-between gap-6"
+              className="group bg-white p-7 sm:p-10 hover:bg-[#F7FAFE] transition-colors cursor-pointer flex flex-col justify-between gap-6"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-[#5C7378]">
-                  <span className="font-mono text-[#2A5C64] font-semibold">
+                <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em] text-[#52525B]">
+                  <span className="text-[#2B8AE8] font-bold">
                     0{i + 1}
                   </span>
                   <span>{item.tags?.[0] || "Website"}</span>
@@ -91,28 +90,29 @@ export function Portfolio() {
                     <img
                       src={item.imageUrl}
                       alt={item.title}
-                      className="w-16 h-16 object-cover rounded-xl shrink-0"
+                      referrerPolicy="no-referrer"
+                      className="w-16 h-16 object-cover shrink-0 border border-[#0D0D0D]"
                     />
                   ) : (
-                    <div className="w-16 h-16 bg-[#163237] text-[#F5F8FF] rounded-xl flex items-center justify-center font-bold text-xl uppercase shrink-0">
+                    <div className="w-16 h-16 bg-[#0D0D0D] text-white flex items-center justify-center font-bold text-xl uppercase shrink-0">
                       {item.title.substring(0, 2)}
                     </div>
                   )}
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#163237] group-hover:text-[#2A5C64] transition-colors">
+                  <h2 className="font-[Syne] text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#0D0D0D] group-hover:text-[#2B8AE8] transition-colors">
                     {item.title}
                   </h2>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#5C7378] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
                   {item.description}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-[#163237]/10">
-                <span className="text-xs font-medium text-[#5C7378]">
+              <div className="flex items-center justify-between pt-4 border-t border-[#0D0D0D]/15">
+                <span className="font-mono text-xs text-[#52525B]">
                   {item.tags?.join(" · ") || "Custom Build"}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#163237] group-hover:text-[#2A5C64] transition-colors">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0D0D0D] group-hover:text-[#2B8AE8] transition-colors">
                   <Eye className="w-4 h-4" />
                   <span>View Details</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -129,7 +129,7 @@ export function Portfolio() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0E2226]/80 backdrop-blur-md overflow-y-auto"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0D0D0D]/80 backdrop-blur-sm overflow-y-auto"
               onClick={() => setSelectedProject(null)}
             >
               <motion.div
@@ -137,21 +137,21 @@ export function Portfolio() {
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.96, y: 16 }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-[#F5F8FF] text-[#163237] rounded-2xl p-6 sm:p-10 max-w-2xl w-full shadow-2xl relative space-y-6 max-h-[90vh] overflow-y-auto my-auto"
+                className="bg-white text-[#0D0D0D] border border-[#0D0D0D] p-6 sm:p-10 max-w-2xl w-full shadow-2xl relative space-y-6 max-h-[90vh] overflow-y-auto my-auto"
               >
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-6 right-6 p-2 rounded-full bg-[#E4ECF2] hover:bg-[#163237] text-[#163237] hover:text-[#F5F8FF] transition-colors"
+                  className="absolute top-6 right-6 w-9 h-9 bg-[#0D0D0D] hover:bg-[#2B8AE8] text-white transition-colors flex items-center justify-center cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-4 h-4" />
                 </button>
 
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2A5C64] block">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block">
                   Project Spotlight
                 </span>
 
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight pr-12">
+                <h2 className="font-[Syne] text-3xl sm:text-4xl font-extrabold uppercase tracking-tight pr-12">
                   {selectedProject.title}
                 </h2>
 
@@ -159,39 +159,40 @@ export function Portfolio() {
                   <img
                     src={selectedProject.imageUrl}
                     alt={selectedProject.title}
-                    className="w-full h-56 sm:h-64 object-cover rounded-xl"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-56 sm:h-64 object-cover border border-[#0D0D0D]"
                   />
                 )}
 
-                <p className="text-base leading-relaxed text-[#5C7378]">
+                <p className="text-base leading-relaxed text-[#52525B]">
                   {selectedProject.description}
                 </p>
 
                 {selectedProject.tags && (
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#2A5C64]">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#2B8AE8]">
                     {selectedProject.tags.join(" · ")}
                   </div>
                 )}
 
-                <div className="pt-6 border-t border-[#163237]/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                <div className="pt-6 border-t border-[#0D0D0D]/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                   {selectedProject.link ? (
                     <a
                       href={selectedProject.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#163237] hover:bg-[#2A5C64] text-[#F5F8FF] px-7 py-3.5 text-sm font-semibold transition-colors"
+                      className="inline-flex items-center justify-center gap-2 bg-[#0D0D0D] hover:bg-[#2B8AE8] text-white px-7 py-3.5 rounded-md text-xs font-bold uppercase tracking-[0.12em] transition-colors"
                     >
                       <span>Visit Live Website</span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   ) : (
-                    <span className="text-xs font-medium uppercase tracking-widest text-[#5C7378]">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#52525B]">
                       Client Website Launched
                     </span>
                   )}
                   <button
                     onClick={() => setSelectedProject(null)}
-                    className="text-sm font-semibold text-[#5C7378] hover:text-[#163237]"
+                    className="text-xs font-bold uppercase tracking-[0.12em] text-[#52525B] hover:text-[#0D0D0D] cursor-pointer"
                   >
                     Close Window
                   </button>
