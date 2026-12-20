@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#0D0D0D] text-white pt-16 sm:pt-20 pb-10 px-5 sm:px-8 mt-auto border-t border-[#0D0D0D] selection:bg-[#3B9BF5] selection:text-white">
-      <div className="max-w-[1440px] mx-auto w-full">
+      <div className="w-full">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-14 border-b border-white/15">
           {/* Left CTA Block */}
           <div className="lg:col-span-7 space-y-6">

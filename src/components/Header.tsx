@@ -26,7 +26,7 @@ export function Header() {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-[#0D0D0D] text-[#0D0D0D]">
-        <div className="max-w-[1440px] mx-auto w-full grid grid-cols-12 items-stretch">
+        <div className="w-full grid grid-cols-12 items-stretch">
           {/* Zone 1: Left Cell aligned with 58.33% split (col-span-7 on lg) */}
           <div className="col-span-7 lg:border-r lg:border-[#0D0D0D] px-5 sm:px-8 py-3.5 flex items-center justify-between">
             <Link

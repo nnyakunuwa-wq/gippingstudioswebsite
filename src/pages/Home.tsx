@@ -78,11 +78,11 @@ export function Home() {
 
   return (
     <div className="bg-white text-[#0D0D0D] selection:bg-[#0D0D0D] selection:text-white pt-[61px] sm:pt-[63px]">
-      <div className="max-w-[1440px] mx-auto w-full border-x border-[#0D0D0D]/0 xl:border-x-[#0D0D0D]">
+      <div className="w-full">
         {/* SECTION 1: Swiss Split Bento Hero */}
         <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#0D0D0D]">
           {/* Left Hero Column (58.33% = 7 cols) */}
-          <div className="lg:col-span-7 relative overflow-hidden bg-[#3B9BF5] text-white border-b lg:border-b-0 lg:border-r border-[#0D0D0D] flex flex-col justify-between p-6 sm:p-10 md:p-12 min-h-[540px] lg:min-h-[660px]">
+          <div className="lg:col-span-7 relative overflow-hidden bg-[#3B9BF5] text-white border-b lg:border-b-0 lg:border-r border-[#0D0D0D] flex flex-col justify-between p-6 sm:p-10 md:p-12 min-h-[calc(100svh-61px)] lg:min-h-[calc(100vh-63px)]">
             {/* Sculptural 3D Cobalt Artwork Backdrop with subtle ambient drift */}
             <motion.img
               src={cobaltHero}

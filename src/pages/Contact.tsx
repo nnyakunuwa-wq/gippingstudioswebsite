@@ -230,7 +230,7 @@ export function Contact() {
 
   return (
     <div className="min-h-screen pt-[61px] sm:pt-[63px] bg-white text-[#0D0D0D] selection:bg-[#0D0D0D] selection:text-white">
-      <div className="max-w-[1440px] mx-auto w-full grid lg:grid-cols-12 border-x border-[#0D0D0D]/0 xl:border-x-[#0D0D0D]">
+      <div className="w-full grid lg:grid-cols-12 min-h-[calc(100vh-63px)]">
         {/* Left Column */}
         <div className="lg:col-span-5 lg:border-r lg:border-[#0D0D0D] flex flex-col divide-y divide-[#0D0D0D]">
           <div className="p-6 sm:p-10 space-y-4 bg-[#3B9BF5] text-white">

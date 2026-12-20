@@ -28,7 +28,7 @@ export function Services() {
 
   return (
     <div className="min-h-screen pt-[61px] sm:pt-[63px] bg-white text-[#0D0D0D] selection:bg-[#0D0D0D] selection:text-white">
-      <div className="max-w-[1440px] mx-auto w-full border-x border-[#0D0D0D]/0 xl:border-x-[#0D0D0D]">
+      <div className="w-full">
         {/* Header Split */}
         <div className="grid lg:grid-cols-12 border-b border-[#0D0D0D]">
           <div className="lg:col-span-7 p-6 sm:p-12 lg:border-r lg:border-[#0D0D0D] space-y-4">

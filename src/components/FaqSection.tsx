@@ -75,7 +75,7 @@ export function FaqSection() {
   };
 
   return (
-    <section className="py-16 sm:py-24 px-5 sm:px-8 max-w-[1440px] mx-auto w-full border-t border-[#0D0D0D]">
+    <section className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 w-full border-t border-[#0D0D0D]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
