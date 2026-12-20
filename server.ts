@@ -1,5 +1,6 @@
 import express from "express";
 import path from "path";
+import crypto from "crypto";
 import { createServer as createViteServer } from "vite";
 import { Resend } from "resend";
 import nodemailer from "nodemailer";
@@ -11,8 +12,8 @@ async function startServer() {
 
   app.use(express.json());
 
-  // In-memory Rate Limiter Memory (Max 10 submissions per 60 seconds per IP)
-  const rateLimitMap = new Map<string, { count: number; firstSeen: number }>();
+  // In-memory per-IP cooldown map (5 seconds between submissions)
+  const contactCooldownMap = new Map<string, number>();
 
   // In-memory Relay Events Store
   const relayEventStore: any[] = [
@@ -84,223 +85,211 @@ async function startServer() {
     return null;
   };
 
-  // Rebuilt, unified Contact and Enquiry Submission Handler
+  // Unified Contact & Enquiry Submission Handler (mirrors api/contact.ts for local/dev preview)
   const handleContactSubmission = async (req: express.Request, res: express.Response) => {
+    res.setHeader("Cache-Control", "no-store");
+
+    const errorResponse = (code: string, message: string) => ({
+      success: false,
+      error: { code, message },
+    });
+
     try {
-      const clientIp = req.ip || req.socket.remoteAddress || "127.0.0.1";
+      const body = req.body && typeof req.body === "object" ? req.body : {};
+      const normalize = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
+      // 1. Silent honeypot check
+      if (normalize(body.website).length > 0) {
+        return res.status(200).json({ success: true });
+      }
+
+      // 2. Per-IP cooldown (5 seconds)
+      const forwarded = req.headers["x-forwarded-for"];
+      const clientIp =
+        (typeof forwarded === "string" && forwarded.split(",")[0].trim()) ||
+        (typeof req.headers["x-real-ip"] === "string" && req.headers["x-real-ip"].trim()) ||
+        req.ip ||
+        req.socket.remoteAddress ||
+        "unknown";
       const now = Date.now();
-
-      // 1. Rate Limiting Check
-      const rateData = rateLimitMap.get(clientIp);
-      if (rateData) {
-        if (now - rateData.firstSeen < 60000) {
-          if (rateData.count >= 10) {
-            return res.status(429).json({
-              success: false,
-              error: "Too many enquiry attempts. Please wait 1 minute before trying again."
-            });
-          }
-          rateData.count += 1;
-        } else {
-          rateLimitMap.set(clientIp, { count: 1, firstSeen: now });
+      const cooldownMs = 5000;
+      if (contactCooldownMap.size > 2000) {
+        for (const [key, ts] of contactCooldownMap.entries()) {
+          if (now - ts > cooldownMs * 12) contactCooldownMap.delete(key);
         }
-      } else {
-        rateLimitMap.set(clientIp, { count: 1, firstSeen: now });
+      }
+      const lastSeen = contactCooldownMap.get(clientIp);
+      if (lastSeen && now - lastSeen < cooldownMs) {
+        return res
+          .status(429)
+          .json(errorResponse("RATE_LIMITED", "Please wait a few seconds before sending another enquiry."));
+      }
+      contactCooldownMap.set(clientIp, now);
+
+      // 3. Validate incoming fields
+      const fullName = normalize(body.fullName);
+      const email = normalize(body.email).toLowerCase();
+      const businessName = normalize(body.businessName);
+      const phone = normalize(body.phone);
+      const subject = normalize(body.subject);
+      const message = normalize(body.message);
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (fullName.length < 2 || fullName.length > 160) {
+        return res
+          .status(400)
+          .json(errorResponse("VALIDATION_ERROR", "Full name must be between 2 and 160 characters."));
+      }
+      if (!email || email.length > 200 || !emailRe.test(email)) {
+        return res
+          .status(400)
+          .json(errorResponse("VALIDATION_ERROR", "Please provide a valid email address (max 200 characters)."));
+      }
+      if (businessName.length > 160) {
+        return res
+          .status(400)
+          .json(errorResponse("VALIDATION_ERROR", "Business name must be 160 characters or fewer."));
+      }
+      if (phone.length > 60) {
+        return res
+          .status(400)
+          .json(errorResponse("VALIDATION_ERROR", "Phone number must be 60 characters or fewer."));
+      }
+      if (subject.length < 2 || subject.length > 240) {
+        return res
+          .status(400)
+          .json(errorResponse("VALIDATION_ERROR", "Subject must be between 2 and 240 characters."));
+      }
+      if (message.length < 5 || message.length > 5000) {
+        return res
+          .status(400)
+          .json(errorResponse("VALIDATION_ERROR", "Message must be between 5 and 5000 characters."));
       }
 
-      const { honeypot } = req.body || {};
+      // 4. Server-side env vars
+      const relayBaseUrl = (process.env.RELAY_API_URL || "").trim().replace(/\/+$/, "");
+      const relaySecret = (process.env.GS_RELAY_API_SECRET || "").trim();
 
-      // 2. Anti-Spam Honeypot Protection
-      if (honeypot && String(honeypot).trim() !== "") {
-        console.warn(`[ENQUIRY SECURITY] Spam bot blocked via honeypot field from IP: ${clientIp}`);
-        return res.status(200).json({ success: true, message: "Enquiry submitted successfully." });
+      if (!relayBaseUrl || !relaySecret) {
+        console.error("[GIPPING] Missing RELAY_API_URL or GS_RELAY_API_SECRET.");
+        return res
+          .status(500)
+          .json(
+            errorResponse(
+              "CONFIGURATION_ERROR",
+              "Enquiry delivery is temporarily unavailable. Please try again later."
+            )
+          );
       }
 
-      // 3. Extract & Sanitize Form Fields
-      const clientName = (req.body.name || req.body.customerName || req.body.contactName || "").trim();
-      const clientEmail = (req.body.email || req.body.customerEmail || "").trim();
-      const clientDesc = (req.body.description || req.body.message || req.body.details || "").trim();
-      const clientPhone = (req.body.phone || req.body.customerPhone || "").trim();
-      const clientBiz = (req.body.businessName || req.body.company || "").trim();
-      const clientWebsite = (req.body.website || "").trim();
-      const clientService = (req.body.service || "Small Business Website (3-5 pages)").trim();
-      const clientTimeframe = (req.body.timeframe || req.body.timeline || "Flexible").trim();
-      const clientBudget = (req.body.budget || "Flexible").trim();
-      const sourcePage = (req.body.sourcePage || "/contact").trim();
-      const submittedAt = req.body.submittedAt || new Date().toISOString();
-
-      // 4. Server-side Input Validation
-      if (!clientName) {
-        return res.status(400).json({ success: false, error: "Please provide your name." });
-      }
-      if (!clientEmail || !clientEmail.includes("@")) {
-        return res.status(400).json({ success: false, error: "Please enter a valid email address." });
-      }
-      if (!clientDesc) {
-        return res.status(400).json({ success: false, error: "Please provide a project description or message." });
-      }
-
-      // 5. Build standardized payload for Supabase receive-enquiry Function
-      const enquiryPayload = {
-        name: clientName,
-        email: clientEmail,
-        message: clientDesc,
-        description: clientDesc,
-        phone: clientPhone || "N/A",
-        businessName: clientBiz || "N/A",
-        website: clientWebsite || "N/A",
-        service: clientService,
-        timeframe: clientTimeframe,
-        budget: clientBudget,
-        sourcePage,
-        submittedAt
-      };
-
-      // Helper to strip Google redirect wrappers and ensure valid URL
-      const cleanReceiverUrl = (rawUrl?: string): string => {
-        let url = (rawUrl || "").trim();
-        if (!url) return "https://phvqcwxzliepwxpnhqrh.supabase.co/functions/v1/receive-enquiry";
-        if (url.includes("google.com/url") && (url.includes("q=") || url.includes("url="))) {
-          try {
-            const parsed = new URL(url);
-            const extracted = parsed.searchParams.get("q") || parsed.searchParams.get("url");
-            if (extracted) {
-              url = decodeURIComponent(extracted);
-            }
-          } catch (e) {
-            console.warn("URL parse error:", e);
-          }
-        }
-        if (!url.startsWith("http://") && !url.startsWith("https://")) {
-          url = "https://" + url;
-        }
-        return url;
-      };
-
-      // Determine Receiver URL
-      const receiverUrl = cleanReceiverUrl(process.env.RECEIVE_ENQUIRY_URL);
-      const receiverKey = process.env.RECEIVE_ENQUIRY_KEY || process.env.RELAY_INTEGRATION_KEY || "";
-      const anonKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || "";
-
-      const customHeaders: Record<string, string> = { 
-        "Content-Type": "application/json" 
-      };
-      if (receiverKey) {
-        customHeaders["Authorization"] = `Bearer ${receiverKey}`;
-        customHeaders["apikey"] = receiverKey;
-        customHeaders["x-relay-key"] = receiverKey;
-      } else if (anonKey) {
-        customHeaders["Authorization"] = `Bearer ${anonKey}`;
-        customHeaders["apikey"] = anonKey;
-      }
-
-      let returnedEnquiryId = "";
+      let endpointUrl: URL;
       try {
-        const receiverRes = await fetch(receiverUrl, {
-          method: "POST",
-          headers: customHeaders,
-          body: JSON.stringify(enquiryPayload)
-        });
-        const resData = await receiverRes.json().catch(() => null);
-        if (!receiverRes.ok) {
-          console.warn(`[ENQUIRY ENDPOINT] Submission returned status ${receiverRes.status}:`, resData);
-        } else {
-          returnedEnquiryId = resData?.enquiryId || "";
-          console.log(`[ENQUIRY ENDPOINT] Enquiry successfully forwarded to ${receiverUrl} for ${clientName} (${clientEmail}), enquiryId: ${returnedEnquiryId}`);
+        endpointUrl = new URL(`${relayBaseUrl}/api/v1/gs/enquiries`);
+        if (endpointUrl.protocol !== "https:" && endpointUrl.protocol !== "http:") {
+          throw new Error("Invalid protocol");
         }
-      } catch (err: any) {
-        console.warn("[ENQUIRY ENDPOINT] Async post note:", err?.message || err);
+      } catch {
+        console.error("[GIPPING] Invalid RELAY_API_URL format.");
+        return res
+          .status(500)
+          .json(
+            errorResponse(
+              "CONFIGURATION_ERROR",
+              "Enquiry delivery is temporarily unavailable. Please try again later."
+            )
+          );
       }
 
-      const eventId = returnedEnquiryId || ("ev_gs_" + Math.random().toString(36).substring(2, 10));
-
-      // 6. Push to internal memory store
-      relayEventStore.unshift({
-        id: eventId,
-        workspaceId: "ws_gipping_agency",
-        type: "enquiry.received",
-        title: `Enquiry: ${clientService}`,
-        description: clientDesc,
-        priority: "high",
-        status: "new",
-        leadStage: "New",
-        customerId: "cust_" + Math.random().toString(36).substring(2, 8),
-        customerName: clientName,
-        customerPhone: clientPhone || "N/A",
-        customerEmail: clientEmail,
-        timestamp: submittedAt,
-        leadDetails: {
-          businessName: clientBiz || "N/A",
-          website: clientWebsite || "N/A",
-          service: clientService,
-          timeframe: clientTimeframe,
-          budget: clientBudget,
-          description: clientDesc
-        },
-        aiSummary: `New website enquiry received from ${clientName} (${clientEmail}) for ${clientService}.`,
-        handledBy: "Ndinashe Nyakunuwa (Gipping Lead)"
+      // 5. Build exact JSON payload & sign with HMAC-SHA256
+      const payload = JSON.stringify({
+        fullName,
+        email,
+        businessName,
+        phone,
+        subject,
+        message,
+        source: "gipping-studios-website",
       });
 
-      // 7. Notification Email to Ndinashe via Resend or SMTP
-      const primaryEmail = process.env.SENDER_EMAIL || "gippingstudios@outlook.com";
-      const founderEmail = "nnyakunuwa@gmail.com";
+      const timestamp = String(Date.now());
+      const signature = crypto
+        .createHmac("sha256", relaySecret)
+        .update(`${timestamp}.${payload}`, "utf8")
+        .digest("hex");
 
-      if (process.env.RESEND_API_KEY) {
+      // 6. Forward to Relay
+      const relayResponse = await fetch(endpointUrl.toString(), {
+        method: "POST",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          "X-GS-Timestamp": timestamp,
+          "X-GS-Signature": signature,
+        },
+        body: payload,
+      });
+
+      const rawRelayBody = await relayResponse.json().catch(() => null);
+      let responseBody: Record<string, unknown>;
+
+      if (rawRelayBody && typeof rawRelayBody === "object") {
+        const obj = rawRelayBody as Record<string, unknown>;
+        if (obj.success === true) {
+          const dataObj =
+            obj.data && typeof obj.data === "object"
+              ? { id: (obj.data as Record<string, unknown>).id }
+              : undefined;
+          responseBody = {
+            success: true,
+            ...(dataObj?.id !== undefined ? { data: dataObj } : {}),
+            message:
+              typeof obj.message === "string" && obj.message.trim()
+                ? obj.message
+                : "Enquiry received successfully.",
+          };
+        } else if (obj.success === false && obj.error && typeof obj.error === "object") {
+          const errObj = obj.error as Record<string, unknown>;
+          responseBody = errorResponse(
+            typeof errObj.code === "string" ? errObj.code : "RELAY_ERROR",
+            typeof errObj.message === "string" && errObj.message.trim()
+              ? errObj.message
+              : "Could not deliver your enquiry. Please try again."
+          );
+        } else if (typeof obj.message === "string" && relayResponse.status >= 400) {
+          responseBody = errorResponse("RELAY_ERROR", obj.message);
+        } else {
+          responseBody = relayResponse.ok
+            ? { success: true, message: "Enquiry received successfully." }
+            : errorResponse("RELAY_ERROR", "We could not deliver your enquiry right now. Please try again shortly.");
+        }
+      } else {
+        responseBody = relayResponse.ok
+          ? { success: true, message: "Enquiry received successfully." }
+          : errorResponse("RELAY_ERROR", "We could not deliver your enquiry right now. Please try again shortly.");
+      }
+
+      // Optional email notification on successful Relay delivery
+      if (relayResponse.ok && responseBody.success === true && process.env.RESEND_API_KEY) {
         try {
           const resend = new Resend(process.env.RESEND_API_KEY);
-          // Send to registered Resend account email (always succeeds on test tier)
-          const resendResult = await resend.emails.send({
-            from: 'Gipping Studios <onboarding@resend.dev>',
-            to: [primaryEmail],
-            replyTo: clientEmail,
-            subject: `🔥 New Web Enquiry: ${clientName} - ${clientService}`,
-            text: `New Lead from Gipping Studios Website:\n\nName: ${clientName}\nEmail: ${clientEmail}\nPhone: ${clientPhone || "N/A"}\nBusiness: ${clientBiz || "N/A"}\nWebsite: ${clientWebsite || "N/A"}\nService: ${clientService}\nBudget: ${clientBudget}\nTimeframe: ${clientTimeframe}\n\nProject Message:\n${clientDesc}\n\nSubmitted at: ${submittedAt}`
+          await resend.emails.send({
+            from: "Gipping Studios <onboarding@resend.dev>",
+            to: [process.env.SENDER_EMAIL || "gippingstudios@outlook.com"],
+            replyTo: email,
+            subject: `New Project Enquiry: ${subject}`,
+            text: `Name: ${fullName}\nEmail: ${email}\nBusiness: ${businessName || "N/A"}\nPhone: ${phone || "N/A"}\nSubject: ${subject}\n\nMessage:\n${message}`,
           });
-          console.log(`[CONTACT API] Resend email dispatched to ${primaryEmail}:`, resendResult);
-
-          // If primary differs from founder email, attempt secondary
-          if (founderEmail !== primaryEmail) {
-            resend.emails.send({
-              from: 'Gipping Studios <onboarding@resend.dev>',
-              to: [founderEmail],
-              replyTo: clientEmail,
-              subject: `🔥 New Web Enquiry: ${clientName} - ${clientService}`,
-              text: `New Lead from Gipping Studios Website:\n\nName: ${clientName}\nEmail: ${clientEmail}\nPhone: ${clientPhone || "N/A"}\nBusiness: ${clientBiz || "N/A"}\nWebsite: ${clientWebsite || "N/A"}\nService: ${clientService}\nBudget: ${clientBudget}\nTimeframe: ${clientTimeframe}\n\nProject Message:\n${clientDesc}\n\nSubmitted at: ${submittedAt}`
-            }).catch(e => console.warn(`[CONTACT API] Secondary Resend to ${founderEmail} note (domain verification required for external recipients):`, e?.message));
-          }
         } catch (emailErr) {
-          console.warn("[CONTACT API] Resend email dispatch note:", emailErr);
-        }
-      } else {
-        const smtpTransporter = getSmtpTransporter();
-        if (smtpTransporter) {
-          try {
-            const sender = process.env.SMTP_USER || primaryEmail;
-            await smtpTransporter.sendMail({
-              from: `"Gipping Studios Lead Alert" <${sender}>`,
-              to: primaryEmail,
-              replyTo: clientEmail,
-              subject: `🔥 New Web Enquiry: ${clientName} - ${clientService}`,
-              text: `New Lead from Gipping Studios Website:\n\nName: ${clientName}\nEmail: ${clientEmail}\nPhone: ${clientPhone || "N/A"}\nBusiness: ${clientBiz || "N/A"}\nWebsite: ${clientWebsite || "N/A"}\nService: ${clientService}\nBudget: ${clientBudget}\nTimeframe: ${clientTimeframe}\n\nProject Message:\n${clientDesc}\n\nSubmitted at: ${submittedAt}`
-            });
-            console.log(`[CONTACT API] SMTP notification dispatched to ${primaryEmail}`);
-          } catch (smtpErr) {
-            console.warn("[CONTACT API] SMTP email notification note:", smtpErr);
-          }
+          console.warn("[CONTACT API] Optional email notification failed:", emailErr);
         }
       }
 
-      return res.status(200).json({
-        success: true,
-        enquiryId: eventId,
-        message: "Enquiry submitted successfully to Ndinashe Nyakunuwa."
-      });
+      return res.status(relayResponse.status).json(responseBody);
     } catch (error) {
       console.error("[CONTACT ENDPOINT ERROR] Error processing enquiry:", error);
-      return res.status(500).json({ 
-        success: false, 
-        error: error instanceof Error ? error.message : "Something went wrong while sending your message. Please try again." 
-      });
+      return res
+        .status(500)
+        .json(errorResponse("INTERNAL_ERROR", "Something went wrong while sending your message. Please try again."));
     }
   };
 

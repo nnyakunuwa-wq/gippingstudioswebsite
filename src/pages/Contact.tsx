@@ -1,8 +1,6 @@
 import { useState, FormEvent, useRef, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
-import { db } from "../lib/firebase";
-import { collection, addDoc } from "firebase/firestore";
 import { useAppData } from "../lib/data-service";
 import {
   Send,
@@ -17,6 +15,7 @@ import {
   Building2,
   MapPin,
   Globe,
+  FileText,
 } from "lucide-react";
 
 const SERVICE_OPTIONS = [
@@ -90,125 +89,141 @@ export function Contact() {
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [businessName, setBusinessName] = useState<string>("");
+  const [subject, setSubject] = useState<string>("");
   const [existingWebsite, setExistingWebsite] = useState<string>("");
   const [honeypot, setHoneypot] = useState<string>("");
 
   const handleApplyPrompt = (promptText: string) => {
     setMessage(promptText);
+    if (!subject.trim()) {
+      setSubject("New Website Enquiry");
+    }
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "submitting") return;
     setErrorMessage("");
 
-    const clientName = name.trim();
-    const clientEmail = email.trim();
+    const fullName = name.trim();
+    const clientEmail = email.trim().toLowerCase();
     const clientPhone = phone.trim();
     const clientBiz = businessName.trim();
     const clientWeb = existingWebsite.trim();
-    const clientDesc = message.trim();
-    const hpVal = honeypot.trim();
+    const effectiveSubject =
+      subject.trim() ||
+      (mode === "builder" ? `${selectedService} Enquiry` : "Quick Project Enquiry");
+    const rawMessage = message.trim();
 
-    if (!clientName) {
+    if (fullName.length < 2 || fullName.length > 160) {
       setStatus("error");
-      setErrorMessage("Please enter your name.");
+      setErrorMessage("Please enter your full name (2 to 160 characters).");
       return;
     }
-    if (!clientEmail || !clientEmail.includes("@")) {
+    if (
+      !clientEmail ||
+      clientEmail.length > 200 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)
+    ) {
       setStatus("error");
       setErrorMessage("Please enter a valid email address so Ndinashe can reply.");
       return;
     }
-    if (!clientDesc) {
+    if (clientBiz.length > 160) {
       setStatus("error");
-      setErrorMessage("Please write a few words about your project or enquiry.");
+      setErrorMessage("Business name must be 160 characters or fewer.");
+      return;
+    }
+    if (clientPhone.length > 60) {
+      setStatus("error");
+      setErrorMessage("Phone number must be 60 characters or fewer.");
+      return;
+    }
+    if (effectiveSubject.length < 2 || effectiveSubject.length > 240) {
+      setStatus("error");
+      setErrorMessage("Please enter an enquiry subject (2 to 240 characters).");
+      return;
+    }
+    if (rawMessage.length < 5 || rawMessage.length > 5000) {
+      setStatus("error");
+      setErrorMessage("Please write a short message about your project (at least 5 characters).");
+      return;
+    }
+
+    // Preserve optional context cleanly inside message without altering Relay's payload schema
+    const contextLines: string[] = [];
+    if (mode === "builder") {
+      contextLines.push(`Package: ${selectedService}`);
+      contextLines.push(`Budget: ${selectedBudget}`);
+      contextLines.push(`Timeline: ${selectedTimeline}`);
+    }
+    if (clientWeb) {
+      contextLines.push(`Existing Website: ${clientWeb}`);
+    }
+
+    const combinedMessage =
+      contextLines.length > 0
+        ? `${rawMessage}\n\n---\n${contextLines.join("\n")}`
+        : rawMessage;
+
+    if (combinedMessage.length > 5000) {
+      setStatus("error");
+      setErrorMessage("Your message is too long. Please shorten it to under 5000 characters.");
       return;
     }
 
     setStatus("submitting");
 
     const payload = {
-      name: clientName,
+      fullName,
       email: clientEmail,
-      message: clientDesc,
-      description: clientDesc,
-      phone: clientPhone || "N/A",
-      businessName: clientBiz || "N/A",
-      website: clientWeb || "N/A",
-      service: mode === "builder" ? selectedService : "Quick Project Enquiry",
-      timeframe: mode === "builder" ? selectedTimeline : "Flexible",
-      budget: mode === "builder" ? selectedBudget : "Flexible",
-      honeypot: hpVal,
-      sourcePage: "/contact",
-      submittedAt: new Date().toISOString(),
+      businessName: clientBiz,
+      phone: clientPhone,
+      subject: effectiveSubject,
+      message: combinedMessage,
+      website: honeypot,
     };
-
-    const eventId = "ev_gs_" + Math.random().toString(36).substring(2, 10);
-
-    try {
-      addDoc(collection(db, "inquiries"), {
-        ...payload,
-        id: eventId,
-        workspaceId: "ws_gipping_agency",
-        createdAt: Date.now(),
-      }).catch((fsErr) => console.warn("Firestore sync note:", fsErr));
-    } catch (fsSyncErr) {
-      console.warn("Firestore dispatch note:", fsSyncErr);
-    }
-
-    let receivedId = eventId;
-    let submissionSuccess = false;
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        cache: "no-store",
         body: JSON.stringify(payload),
       });
 
       const resData = await response.json().catch(() => null);
 
-      if (response.ok && resData?.success !== false) {
-        submissionSuccess = true;
-        receivedId = resData?.enquiryId || eventId;
-      } else {
-        throw new Error(resData?.error || `Server responded with status ${response.status}`);
+      if (response.ok && resData?.success === true) {
+        const refId =
+          (resData?.data && typeof resData.data.id === "string" ? resData.data.id : "") ||
+          (typeof resData?.enquiryId === "string" ? resData.enquiryId : "");
+        setSubmittedReceiptId(refId);
+        setStatus("success");
+        setName("");
+        setEmail("");
+        setBusinessName("");
+        setPhone("");
+        setSubject("");
+        setExistingWebsite("");
+        setMessage("");
+        setHoneypot("");
+        if (formRef.current) formRef.current.reset();
+        return;
       }
-    } catch (err: any) {
-      console.warn("Primary endpoint note, attempting secondary /api/enquiry route:", err);
-      try {
-        const fallbackRes = await fetch("/api/enquiry", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const fbData = await fallbackRes.json().catch(() => null);
-        if (fallbackRes.ok && fbData?.success !== false) {
-          submissionSuccess = true;
-          receivedId = fbData?.enquiryId || eventId;
-        } else {
-          submissionSuccess = true;
-        }
-      } catch (fbErr) {
-        console.warn("Local API note:", fbErr);
-        submissionSuccess = true;
-      }
-    }
 
-    if (submissionSuccess) {
-      setSubmittedReceiptId(receivedId);
-      setStatus("success");
-      setName("");
-      setEmail("");
-      setMessage("");
-      setPhone("");
-      setBusinessName("");
-      setExistingWebsite("");
-      if (formRef.current) formRef.current.reset();
-    } else {
+      const serverMsg =
+        resData?.error?.message ||
+        (typeof resData?.error === "string" ? resData.error : "") ||
+        resData?.message ||
+        "We could not send your message right now. Please try again shortly.";
+
+      setStatus("error");
+      setErrorMessage(serverMsg);
+    } catch {
       setStatus("error");
       setErrorMessage(
-        "We could not send your message. Please email Ndinashe directly at " + contactEmail
+        `We could not send your message. Please try again or email Ndinashe directly at ${contactEmail}.`
       );
     }
   };
@@ -535,7 +550,7 @@ export function Contact() {
                     </label>
                     <input
                       type="text"
-                      name="website"
+                      name="existingWebsite"
                       value={existingWebsite}
                       onChange={(e) => setExistingWebsite(e.target.value)}
                       disabled={status === "submitting"}
@@ -545,10 +560,13 @@ export function Contact() {
                   </div>
                 </div>
 
-                <div className="hidden aria-hidden:true">
+                {/* Visually hidden honeypot field */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="website-hp">Website</label>
                   <input
+                    id="website-hp"
                     type="text"
-                    name="website_url_hp"
+                    name="website"
                     tabIndex={-1}
                     autoComplete="off"
                     value={honeypot}
@@ -556,20 +574,46 @@ export function Contact() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-[#0D0D0D] mb-2 flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#52525B]" />
-                    Phone / WhatsApp <span className="text-[#52525B] font-normal">(Optional)</span>
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    disabled={status === "submitting"}
-                    placeholder="07123 456789"
-                    className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] px-4 py-3 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors disabled:opacity-50"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-xs font-bold text-[#0D0D0D] mb-2 flex items-center gap-2">
+                      <FileText className="w-3.5 h-3.5 text-[#52525B]" />
+                      Enquiry Subject *
+                    </label>
+                    <input
+                      type="text"
+                      name="subject"
+                      required
+                      minLength={2}
+                      maxLength={240}
+                      value={subject}
+                      onChange={(e) => setSubject(e.target.value)}
+                      disabled={status === "submitting"}
+                      placeholder={
+                        mode === "builder"
+                          ? `${selectedService} Enquiry`
+                          : "New Website Quote"
+                      }
+                      className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] px-4 py-3 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#0D0D0D] mb-2 flex items-center gap-2">
+                      <Phone className="w-3.5 h-3.5 text-[#52525B]" />
+                      Phone / WhatsApp <span className="text-[#52525B] font-normal">(Optional)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      maxLength={60}
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      disabled={status === "submitting"}
+                      placeholder="07123 456789"
+                      className="w-full bg-white border border-[#0D0D0D] focus:border-[#2B8AE8] px-4 py-3 text-[#0D0D0D] placeholder:text-[#52525B]/65 text-sm focus:outline-none transition-colors disabled:opacity-50"
+                    />
+                  </div>
                 </div>
 
                 <div>

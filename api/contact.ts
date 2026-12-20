@@ -1,115 +1,316 @@
-interface VercelRequest {
-  method?: string;
-  body: any;
+import crypto from "crypto";
+import type { VercelRequest, VercelResponse } from "@vercel/node";
+
+const COOLDOWN_MS = 5000;
+const MAX_TRACKED_IPS = 2000;
+const lastSubmissionByIp = new Map<string, number>();
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+interface RelayErrorBody {
+  success: false;
+  error: {
+    code: string;
+    message: string;
+  };
 }
 
-interface VercelResponse {
-  status: (code: number) => VercelResponse;
-  json: (body: any) => void;
-  setHeader?: (name: string, value: string) => void;
+function errorResponse(code: string, message: string): RelayErrorBody {
+  return {
+    success: false,
+    error: { code, message },
+  };
 }
 
-const allowedOrigin = 'https://gippingstudios.vercel.app';
+function getClientIp(req: VercelRequest): string {
+  const forwarded = req.headers?.["x-forwarded-for"];
+  if (typeof forwarded === "string" && forwarded.trim()) {
+    return forwarded.split(",")[0].trim();
+  }
+  if (Array.isArray(forwarded) && forwarded.length > 0) {
+    return String(forwarded[0]).split(",")[0].trim();
+  }
+  const realIp = req.headers?.["x-real-ip"];
+  if (typeof realIp === "string" && realIp.trim()) {
+    return realIp.trim();
+  }
+  return req.socket?.remoteAddress || "unknown";
+}
+
+function checkCooldown(ip: string): boolean {
+  const now = Date.now();
+  if (lastSubmissionByIp.size > MAX_TRACKED_IPS) {
+    for (const [key, ts] of lastSubmissionByIp.entries()) {
+      if (now - ts > COOLDOWN_MS * 12) {
+        lastSubmissionByIp.delete(key);
+      }
+    }
+  }
+  const lastSeen = lastSubmissionByIp.get(ip);
+  if (lastSeen && now - lastSeen < COOLDOWN_MS) {
+    return false;
+  }
+  lastSubmissionByIp.set(ip, now);
+  return true;
+}
+
+function normalizeString(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function sanitizeRelayResponse(status: number, raw: unknown) {
+  if (raw && typeof raw === "object") {
+    const obj = raw as Record<string, unknown>;
+    if (obj.success === true) {
+      const dataObj =
+        obj.data && typeof obj.data === "object"
+          ? { id: (obj.data as Record<string, unknown>).id }
+          : undefined;
+      return {
+        success: true,
+        ...(dataObj?.id !== undefined ? { data: dataObj } : {}),
+        message:
+          typeof obj.message === "string" && obj.message.trim()
+            ? obj.message
+            : "Enquiry received successfully.",
+      };
+    }
+    if (obj.success === false && obj.error && typeof obj.error === "object") {
+      const errObj = obj.error as Record<string, unknown>;
+      return errorResponse(
+        typeof errObj.code === "string" ? errObj.code : "RELAY_ERROR",
+        typeof errObj.message === "string" && errObj.message.trim()
+          ? errObj.message
+          : "Could not deliver your enquiry. Please try again."
+      );
+    }
+    if (typeof obj.message === "string" && status >= 400) {
+      return errorResponse("RELAY_ERROR", obj.message);
+    }
+  }
+
+  if (status >= 200 && status < 300) {
+    return { success: true, message: "Enquiry received successfully." };
+  }
+  return errorResponse(
+    "RELAY_ERROR",
+    "We could not deliver your enquiry right now. Please try again shortly."
+  );
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ success: false, error: 'Method Not Allowed' });
+  res.setHeader("Cache-Control", "no-store");
+
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return res
+      .status(405)
+      .json(errorResponse("METHOD_NOT_ALLOWED", "Method not allowed."));
   }
 
   try {
-    const body = req.body || {};
-    const honeypot = body.honeypot;
-
-    if (honeypot && String(honeypot).trim() !== '') {
-      return res.status(200).json({ success: true, message: 'Enquiry received.' });
+    let body: Record<string, unknown> = {};
+    if (typeof req.body === "string") {
+      try {
+        body = JSON.parse(req.body);
+      } catch {
+        return res
+          .status(400)
+          .json(errorResponse("INVALID_JSON", "Invalid JSON request body."));
+      }
+    } else if (req.body && typeof req.body === "object") {
+      body = req.body as Record<string, unknown>;
     }
 
-    const clientName = String(body.name || body.customerName || body.contactName || '').trim().slice(0, 150);
-    const clientEmail = String(body.email || body.customerEmail || '').trim().toLowerCase().slice(0, 254);
-    const clientDesc = String(body.description || body.message || body.details || '').trim().slice(0, 10000);
-    const clientPhone = String(body.phone || body.customerPhone || '').trim().slice(0, 80);
-    const clientBiz = String(body.businessName || body.company || '').trim().slice(0, 200);
-    const clientWebsite = String(body.website || '').trim().slice(0, 500);
-    const clientService = String(body.service || 'Not specified').trim().slice(0, 200);
-    const clientTimeframe = String(body.timeframe || body.timeline || 'Flexible').trim().slice(0, 150);
-    const clientBudget = String(body.budget || 'Flexible').trim().slice(0, 150);
-
-    if (!clientName) return res.status(400).json({ success: false, error: 'Please provide your name.' });
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
-      return res.status(400).json({ success: false, error: 'Please enter a valid email address.' });
-    }
-    if (!clientDesc) return res.status(400).json({ success: false, error: 'Please provide project description details or a message.' });
-
-    const relayUrl = (process.env.RELAY_INGEST_URL || 'https://relaybygippingstudios.netlify.app/.netlify/functions/receive-enquiry').trim();
-    const relayKey = (process.env.RELAY_INTEGRATION_KEY || '').trim();
-
-    if (!relayKey) {
-      console.error('[GIPPING] RELAY_INTEGRATION_KEY is not configured');
-      return res.status(500).json({ success: false, error: 'Lead delivery is not configured.' });
+    // 1. Silent honeypot check
+    const websiteHoneypot = normalizeString(body.website);
+    if (websiteHoneypot.length > 0) {
+      return res.status(200).json({ success: true });
     }
 
-    const enquiryPayload = {
-      name: clientName,
-      email: clientEmail,
-      message: clientDesc,
-      description: clientDesc,
-      phone: clientPhone,
-      businessName: clientBiz,
-      website: clientWebsite,
-      service: clientService,
-      timeframe: clientTimeframe,
-      budget: clientBudget,
-      sourcePage: 'https://gippingstudios.vercel.app/contact',
-      form_name: 'Gipping Studios Website Form',
-      submittedAt: new Date().toISOString(),
-    };
+    // 2. Per-IP cooldown (5 seconds)
+    const clientIp = getClientIp(req);
+    if (!checkCooldown(clientIp)) {
+      return res
+        .status(429)
+        .json(
+          errorResponse(
+            "RATE_LIMITED",
+            "Please wait a few seconds before sending another enquiry."
+          )
+        );
+    }
 
-    const relayResponse = await fetch(relayUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-relay-key': relayKey,
-      },
-      body: JSON.stringify(enquiryPayload),
+    // 3. Validate incoming fields
+    const fullName = normalizeString(body.fullName);
+    const email = normalizeString(body.email).toLowerCase();
+    const businessName = normalizeString(body.businessName);
+    const phone = normalizeString(body.phone);
+    const subject = normalizeString(body.subject);
+    const message = normalizeString(body.message);
+
+    if (fullName.length < 2 || fullName.length > 160) {
+      return res
+        .status(400)
+        .json(
+          errorResponse(
+            "VALIDATION_ERROR",
+            "Full name must be between 2 and 160 characters."
+          )
+        );
+    }
+    if (!email || email.length > 200 || !EMAIL_RE.test(email)) {
+      return res
+        .status(400)
+        .json(
+          errorResponse(
+            "VALIDATION_ERROR",
+            "Please provide a valid email address (max 200 characters)."
+          )
+        );
+    }
+    if (businessName.length > 160) {
+      return res
+        .status(400)
+        .json(
+          errorResponse(
+            "VALIDATION_ERROR",
+            "Business name must be 160 characters or fewer."
+          )
+        );
+    }
+    if (phone.length > 60) {
+      return res
+        .status(400)
+        .json(
+          errorResponse(
+            "VALIDATION_ERROR",
+            "Phone number must be 60 characters or fewer."
+          )
+        );
+    }
+    if (subject.length < 2 || subject.length > 240) {
+      return res
+        .status(400)
+        .json(
+          errorResponse(
+            "VALIDATION_ERROR",
+            "Subject must be between 2 and 240 characters."
+          )
+        );
+    }
+    if (message.length < 5 || message.length > 5000) {
+      return res
+        .status(400)
+        .json(
+          errorResponse(
+            "VALIDATION_ERROR",
+            "Message must be between 5 and 5000 characters."
+          )
+        );
+    }
+
+    // 4. Read server-only environment variables
+    const relayBaseUrl = (process.env.RELAY_API_URL || "")
+      .trim()
+      .replace(/\/+$/, "");
+    const relaySecret = (process.env.GS_RELAY_API_SECRET || "").trim();
+
+    if (!relayBaseUrl || !relaySecret) {
+      console.error("[GIPPING] Missing RELAY_API_URL or GS_RELAY_API_SECRET.");
+      return res
+        .status(500)
+        .json(
+          errorResponse(
+            "CONFIGURATION_ERROR",
+            "Enquiry delivery is temporarily unavailable. Please try again later."
+          )
+        );
+    }
+
+    let endpointUrl: URL;
+    try {
+      endpointUrl = new URL(`${relayBaseUrl}/api/v1/gs/enquiries`);
+      if (
+        endpointUrl.protocol !== "https:" &&
+        endpointUrl.protocol !== "http:"
+      ) {
+        throw new Error("Invalid protocol");
+      }
+    } catch {
+      console.error("[GIPPING] Invalid RELAY_API_URL format.");
+      return res
+        .status(500)
+        .json(
+          errorResponse(
+            "CONFIGURATION_ERROR",
+            "Enquiry delivery is temporarily unavailable. Please try again later."
+          )
+        );
+    }
+
+    // 5. Build exact JSON payload & sign with HMAC-SHA256
+    const payload = JSON.stringify({
+      fullName,
+      email,
+      businessName,
+      phone,
+      subject,
+      message,
+      source: "gipping-studios-website",
     });
 
-    const relayData = await relayResponse.json().catch(() => null);
+    const timestamp = String(Date.now());
+    const signature = crypto
+      .createHmac("sha256", relaySecret)
+      .update(`${timestamp}.${payload}`, "utf8")
+      .digest("hex");
 
-    if (!relayResponse.ok || !relayData?.success) {
-      console.error('[GIPPING] Relay delivery failed:', relayResponse.status, relayData);
-      return res.status(502).json({
-        success: false,
-        error: 'We could not deliver your enquiry. Please try again.',
-      });
-    }
+    // 6. Forward to Relay
+    const relayResponse = await fetch(endpointUrl.toString(), {
+      method: "POST",
+      cache: "no-store",
+      headers: {
+        "Content-Type": "application/json",
+        "X-GS-Timestamp": timestamp,
+        "X-GS-Signature": signature,
+      },
+      body: payload,
+    });
 
-    // Optional email notification; failure here must not invalidate a successfully stored Relay lead.
-    if (process.env.RESEND_API_KEY) {
+    const rawRelayBody = await relayResponse.json().catch(() => null);
+    const responseBody = sanitizeRelayResponse(
+      relayResponse.status,
+      rawRelayBody
+    );
+
+    // Optional email notification preserved from previous handler; must never fail a stored enquiry
+    if (relayResponse.ok && responseBody.success && process.env.RESEND_API_KEY) {
       try {
-        const { Resend } = await import('resend');
+        const { Resend } = await import("resend");
         const resend = new Resend(process.env.RESEND_API_KEY);
         await resend.emails.send({
-          from: 'Gipping Studios <onboarding@resend.dev>',
-          to: [process.env.SENDER_EMAIL || 'gippingstudios@outlook.com'],
-          replyTo: clientEmail,
-          subject: `New Project Enquiry: ${clientName}`,
-          text: `Name: ${clientName}\nEmail: ${clientEmail}\nPhone: ${clientPhone || 'N/A'}\nBusiness: ${clientBiz || 'N/A'}\nWebsite: ${clientWebsite || 'N/A'}\nService: ${clientService}\nBudget: ${clientBudget}\nTimeframe: ${clientTimeframe}\n\nMessage:\n${clientDesc}`,
+          from: "Gipping Studios <onboarding@resend.dev>",
+          to: [process.env.SENDER_EMAIL || "gippingstudios@outlook.com"],
+          replyTo: email,
+          subject: `New Project Enquiry: ${subject}`,
+          text: `Name: ${fullName}\nEmail: ${email}\nBusiness: ${businessName || "N/A"}\nPhone: ${phone || "N/A"}\nSubject: ${subject}\n\nMessage:\n${message}`,
         });
       } catch (emailErr) {
-        console.warn('[GIPPING] Optional email notification failed:', emailErr);
+        console.warn("[GIPPING] Optional email notification failed:", emailErr);
       }
     }
 
-    return res.status(201).json({
-      success: true,
-      enquiryId: relayData.enquiryId,
-      message: 'Enquiry submitted successfully.',
-    });
-  } catch (error) {
-    console.error('[GIPPING] Submission error:', error);
-    return res.status(500).json({
-      success: false,
-      error: 'Something went wrong while sending your message. Please try again.',
-    });
+    return res.status(relayResponse.status).json(responseBody);
+  } catch (err) {
+    console.error("[GIPPING] Contact submission error:", err);
+    return res
+      .status(500)
+      .json(
+        errorResponse(
+          "INTERNAL_ERROR",
+          "Something went wrong while sending your message. Please try again."
+        )
+      );
   }
 }
