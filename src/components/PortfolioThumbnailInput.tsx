@@ -1,10 +1,11 @@
 import React, { useRef, useState } from "react";
-import { Upload, Code2, Link2, Trash2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Upload, Code2, Link2, Trash2, AlertCircle, CheckCircle2, Crop } from "lucide-react";
 import {
   PortfolioThumbnail,
   isSafeImageSrc,
   looksLikeHtmlSnippet,
 } from "./PortfolioThumbnail";
+import { PortfolioImageCropper } from "./PortfolioImageCropper";
 
 export interface ThumbnailValue {
   imageUrl: string;
@@ -94,6 +95,8 @@ export function PortfolioThumbnailInput({
   const [dragging, setDragging] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "error" | "ok"; text: string } | null>(null);
+  const [cropSource, setCropSource] = useState<{ src: string; fileName?: string } | null>(null);
+  const [originalImageSrc, setOriginalImageSrc] = useState<{ src: string; fileName?: string } | null>(null);
 
   const mode = value.thumbnailMode || (value.thumbnailHtml ? "html" : "image");
 
@@ -112,16 +115,31 @@ export function PortfolioThumbnailInput({
     setProcessing(true);
     setFeedback(null);
     try {
-      const { dataUrl, approxKb } = await compressImageToDataUrl(file);
-      onChange({
-        ...value,
-        imageUrl: dataUrl,
-        thumbnailMode: "image",
+      // Keep SVG vector format directly without raster cropping
+      if (file.type === "image/svg+xml") {
+        const { dataUrl, approxKb } = await compressImageToDataUrl(file);
+        onChange({
+          ...value,
+          imageUrl: dataUrl,
+          thumbnailMode: "image",
+        });
+        setOriginalImageSrc(null);
+        setFeedback({
+          type: "ok",
+          text: `Ready: ${file.name} (vector SVG, ~${approxKb} KB).`,
+        });
+        return;
+      }
+
+      const rawDataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Could not read that image file."));
+        reader.readAsDataURL(file);
       });
-      setFeedback({
-        type: "ok",
-        text: `Ready: ${file.name} (optimised to ~${approxKb} KB for fast loading).`,
-      });
+
+      setOriginalImageSrc({ src: rawDataUrl, fileName: file.name });
+      setCropSource({ src: rawDataUrl, fileName: file.name });
     } catch (err) {
       setFeedback({
         type: "error",
@@ -223,9 +241,16 @@ export function PortfolioThumbnailInput({
     if (mode === "html") {
       onChange({ ...value, thumbnailHtml: "" });
     } else {
+      setOriginalImageSrc(null);
       onChange({ ...value, imageUrl: "" });
     }
   };
+
+  const canCropCurrent =
+    mode !== "html" &&
+    Boolean(value.imageUrl.trim()) &&
+    !value.imageUrl.startsWith("data:image/svg+xml") &&
+    isSafeImageSrc(value.imageUrl);
 
   const hasPreviewContent =
     (mode === "html" && Boolean(value.thumbnailHtml.trim())) ||
@@ -287,8 +312,8 @@ export function PortfolioThumbnailInput({
           }}
           className={`border-2 border-dashed p-6 text-center cursor-pointer transition-colors ${
             dragging
-              ? "border-[#2B8AE8] bg-[#3B9BF5]/10"
-              : "border-foreground/25 hover:border-[#2B8AE8] bg-[#F7FAFE]"
+              ? "border-[#C85A32] bg-[#C85A32]/10"
+              : "border-foreground/25 hover:border-[#C85A32] bg-[#F5F1EC]"
           }`}
         >
           <input
@@ -384,19 +409,37 @@ export function PortfolioThumbnailInput({
 
       {/* Live Preview */}
       <div className="space-y-2 pt-2 border-t border-foreground/10">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#52525B]">
             Live Thumbnail Preview
           </span>
           {hasPreviewContent && (
-            <button
-              type="button"
-              onClick={clearCurrent}
-              className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-red-600 hover:opacity-75 cursor-pointer"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span>Clear</span>
-            </button>
+            <div className="flex items-center gap-3">
+              {canCropCurrent && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCropSource(
+                      originalImageSrc || {
+                        src: value.imageUrl,
+                      }
+                    )
+                  }
+                  className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#2B8AE8] hover:opacity-75 cursor-pointer"
+                >
+                  <Crop className="w-3.5 h-3.5" />
+                  <span>Crop</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={clearCurrent}
+                className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-red-600 hover:opacity-75 cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Clear</span>
+              </button>
+            </div>
           )}
         </div>
         <div className="max-w-md border border-[#0D0D0D]">
@@ -412,6 +455,28 @@ export function PortfolioThumbnailInput({
           />
         </div>
       </div>
+
+      {/* Interactive Crop Modal */}
+      {cropSource && (
+        <PortfolioImageCropper
+          src={cropSource.src}
+          fileName={cropSource.fileName}
+          onCancel={() => setCropSource(null)}
+          onConfirm={({ dataUrl, approxKb }) => {
+            const label = cropSource.fileName ? `Cropped ${cropSource.fileName}` : "Cropped image ready";
+            setCropSource(null);
+            onChange({
+              ...value,
+              imageUrl: dataUrl,
+              thumbnailMode: "image",
+            });
+            setFeedback({
+              type: "ok",
+              text: `${label} (~${approxKb} KB for fast loading).`,
+            });
+          }}
+        />
+      )}
     </div>
   );
 }

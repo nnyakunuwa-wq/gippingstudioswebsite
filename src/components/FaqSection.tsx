@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ArrowUpRight } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -75,7 +75,7 @@ export function FaqSection() {
   };
 
   return (
-    <section className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 w-full border-t border-[#0D0D0D]">
+    <section className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 w-full bg-[#F5F1EC] border-t border-[#1B1F23]/12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -87,29 +87,29 @@ export function FaqSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="lg:col-span-4 space-y-4"
+          className="lg:col-span-4 space-y-5"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#2B8AE8] block">
-            Questions &amp; Answers
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#55504B] block">
+            Questions
           </span>
-          <h2 className="font-[Syne] text-3xl sm:text-4xl font-extrabold uppercase tracking-tight leading-[1.05] text-[#0D0D0D]">
-            Frequently asked questions.
+          <h2 className="font-[Archivo] text-4xl sm:text-5xl font-medium uppercase tracking-[-0.03em] leading-[0.98] text-[#1B1F23]">
+            FAQ.
           </h2>
-          <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-            Clear answers about web design, pricing, timelines, and working with Gipping Studios.
+          <p className="text-sm sm:text-base text-[#55504B] leading-relaxed max-w-xs">
+            Straight answers about pricing, timelines, ownership, and working directly with Gipping Studios.
           </p>
           <div className="pt-2">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#0D0D0D] hover:bg-[#2B8AE8] text-white text-xs font-bold uppercase tracking-[0.12em] px-6 py-3 rounded-md transition-colors group"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#1B1F23] hover:text-[#C85A32] transition-colors group"
             >
-              <span>Ask Us Anything</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span>Ask a question</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </motion.div>
 
-        <div className="lg:col-span-8 divide-y divide-[#0D0D0D] border-t border-b border-[#0D0D0D]">
+        <div className="lg:col-span-8 divide-y divide-[#1B1F23]/12 border-t border-b border-[#1B1F23]/12">
           {faqData.map((item, index) => {
             const isOpen = openIndex === index;
             return (
@@ -119,7 +119,7 @@ export function FaqSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.3, delay: index * 0.04 }}
-                className="py-5"
+                className="py-5 sm:py-6"
               >
                 <button
                   onClick={() => toggleFaq(index)}
@@ -127,16 +127,16 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs font-semibold text-[#2B8AE8]">
+                    <span className="font-mono text-xs text-[#C85A32] tabular-nums">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#0D0D0D] group-hover:text-[#2B8AE8] transition-colors">
+                    <h3 className="text-base sm:text-lg font-medium tracking-[-0.01em] text-[#1B1F23] group-hover:text-[#C85A32] transition-colors">
                       {item.question}
                     </h3>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#0D0D0D] shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180" : ""
+                    className={`w-4 h-4 text-[#55504B] shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#C85A32]" : ""
                     }`}
                   />
                 </button>
@@ -150,7 +150,7 @@ export function FaqSection() {
                       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="pl-9 pr-6 pt-3 text-[#52525B] text-sm sm:text-base leading-relaxed">
+                      <div className="pl-8 pr-6 pt-3 text-[#55504B] text-sm sm:text-base leading-relaxed">
                         <p>{item.answer}</p>
                       </div>
                     </motion.div>

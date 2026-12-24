@@ -213,7 +213,7 @@ export function PortfolioThumbnail({
     .toUpperCase();
 
   return (
-    <div className={`relative overflow-hidden bg-[#F7FAFE] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#EBE4DC] ${className}`}>
       {preferHtml && effectiveHtml ? (
         <SandboxedHtmlFrame
           html={effectiveHtml}
@@ -238,20 +238,20 @@ export function PortfolioThumbnail({
           scaleDesktop={shouldScaleDesktop}
         />
       ) : (
-        <div className="w-full h-full bg-[#3B9BF5] text-white flex flex-col items-center justify-center p-6 select-none relative">
+        <div className="w-full h-full bg-[#14191F] text-[#F5F1EC] flex flex-col items-center justify-center p-6 select-none relative">
           <div
-            className="absolute inset-0 opacity-15 pointer-events-none"
+            className="absolute inset-0 opacity-20 pointer-events-none"
             style={{
               backgroundImage:
-                "linear-gradient(to right, #0D0D0D 1px, transparent 1px), linear-gradient(to bottom, #0D0D0D 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
+                "linear-gradient(to right, rgba(224,142,109,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(224,142,109,0.28) 1px, transparent 1px)",
+              backgroundSize: "36px 36px",
             }}
           />
-          <span className="relative font-[Syne] font-extrabold text-4xl sm:text-5xl tracking-tight text-[#0D0D0D]">
+          <span className="relative font-[Archivo] font-semibold text-4xl sm:text-5xl tracking-[-0.03em] text-[#E08E6D]">
             {initials || "GS"}
           </span>
           {showFallbackLabel && (
-            <span className="relative font-mono text-[10px] uppercase tracking-[0.18em] text-[#0D0D0D]/80 mt-2 text-center truncate max-w-full">
+            <span className="relative font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F1EC]/70 mt-2 text-center truncate max-w-full">
               {item.title || "Project Preview"}
             </span>
           )}
